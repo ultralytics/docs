@@ -5,16 +5,13 @@
 # production build.
 #
 # There is deliberately no path filter: this repository is content, every merge can change the
-# rendered site, and a filter is the exact thing that silently goes stale. The daily schedule is a
-# backstop for any future hook or filter drift here or in ultralytics/ultralytics.
+# rendered site, and a filter is the exact thing that silently goes stale.
 
 name: Publish Docs
 
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "0 5 * * *" # runs at 05:00 UTC every day
   workflow_dispatch:
 
 permissions:
