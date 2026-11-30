@@ -65,7 +65,7 @@ uv pip install -r requirements.txt
 [docs.ultralytics.com](https://docs.ultralytics.com) 上的在线文档通过 `.github/workflows/` 中的定时和手动工作流进行维护：
 
 - `links.yml` 下载 `www.ultralytics.com`、`docs.ultralytics.com`、`academy.ultralytics.com` 和 `handbook.ultralytics.com` 的渲染页面，然后检查链接、拼写和大图片。
-- `publish.yml` 在每次推送到 `main` 时以及每天触发集中发布服务。
+- `publish.yml` 在每次推送到 `main` 时触发集中发布服务。
 - `links_local.yml` 在每次推送、拉取请求时以及每天检查仓库中 Markdown 和 HTML 的链接，手动运行时可选择进行更广泛的链接扫描。
 - `download_websites.yml` 可下载公开网站页面以供检查。
 
