@@ -1,6 +1,7 @@
 # Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
 
 import os
+import re
 import sys
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -10,7 +11,11 @@ from urllib.parse import urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
 
-HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+    "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",  # get the format browsers get
+}
+SRCSET_MAX_WIDTH = 1920  # measure the srcset image a 1920px desktop loads, not the largest-size src fallback
 
 # URLs to ignore when checking image sizes
 URL_IGNORE_LIST = {
@@ -33,7 +38,9 @@ def check_image_sizes(download_dir, website, threshold_kb=750, max_workers=32, i
                 "/index.html", "/"
             ).removesuffix(".html")
             for img in soup.find_all("img", src=True):
-                img_url = urljoin(f"https://{website}", img["src"])
+                srcset = [(int(w), u.lstrip(",")) for u, w in re.findall(r"(\S+)\s+(\d+)w", img.get("srcset", ""))]
+                fits = [c for c in srcset if c[0] <= SRCSET_MAX_WIDTH]
+                img_url = urljoin(f"https://{website}", max(fits)[1] if fits else img["src"])
                 if img_url not in URL_IGNORE_LIST and (not ignore_gifs or not img_url.lower().endswith(".gif")):
                     unique_images[img_url].add(page_url)
         except Exception:
