@@ -78,9 +78,9 @@ _Note: The YOLO26 Nano (YOLO26n) achieves 40.9 mAP compared to YOLOv5n's 28.0 mA
 
 ## Versatility and Task Support
 
-YOLOv5 is primarily known for [object detection](https://docs.ultralytics.com/tasks/detect). While later updates introduced basic segmentation, YOLO26 was built from the ground up to be a unified multi-task engine.
+The original YOLOv5 repository supports [object detection](https://docs.ultralytics.com/tasks/detect), instance segmentation, and image classification. YOLO26 covers all three tasks and adds semantic segmentation, depth estimation, pose estimation, and oriented detection.
 
-YOLO26 inherently supports:
+Beyond object detection, YOLO26 has the following task heads.
 
 - **Instance Segmentation:** Featuring task-specific multi-scale protos and semantic segmentation loss.
 - **[Semantic Segmentation](https://docs.ultralytics.com/tasks/semantic):** Dense per-pixel class labeling.
@@ -95,26 +95,26 @@ YOLO26 inherently supports:
 
 ## Usage and Code Examples
 
-The Ultralytics Python API makes switching between models simple. Because both models share the same well-maintained ecosystem, updating a YOLOv5u pipeline in the `ultralytics` package to YOLO26 only requires changing the weights file.
+The table compares the original anchor-based YOLOv5 with YOLO26. The `ultralytics` Python package loads the anchor-free YOLOv5u instead. Use `yolov5su.pt` to try the same workflow with YOLOv5u. To run YOLO26 with its NMS-free head, pass `nms=False` in the prediction call.
 
 ### Python Example
 
 ```python
 from ultralytics import YOLO
 
-# To compare with the anchor-free YOLOv5u, substitute "yolov5su.pt"
+# For YOLOv5u, substitute "yolov5su.pt"
 model = YOLO("yolo26n.pt")
 
-# Train on the COCO8 dataset; optimizer="auto" selects MuSGD for longer runs (>10k iterations)
+# Train a short COCO8 example with either checkpoint
 results = model.train(
     data="coco8.yaml",
-    epochs=100,
+    epochs=3,
     imgsz=640,
-    batch=32,  # YOLO26's low memory footprint allows larger batch sizes
+    batch=4,
 )
 
-# Run an NMS-free inference
-predictions = model("https://ultralytics.com/images/bus.jpg", nms=False)
+# Use the default postprocessing for the selected checkpoint
+predictions = model("https://ultralytics.com/images/bus.jpg")
 predictions[0].show()
 ```
 

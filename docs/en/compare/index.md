@@ -8,11 +8,11 @@ keywords: YOLO26, YOLO11, YOLOv10 comparison, YOLOv8 vs RT-DETR, object detectio
 
 Compare [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26), YOLO11, YOLOv10, RT-DETR, EfficientDet, and other [computer vision](https://www.ultralytics.com/glossary/computer-vision-cv) models by accuracy, latency, and model size. [Jump to the model pairs](#detailed-model-comparisons) to compare two architectures.
 
-For [edge AI](https://www.ultralytics.com/glossary/edge-ai), start with your device’s [latency budget](https://www.ultralytics.com/glossary/inference-latency). Among models that fit, check [mean average precision (mAP)](https://www.ultralytics.com/glossary/mean-average-precision-map) on data that represents your application.
+For [edge AI](https://www.ultralytics.com/glossary/edge-ai), start with your device’s [latency budget](https://www.ultralytics.com/glossary/inference-latency). Among models that fit, check [mean average precision (mAP)](https://www.ultralytics.com/glossary/mean-average-precision-map) on data that represents your application. If accuracy comes first, set a minimum mAP and benchmark the models that meet it on your hardware.
 
 ## Interactive Performance Benchmarks
 
-Each point represents one model size. Higher points have better [COCO](https://docs.ultralytics.com/datasets/detect/coco) mAP50–95. Points farther left take less time per image on an NVIDIA T4 with TensorRT 10 FP16. Select model names in the legend to hide or show individual families. The chart covers the first 20 ms per image. The tables below the chart on each comparison page include slower models when available.
+Each point represents one model size. Higher points have better [COCO](https://docs.ultralytics.com/datasets/detect/coco) mAP50–95. Points farther left take less time per image on an NVIDIA T4 with TensorRT 10 FP16. Select model names in the legend to hide or show individual families. The chart shows latencies up to 20 ms per image. The tables below the chart on each comparison page include slower models when available.
 
 <canvas id="modelComparisonChart" width="1024" height="400"></canvas>
 

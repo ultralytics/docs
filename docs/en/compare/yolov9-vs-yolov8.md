@@ -59,11 +59,13 @@ The trade-off between speed and accuracy is the most critical factor when deploy
 | [YOLOv8l](https://platform.ultralytics.com/ultralytics/yolov8/yolov8l) | 640                         | 52.9                              | 375.2                                | 9.06                                      | 43.7                     | 165.1                   |
 | [YOLOv8x](https://platform.ultralytics.com/ultralytics/yolov8/yolov8x) | 640                         | 53.9                              | 479.1                                | 14.37                                     | 68.2                     | 257.8                   |
 
+Pair the models from smallest to largest (t/n, s/s, m/m, c/l, e/x). YOLOv9 has higher COCO mAP and fewer parameters in every pair. YOLOv8 runs faster on the T4 in four pairs. The exception is YOLOv9c, which reaches 53.0 mAP with 25.5M parameters and takes 7.16 ms per image compared with 9.06 ms for YOLOv8l.
+
 At 640 pixels, YOLOv9t reaches 38.3 mAP with 2.0M parameters. YOLOv8n reaches 37.3 mAP with 3.2M parameters and runs faster on the T4 at 1.47 ms per image versus 2.30 ms for YOLOv9t with [NVIDIA TensorRT](https://developer.nvidia.com/tensorrt).
 
 ## The Ultralytics Ecosystem Advantage
 
-Use the same dataset split and training settings to compare the two checkpoints.
+Load either checkpoint directly with `YOLO("yolov9s.pt")` or `YOLO("yolov8s.pt")`. Use the same dataset split and training settings to compare them.
 
 Both families use the same Python API for training, [data augmentation](https://docs.ultralytics.com/guides/yolo-data-augmentation), and [ONNX](https://onnx.ai/) export.
 
