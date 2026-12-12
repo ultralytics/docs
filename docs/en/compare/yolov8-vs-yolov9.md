@@ -83,17 +83,17 @@ _Note: Best values in each column are highlighted in **bold**._
 
 ### Analyzing the Trade-offs
 
-YOLOv9 achieves higher accuracy ([mAP](https://www.ultralytics.com/glossary/mean-average-precision-map)) at each comparable size and uses fewer parameters at each size. However, Ultralytics YOLOv8 is faster in **inference speed** on GPU, for example 1.47 ms for YOLOv8n versus 2.3 ms for YOLOv9t when compiled with [TensorRT](https://docs.ultralytics.com/integrations/tensorrt), and it exports easily to formats like [ONNX](https://docs.ultralytics.com/integrations/onnx). For applications requiring high frames-per-second (FPS) on constrained edge hardware (like a [Raspberry Pi](https://www.raspberrypi.org/) or older mobile chips), YOLOv8's `n` and `s` variants offer a practical performance balance.
+On COCO, YOLOv9s reaches 46.8 [mAP](https://www.ultralytics.com/glossary/mean-average-precision-map) with 7.2M parameters, compared with 44.9 mAP and 11.2M for YOLOv8s. On a T4 with [TensorRT](https://docs.ultralytics.com/integrations/tensorrt), YOLOv8s takes 2.66 ms per image and YOLOv9s takes 3.54 ms. For a [Raspberry Pi](https://www.raspberrypi.org/) or mobile CPU, benchmark small variants such as YOLOv8n and YOLOv8s on the device using the intended runtime, such as [ONNX](https://docs.ultralytics.com/integrations/onnx) Runtime.
 
 ## Training Efficiency and Ecosystem Integration
 
-Choosing a model involves more than just looking at accuracy tables; the developer experience matters just as much.
+For a training comparison, keep the dataset split, image size, batch size, and epoch count fixed.
 
 ### The Ultralytics Advantage: Ease of Use
 
-Training YOLOv9 often requires cloning complex GitHub repositories, carefully managing PyTorch environments, and manually configuring auxiliary loss weights.
+Run the example with `yolov8s.pt`, then change the checkpoint to [`yolov9s.pt`](https://docs.ultralytics.com/models/yolov9) for a second run. Both use the same Ultralytics training API.
 
-The Ultralytics Python API handles data augmentation and multi-GPU training. Log YOLOv8 training metrics to [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases).
+The Ultralytics Python API handles data augmentation and multi-GPU training. Log both runs to [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases).
 
 ```python
 from ultralytics import YOLO
@@ -104,15 +104,15 @@ model = YOLO("yolov8s.pt")
 # Train the model efficiently on custom data
 results = model.train(data="coco8.yaml", epochs=100, imgsz=640)
 
-# Export for edge deployment
+# Optional FP16 export on a machine with an NVIDIA GPU and TensorRT
 model.export(format="engine", quantize=16)  # TensorRT export
 ```
 
-This single API reduces the time from prototype to production. Furthermore, YOLOv8 generally requires lower CUDA memory during training, allowing developers to use larger batch sizes on consumer-grade hardware.
+Use COCO8 to check that training and validation run. Compare accuracy on a representative validation split and measure inference latency on the target device.
 
 ### Task Versatility
 
-While YOLOv9 is an excellent bounding box detector, real-world vision AI often requires more. YOLOv8 natively supports [Instance Segmentation](https://docs.ultralytics.com/tasks/segment), [Image Classification](https://docs.ultralytics.com/tasks/classify), [Pose Estimation](https://docs.ultralytics.com/tasks/pose), and [Oriented Bounding Boxes (OBB)](https://docs.ultralytics.com/tasks/obb). Using a single framework for multiple tasks reduces software complexity and maintenance overhead.
+Both families support detection and [instance segmentation](https://docs.ultralytics.com/tasks/segment). YOLOv8 also provides checkpoints for [Image Classification](https://docs.ultralytics.com/tasks/classify), [Pose Estimation](https://docs.ultralytics.com/tasks/pose), and [Oriented Bounding Boxes (OBB)](https://docs.ultralytics.com/tasks/obb). Using a single framework for multiple tasks reduces software complexity and maintenance overhead.
 
 !!! note "Looking Forward"
 

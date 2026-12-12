@@ -148,7 +148,7 @@ model = YOLO("yolo26n.pt")
 results = model.train(data="coco8.yaml", epochs=50, imgsz=640)
 
 # Run inference on a test image
-predictions = model.predict("image.jpg")
+predictions = model.predict("https://ultralytics.com/images/bus.jpg")
 ```
 
 For those managing legacy infrastructure, the widely used [Ultralytics YOLOv8](https://platform.ultralytics.com/ultralytics/yolov8) remains a stable choice, reflecting the long-term reliability of the Ultralytics ecosystem. Whether you are running complex [real-time tracking](https://docs.ultralytics.com/modes/track) algorithms or simple defect detection, upgrading to YOLO26 keeps your system accurate, memory-efficient, and current.

@@ -86,7 +86,7 @@ model = YOLO("yolov10n.pt")
 results = model.train(data="coco8.yaml", epochs=100, imgsz=640)
 
 # Run inference on an image
-prediction = model("path/to/image.jpg")
+prediction = model("https://ultralytics.com/images/bus.jpg")
 prediction[0].show()
 ```
 

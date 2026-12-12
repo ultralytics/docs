@@ -102,10 +102,7 @@ The Ultralytics Python API makes switching between models simple. Because both m
 ```python
 from ultralytics import YOLO
 
-# To use YOLOv5, load a v5 weights file
-# model = YOLO("yolov5su.pt")
-
-# Migrate to the recommended YOLO26 model
+# To compare with the anchor-free YOLOv5u, substitute "yolov5su.pt"
 model = YOLO("yolo26n.pt")
 
 # Train on the COCO8 dataset; optimizer="auto" selects MuSGD for longer runs (>10k iterations)
@@ -123,14 +120,14 @@ predictions[0].show()
 
 ### CLI Example
 
-You can deploy YOLO26 directly via the command line using the [TensorRT](https://developer.nvidia.com/tensorrt) integration for maximum GPU throughput:
+On the target NVIDIA GPU, build a [TensorRT](https://developer.nvidia.com/tensorrt) engine and run it on a short video. The commands below export the pretrained checkpoint. To export your training run, substitute the path to `best.pt` and use the engine path printed by the export command.
 
 ```bash
 # Export the model to TensorRT format
 yolo export model=yolo26n.pt format=engine
 
 # Run inference with the compiled engine
-yolo predict model=yolo26n.engine source=path/to/video.mp4
+yolo predict model=yolo26n.engine source=https://ultralytics.com/assets/solutions_ci_demo.mp4
 ```
 
 ## Ideal Use Cases
