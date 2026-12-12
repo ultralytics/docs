@@ -86,21 +86,24 @@ As the table shows, YOLOv9 achieves higher raw accuracy at equivalent tiers, ref
 
 ## Training Methodologies and Ease of Use
 
-The table uses anchor-based YOLOv5. The Ultralytics package loads anchor-free YOLOv5u weights for this example.
+The table compares the original anchor-based YOLOv5s and YOLOv9s, both with 7.2M parameters. The Ultralytics package uses the anchor-free [YOLOv5su](https://docs.ultralytics.com/models/yolov5#performance-metrics) with 9.1M parameters. Benchmark that checkpoint separately on your target device.
 
 ### The Ultralytics Advantage
 
-Train one detector at a time with the [Ultralytics Python API](https://docs.ultralytics.com/usage/python). Start with YOLOv9c, then substitute `yolov5su.pt` to try YOLOv5u. Use the same image size, training budget, and validation split for both models.
+Both small detectors use the same [Ultralytics Python API](https://docs.ultralytics.com/usage/python) for training and export. Change only the checkpoint name to repeat the run with YOLOv5su.
 
 ```python
 from ultralytics import YOLO
 
-model = YOLO("yolov9c.pt")  # Use "yolov5su.pt" for the second run
+# Repeat with "yolov5su.pt"
+model = YOLO("yolov9s.pt")
 model.train(data="coco8.yaml", epochs=1, imgsz=640, batch=2)
 model.export(format="onnx")
 ```
 
-Use COCO8 to test the workflow. Measure accuracy on a representative validation set. For instance segmentation, [pose estimation](https://docs.ultralytics.com/tasks/pose), or [oriented bounding boxes (OBB)](https://docs.ultralytics.com/tasks/obb), choose weights trained for that task. Track training metrics with [Ultralytics Platform logging](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases).
+One epoch on COCO8 checks the workflow. For an accuracy comparison, train longer on your dataset with the same image size, training budget, and validation split. Track training metrics with [Ultralytics Platform logging](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases).
+
+YOLOv5u supports detection only. For [instance segmentation](https://docs.ultralytics.com/tasks/segment), use `yolov9c-seg.pt` or `yolov9e-seg.pt`. For [pose estimation](https://docs.ultralytics.com/tasks/pose) or [oriented bounding boxes (OBB)](https://docs.ultralytics.com/tasks/obb), use `yolo26n-pose.pt` or `yolo26n-obb.pt`, respectively.
 
 ## Ideal Use Cases and Real-World Applications
 

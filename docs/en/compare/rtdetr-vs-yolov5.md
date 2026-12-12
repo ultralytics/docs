@@ -74,7 +74,7 @@ RTDETRv2-x reaches a peak [mean Average Precision (mAP)](https://www.ultralytics
 
 ## Training Efficiency and Code Simplicity
 
-This example uses the original RT-DETR-L checkpoint and YOLOv5u. It saves each model’s predictions on the same image. The benchmark table reports RTDETRv2 and anchor-based YOLOv5. The final line runs one training epoch on COCO8 to check the YOLOv5u workflow.
+RT-DETR-L and YOLOv5u use the same prediction and training calls. Only the model class and checkpoint change. The example saves predictions for the same image and runs one epoch on COCO8 to check YOLOv5u training. The table above benchmarks RTDETRv2 and anchor-based YOLOv5.
 
 ```python
 from ultralytics import RTDETR, YOLO
@@ -87,7 +87,7 @@ model(image)[0].save(filename="yolov5u.jpg")
 model.train(data="coco8.yaml", epochs=1, imgsz=640, batch=2)
 ```
 
-Track runs with [Ultralytics Platform logging](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases). The Ultralytics package also supports one-line exports to [ONNX](https://onnx.ai/) and [OpenVINO](https://docs.ultralytics.com/integrations/openvino).
+For an accuracy comparison, train both models longer on the same dataset split. Track runs with [Ultralytics Platform logging](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases). The Ultralytics package also supports one-line exports to [ONNX](https://onnx.ai/) and [OpenVINO](https://docs.ultralytics.com/integrations/openvino).
 
 ## Real-World Applications and Ideal Use Cases
 
