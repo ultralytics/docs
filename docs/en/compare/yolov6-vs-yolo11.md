@@ -75,7 +75,7 @@ The table below provides a detailed look at how these models perform across diff
 
 ### Memory Requirements and Training Efficiency
 
-At 640 pixels, YOLO11n has 2.6M parameters and YOLOv6-3.0n has 4.7M. Peak training memory also depends on activations, batch size, and optimizer state. On a single CUDA GPU, use [AutoBatch](https://docs.ultralytics.com/modes/train#train-settings) (`batch=-1`) to estimate a batch size for YOLO11, then measure peak memory at the same batch size and resolution for both models. During [hyperparameter tuning](https://docs.ultralytics.com/guides/hyperparameter-tuning), compare validation metrics across runs with [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases).
+At 640 pixels, YOLO11n has 2.6M parameters and YOLOv6-3.0n has 4.7M. Peak training memory also depends on activations, batch size, and optimizer state. On a single CUDA GPU, use [AutoBatch](https://docs.ultralytics.com/modes/train#train-settings) (`batch=-1`) to estimate a batch size for YOLO11, then measure peak memory at the same batch size and resolution for both models. During [hyperparameter tuning](https://docs.ultralytics.com/guides/hyperparameter-tuning), compare validation metrics across runs with [Ultralytics Platform logging](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases).
 
 ## Use Cases and Recommendations
 

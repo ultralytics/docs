@@ -95,7 +95,7 @@ Beyond object detection, YOLO26 has the following task heads.
 
 ## Usage and Code Examples
 
-The table compares the original anchor-based YOLOv5 with YOLO26. The `ultralytics` Python package loads the anchor-free YOLOv5u instead. Use `yolov5su.pt` to try the same workflow with YOLOv5u. To run YOLO26 with its NMS-free head, pass `nms=False` in the prediction call.
+The table compares the original anchor-based YOLOv5 with YOLO26. The `ultralytics` Python package loads the anchor-free YOLOv5u instead. To migrate the training and prediction example below from YOLOv5u to YOLO26, change `yolov5su.pt` to `yolo26n.pt`.
 
 ### Python Example
 
@@ -113,7 +113,7 @@ results = model.train(
     batch=4,
 )
 
-# Use the default postprocessing for the selected checkpoint
+# With YOLO26, add nms=False to the call below to use its NMS-free head
 predictions = model("https://ultralytics.com/images/bus.jpg")
 predictions[0].show()
 ```

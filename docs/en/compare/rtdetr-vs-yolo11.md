@@ -76,22 +76,14 @@ The table below compares COCO accuracy and speed. RTDETRv2 is slightly more accu
 
 Ultralytics models are designed for a straightforward user experience. The `ultralytics` Python package provides a unified API that handles [data augmentation](https://docs.ultralytics.com/guides/yolo-data-augmentation), [distributed training](https://www.ultralytics.com/glossary/distributed-training), and model export. RTDETRv2's research repository requires more boilerplate and configuration, while Ultralytics provides a complete pipeline from data to deployment.
 
-Train RT-DETR and YOLO11 on the same dataset split with the Ultralytics package, then compare validation mAP in [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases).
+The example trains YOLO11n on COCO8 for one epoch. To try the original RT-DETR, use `from ultralytics import RTDETR` and `model = RTDETR("rtdetr-l.pt")` in place of the first two lines. This checkpoint differs from the RTDETRv2 models in the table. For a full comparison, train on the same split and compare validation mAP with [Ultralytics Platform logging](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases).
 
 ```python
-from ultralytics import RTDETR, YOLO
+from ultralytics import YOLO
 
-# Load an RTDETR model through the Ultralytics API
-model_rtdetr = RTDETR("rtdetr-l.pt")
-
-# Load a highly optimized YOLO11 model
-model_yolo = YOLO("yolo11n.pt")
-
-# Train YOLO11 with highly efficient memory usage
-results = model_yolo.train(data="coco8.yaml", epochs=100, imgsz=640)
-
-# Export the trained YOLO model to ONNX format
-model_yolo.export(format="onnx")
+model = YOLO("yolo11n.pt")
+model.train(data="coco8.yaml", epochs=1, imgsz=640, batch=2)
+model.export(format="onnx")
 ```
 
 !!! tip "Streamline Your Workflow"

@@ -65,9 +65,7 @@ At 640 pixels, YOLOv9t reaches 38.3 mAP with 2.0M parameters. YOLOv8n reaches 37
 
 ## The Ultralytics Ecosystem Advantage
 
-Load either checkpoint directly with `YOLO("yolov9s.pt")` or `YOLO("yolov8s.pt")`. Use the same dataset split and training settings to compare them.
-
-Both families use the same Python API for training, [data augmentation](https://docs.ultralytics.com/guides/yolo-data-augmentation), and [ONNX](https://onnx.ai/) export.
+Use the same dataset split and training settings for YOLOv9t and YOLOv8n. Both use the same Python API for training, [data augmentation](https://docs.ultralytics.com/guides/yolo-data-augmentation), and [ONNX](https://onnx.ai/) export.
 
 ### Training Code Example
 

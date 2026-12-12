@@ -95,7 +95,7 @@ For a training comparison, keep the dataset split, image size, batch size, and e
 
 Run the example with `yolov8s.pt`, then change the checkpoint to [`yolov9s.pt`](https://docs.ultralytics.com/models/yolov9) for a second run. Both checkpoints load directly in the Ultralytics package and use the same training API.
 
-The Ultralytics Python API handles data augmentation and multi-GPU training. Log both runs to [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases).
+The Ultralytics Python API handles data augmentation and multi-GPU training. Compare runs with [Ultralytics Platform logging](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases).
 
 ```python
 from ultralytics import YOLO

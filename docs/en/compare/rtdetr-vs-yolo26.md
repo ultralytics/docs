@@ -85,30 +85,21 @@ Beyond raw performance, the surrounding ecosystem determines how quickly a model
 
 RTDETRv2 is primarily a research repository, which can require complex environment setup and manual scripting for custom tasks. Ultralytics YOLO26 ships in a mature, well-tested Python package with a simple API for training, validation, prediction, and export.
 
-Use [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases) to track training metrics in the Ultralytics package. While RTDETRv2 focuses on object detection, YOLO26 also supports instance segmentation, semantic segmentation, depth estimation, image classification, pose estimation, and OBB detection within the same framework.
+Use [Ultralytics Platform logging](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases) to track training metrics in the Ultralytics package. While RTDETRv2 focuses on object detection, YOLO26 also supports instance segmentation, semantic segmentation, depth estimation, image classification, pose estimation, and OBB detection within the same framework.
 
 ### Code Example: Simplicity in Action
 
-The Ultralytics Python API loads models, runs inference, and exports them in a few lines of code, and the same package runs both RT-DETR and YOLO26.
+This example uses the original RT-DETR-L checkpoint and YOLO26. It saves each model’s predictions on the same image. The benchmark table reports RTDETRv2. The final line exports YOLO26n to ONNX.
 
 ```python
 from ultralytics import RTDETR, YOLO
 
-# Load an RT-DETR model
-model_rtdetr = RTDETR("rtdetr-l.pt")
+image = "https://ultralytics.com/images/bus.jpg"
+RTDETR("rtdetr-l.pt")(image)[0].save(filename="rtdetr.jpg")
+model = YOLO("yolo26n.pt")
+model(image)[0].save(filename="yolo26.jpg")
 
-# Load a YOLO26 model
-model_yolo = YOLO("yolo26n.pt")
-
-# Run inference on an image
-results_rtdetr = model_rtdetr("https://ultralytics.com/images/bus.jpg")
-results_yolo = model_yolo("https://ultralytics.com/images/bus.jpg")
-
-# Display the YOLO26 results
-results_yolo[0].show()
-
-# Export YOLO26 to ONNX format
-model_yolo.export(format="onnx")
+model.export(format="onnx")
 ```
 
 ## Use Cases and Recommendations
