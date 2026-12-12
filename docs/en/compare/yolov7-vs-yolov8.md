@@ -99,7 +99,7 @@ predictions[0].show()
 
 !!! note "Experiment Tracking"
 
-    YOLOv8 integrates with popular MLOps tools like [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases) and [ClearML](https://docs.ultralytics.com/integrations/clearml), so you can monitor [hyperparameter tuning](https://docs.ultralytics.com/guides/hyperparameter-tuning) and training metrics in real time.
+    During YOLOv8 [hyperparameter tuning](https://docs.ultralytics.com/guides/hyperparameter-tuning), use [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases) to compare training loss and validation mAP across runs.
 
 ## Ideal Use Cases
 

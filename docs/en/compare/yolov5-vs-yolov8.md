@@ -101,7 +101,7 @@ The data reveals that YOLOv8 provides a substantial boost in accuracy. For insta
 
 ## The Ecosystem Advantage
 
-Choosing either YOLOv5 or YOLOv8 grants developers access to the well-maintained [Ultralytics Platform](https://platform.ultralytics.com). This integrated environment offers simple tools for dataset annotation, cloud training, and model monitoring, while the `ultralytics` package adds built-in [hyperparameter tuning](https://docs.ultralytics.com/guides/hyperparameter-tuning). The active development and strong community support ensure that developers can quickly resolve issues and integrate with external tools like [Weights & Biases](https://wandb.ai/site) and [ClearML](https://clear.ml/).
+The Ultralytics package supports [hyperparameter tuning](https://docs.ultralytics.com/guides/hyperparameter-tuning). Track runs with [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases). Platform also supports dataset annotation, cloud training, and model monitoring.
 
 While other frameworks can have steeper learning curves, Ultralytics prioritizes a streamlined user experience, ensuring a favorable trade-off between speed and accuracy suitable for diverse real-world deployment scenarios.
 

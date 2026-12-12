@@ -93,7 +93,7 @@ Choosing a model involves more than just looking at accuracy tables; the develop
 
 Training YOLOv9 often requires cloning complex GitHub repositories, carefully managing PyTorch environments, and manually configuring auxiliary loss weights.
 
-In contrast, Ultralytics YOLOv8 is backed by a streamlined Python API. Built for ease of use, it handles data augmentation, logging (to tools like [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases) and [Comet ML](https://docs.ultralytics.com/integrations/comet)), and multi-GPU training natively.
+The Ultralytics Python API handles data augmentation and multi-GPU training. Log YOLOv8 training metrics to [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases).
 
 ```python
 from ultralytics import YOLO

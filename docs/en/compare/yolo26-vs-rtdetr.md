@@ -132,7 +132,7 @@ model.export(format="onnx")
 
 ### A Well-Maintained Ecosystem
 
-Ultralytics models come with an actively maintained framework that integrates with experiment tracking tools like [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases) and [Comet](https://docs.ultralytics.com/integrations/comet). For a no-code approach, [Ultralytics Platform](https://platform.ultralytics.com) provides cloud training, dataset management, and model deployment.
+Compare validation metrics across runs with [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases). Platform also supports cloud training, dataset management, and model deployment.
 
 ### Performance Balance
 

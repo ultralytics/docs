@@ -75,7 +75,7 @@ The table below provides a detailed look at how these models perform across diff
 
 ### Memory Requirements and Training Efficiency
 
-When preparing custom data, training efficiency is paramount. Ultralytics YOLO models typically use less VRAM during training than many industrial networks or large transformer-based architectures, so researchers can fine-tune high-accuracy models on consumer-grade GPUs. Tools like [hyperparameter tuning](https://docs.ultralytics.com/guides/hyperparameter-tuning) and logging integrations (like Weights & Biases or [Comet](https://docs.ultralytics.com/integrations/comet)) are also actively maintained.
+When fine-tuning YOLO11 on a GPU with limited memory, start with a small batch size. During [hyperparameter tuning](https://docs.ultralytics.com/guides/hyperparameter-tuning), compare validation metrics across runs with [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases).
 
 ## Use Cases and Recommendations
 

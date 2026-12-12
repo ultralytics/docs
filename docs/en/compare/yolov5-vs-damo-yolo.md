@@ -105,7 +105,7 @@ results = model.train(data="coco8.yaml", epochs=100, imgsz=640)
 model.export(format="onnx")
 ```
 
-Ultralytics also provides built-in experiment tracking through integrations such as [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases) and Comet.
+Use [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases) to compare YOLOv5u runs on the same validation split.
 
 ## Real-World Use Cases
 

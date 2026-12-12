@@ -108,7 +108,7 @@ results = model_v9.train(data="coco8.yaml", epochs=50, imgsz=640)
 model_v9.export(format="onnx")
 ```
 
-This single-API approach provides broad **Versatility**, supporting not just detection but also instance segmentation, [pose estimation](https://docs.ultralytics.com/tasks/pose), and [oriented bounding boxes (OBB)](https://docs.ultralytics.com/tasks/obb), depending on the model chosen. Integrations with tools like [Comet](https://docs.ultralytics.com/integrations/comet) and [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases) are also built into the training loop.
+This single-API approach provides broad **Versatility**, supporting not just detection but also instance segmentation, [pose estimation](https://docs.ultralytics.com/tasks/pose), and [oriented bounding boxes (OBB)](https://docs.ultralytics.com/tasks/obb), depending on the model chosen. Track training metrics with [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases).
 
 ## Ideal Use Cases and Real-World Applications
 

@@ -46,7 +46,7 @@ Ultralytics YOLOv5 is one of the most widely adopted vision architectures in the
 
 YOLOv5 set a new bar for usability. Built natively in [PyTorch](https://pytorch.org/), it uses an optimized CSPNet backbone and a PANet neck for robust feature aggregation. While it preceded the anchor-free trend seen in later models, its refined anchor-based approach, coupled with automatic anchor learning, performs well out of the box.
 
-The main strength of YOLOv5 lies in its **Well-Maintained Ecosystem**. It integrates with tracking tools like [Comet](https://docs.ultralytics.com/integrations/comet) and [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases), and supports one-command exports to formats such as [ONNX](https://onnx.ai/), [TensorRT](https://developer.nvidia.com/tensorrt), and [CoreML](https://developer.apple.com/documentation/coreml).
+Track YOLOv5u training runs with [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases). The Ultralytics CLI also supports one-command exports to formats such as [ONNX](https://onnx.ai/), [TensorRT](https://developer.nvidia.com/tensorrt), and [CoreML](https://developer.apple.com/documentation/coreml).
 
 !!! tip "Getting Started with YOLOv5"
 
