@@ -85,7 +85,7 @@ Beyond raw performance, the surrounding ecosystem determines how quickly a model
 
 RTDETRv2 is primarily a research repository, which can require complex environment setup and manual scripting for custom tasks. Ultralytics YOLO26 ships in a mature, well-tested Python package with a simple API for training, validation, prediction, and export.
 
-With built-in integrations for [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases) and [Comet](https://docs.ultralytics.com/integrations/comet), experiment tracking is built in. While RTDETRv2 focuses on object detection, YOLO26 also supports instance segmentation, semantic segmentation, depth estimation, image classification, pose estimation, and OBB detection within the same framework.
+Use [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases) to track training metrics in the Ultralytics package. While RTDETRv2 focuses on object detection, YOLO26 also supports instance segmentation, semantic segmentation, depth estimation, image classification, pose estimation, and OBB detection within the same framework.
 
 ### Code Example: Simplicity in Action
 

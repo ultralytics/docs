@@ -108,7 +108,7 @@ inference_results = model.predict("https://ultralytics.com/images/bus.jpg")
 inference_results[0].show()
 ```
 
-This simple, unified API natively supports [experiment tracking](https://www.ultralytics.com/glossary/experiment-tracking) integrations with tools like [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases) and [Comet](https://docs.ultralytics.com/integrations/comet), allowing developers to log metrics without writing boilerplate code.
+For [experiment tracking](https://www.ultralytics.com/glossary/experiment-tracking), use [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases) to compare precision, recall, and mAP on the same validation set.
 
 ## Use Cases and Recommendations
 

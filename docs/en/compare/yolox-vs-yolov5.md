@@ -118,7 +118,7 @@ _(Requires manual repository cloning, setup.py installation, and complex CLI arg
 python tools/train.py -f exps/default/yolox_s.py -d 1 -b 64 --fp16 -o
 ```
 
-The Ultralytics approach removes friction, allowing you to focus on your dataset and application logic rather than debugging configuration files. Experiment tracking is also built in through integrations for [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases) and [Comet ML](https://docs.ultralytics.com/integrations/comet).
+When training YOLOv5u with the Ultralytics package, track losses and validation metrics with [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases).
 
 ## Ideal Use Cases and Real-World Applications
 

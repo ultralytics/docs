@@ -21,7 +21,7 @@ Understanding the origins and design goals of each framework provides critical c
 
 Developed by Glenn Jocher, Ayush Chaurasia, and Jing Qiu at Ultralytics and released on January 10, 2023, YOLOv8 marked a significant step forward for the Ultralytics ecosystem. Building on the success of [YOLOv5](https://platform.ultralytics.com/ultralytics/yolov5), YOLOv8 introduced a refined architecture capable of handling a diverse array of tasks natively, including [object detection](https://docs.ultralytics.com/tasks/detect), [instance segmentation](https://docs.ultralytics.com/tasks/segment), [image classification](https://docs.ultralytics.com/tasks/classify), and [pose estimation](https://docs.ultralytics.com/tasks/pose).
 
-Its primary advantage lies in the well-maintained Ultralytics ecosystem, which provides a complete workflow with a unified Python API, extensive documentation, and native integrations with MLOps tools like [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases) and [Comet](https://docs.ultralytics.com/integrations/comet).
+Use the Ultralytics Python API to train YOLOv8 and track each run with [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases).
 
 [Explore YOLOv8 on the Ultralytics Platform](https://platform.ultralytics.com/ultralytics/yolov8){ .md-button }
 

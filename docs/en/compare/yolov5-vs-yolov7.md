@@ -76,7 +76,7 @@ While YOLOv7 achieves higher absolute mAP scores on larger variants, YOLOv5 offe
 A model's utility extends beyond its raw architecture; the ecosystem surrounding it dictates how quickly it can be deployed to production. This is where Ultralytics models shine.
 
 - **Ease of Use:** The [Ultralytics Platform](https://platform.ultralytics.com) and its unified Python API provide a streamlined user experience, simple syntax, and extensive documentation. Training on a custom dataset requires minimal boilerplate code.
-- **Well-Maintained Ecosystem:** Ultralytics benefits from active development, frequent updates, and strong community support. Integrations with tools like [Comet](https://docs.ultralytics.com/integrations/comet) and [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases) are built in.
+- **Experiment tracking** with [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases) lets you monitor YOLOv5u training and compare checkpoints across runs.
 - **Training Efficiency:** Data loaders, smart caching, and multi-GPU support make Ultralytics models efficient to train. Readily available pretrained weights accelerate [transfer learning](https://www.ultralytics.com/glossary/transfer-learning).
 
 ### Code Example: Getting Started

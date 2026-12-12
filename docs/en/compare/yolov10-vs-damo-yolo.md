@@ -140,7 +140,7 @@ Training large models can quickly become computationally expensive. The Ultralyt
 
 !!! note "Experiment Tracking"
 
-    Ultralytics integrates with popular MLOps tools. You can track your model training progress using integrations with [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases), [Comet](https://docs.ultralytics.com/integrations/comet), or [ClearML](https://docs.ultralytics.com/integrations/clearml) without additional boilerplate code.
+    Track YOLOv10 training loss and validation mAP with [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases).
 
 ### Versatility Across Tasks
 

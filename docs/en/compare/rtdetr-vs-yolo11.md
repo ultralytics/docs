@@ -76,7 +76,7 @@ The table below compares COCO accuracy and speed. RTDETRv2 is slightly more accu
 
 Ultralytics models are designed for a straightforward user experience. The `ultralytics` Python package provides a unified API that handles [data augmentation](https://docs.ultralytics.com/guides/yolo-data-augmentation), [distributed training](https://www.ultralytics.com/glossary/distributed-training), and model export. RTDETRv2's research repository requires more boilerplate and configuration, while Ultralytics provides a complete pipeline from data to deployment.
 
-The Ultralytics package also runs RT-DETR models alongside YOLO models, so both can use the **Well-Maintained Ecosystem** of Ultralytics, including integrations with [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases) and [Comet](https://docs.ultralytics.com/integrations/comet) for experiment tracking.
+Train RT-DETR and YOLO11 on the same dataset split with the Ultralytics package, then compare validation mAP in [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases).
 
 ```python
 from ultralytics import RTDETR, YOLO

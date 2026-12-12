@@ -88,7 +88,7 @@ YOLOv5 models also have much lower CUDA memory requirements during training than
 
 The main advantage of the Ultralytics ecosystem lies in its streamlined user experience. While EfficientDet requires deep knowledge of the TensorFlow object detection API, YOLOv5 provides a consistent, simple Python API.
 
-The well-maintained Ultralytics ecosystem gives developers frequent updates, active community support, and integrations with experiment tracking tools like Weights & Biases and ClearML.
+When training YOLOv5u with Ultralytics, use [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases) to compare validation mAP across runs.
 
 ### Code Example: Getting Started with YOLOv5
 

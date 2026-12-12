@@ -95,7 +95,7 @@ results_rtdetr = model_rtdetr("https://ultralytics.com/images/bus.jpg")
 results_yolo[0].show()
 ```
 
-By leveraging the Ultralytics library, developers automatically gain access to a well-maintained ecosystem featuring experiment tracking integrations (like [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases) and Comet) and one-line exports to deployment formats like [ONNX](https://onnx.ai/) and [OpenVINO](https://docs.ultralytics.com/integrations/openvino).
+Track runs with [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases). The Ultralytics package also supports one-line exports to [ONNX](https://onnx.ai/) and [OpenVINO](https://docs.ultralytics.com/integrations/openvino).
 
 ## Real-World Applications and Ideal Use Cases
 
