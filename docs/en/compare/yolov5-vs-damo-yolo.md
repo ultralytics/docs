@@ -105,7 +105,7 @@ results = model.train(data="coco8.yaml", epochs=100, imgsz=640)
 model.export(format="onnx")
 ```
 
-Use [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases) to compare YOLOv5u runs on the same validation split.
+Use [Ultralytics Platform logging](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases) to compare YOLOv5u runs on the same validation split.
 
 ## Real-World Use Cases
 

@@ -101,7 +101,7 @@ The data reveals that YOLOv8 provides a substantial boost in accuracy. For insta
 
 ## The Ecosystem Advantage
 
-The Ultralytics package supports [hyperparameter tuning](https://docs.ultralytics.com/guides/hyperparameter-tuning). Track runs with [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases). Platform also supports dataset annotation, cloud training, and model monitoring.
+The Ultralytics package supports [hyperparameter tuning](https://docs.ultralytics.com/guides/hyperparameter-tuning). Track runs with [Ultralytics Platform logging](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases). To annotate a dataset, train on a cloud GPU, and monitor the model without writing code, open [Ultralytics Platform](https://platform.ultralytics.com).
 
 While other frameworks can have steeper learning curves, Ultralytics prioritizes a streamlined user experience, ensuring a favorable trade-off between speed and accuracy suitable for diverse real-world deployment scenarios.
 

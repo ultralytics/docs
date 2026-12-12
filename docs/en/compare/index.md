@@ -6,21 +6,21 @@ keywords: YOLO26, YOLO11, YOLOv10 comparison, YOLOv8 vs RT-DETR, object detectio
 
 # Model Comparisons
 
-Choosing the right neural network architecture is the cornerstone of any successful [computer vision](https://www.ultralytics.com/glossary/computer-vision-cv) project. The **Ultralytics Model Comparison Hub** collects detailed technical analyses and performance benchmarks covering the trade-offs between the latest [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) and other leading architectures like YOLO11, YOLOv10, RT-DETR, and EfficientDet.
+Compare [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26), YOLO11, YOLOv10, RT-DETR, EfficientDet, and other [computer vision](https://www.ultralytics.com/glossary/computer-vision-cv) models by accuracy, latency, and model size. [Jump to the model pairs](#detailed-model-comparisons) to compare two architectures.
 
-Whether your application demands the millisecond latency of [edge AI](https://www.ultralytics.com/glossary/edge-ai) or the high precision required for medical imaging, this guide provides the data you need to make an informed choice. Models are evaluated on [mean Average Precision (mAP)](https://www.ultralytics.com/glossary/mean-average-precision-map), [inference speed](https://www.ultralytics.com/glossary/inference-latency), parameter efficiency, and ease of deployment.
+For [edge AI](https://www.ultralytics.com/glossary/edge-ai), start with your device’s [latency budget](https://www.ultralytics.com/glossary/inference-latency). Among models that fit, check [mean average precision (mAP)](https://www.ultralytics.com/glossary/mean-average-precision-map) on data that represents your application. If accuracy comes first, set a minimum mAP and benchmark the models that meet it on your hardware.
 
 ## Interactive Performance Benchmarks
 
-Visualizing the relationship between speed and accuracy is essential for identifying the "Pareto frontier" of object detection—models that offer the best accuracy for a given speed constraint. The chart below contrasts key metrics on standard [datasets like COCO](https://docs.ultralytics.com/datasets/detect/coco).
+Each point represents one model size. Higher points have better [COCO](https://docs.ultralytics.com/datasets/detect/coco) mAP50–95. Points farther left take less time per image on an NVIDIA T4 with TensorRT 10 FP16. Select model names in the legend to hide or show individual families. The chart shows latencies up to 20 ms per image. The tables below the chart on each comparison page include slower models when available.
 
 <canvas id="modelComparisonChart" width="1024" height="400"></canvas>
 
-This chart visualizes key [performance metrics](https://docs.ultralytics.com/guides/yolo-performance-metrics) so you can quickly assess the trade-offs between different models. Understanding these metrics is fundamental to selecting a model that fits your deployment constraints.
+These [performance metrics](https://docs.ultralytics.com/guides/yolo-performance-metrics) describe the benchmark hardware and dataset. [Benchmark](https://docs.ultralytics.com/modes/benchmark) shortlisted models on your device with the same image size, batch size, and precision.
 
 ## Quick Decision Guide
 
-Not sure where to start? Use this decision tree to narrow down the architecture that best fits your hardware and performance requirements.
+Use this decision tree to choose the first checkpoint to benchmark.
 
 ```mermaid
 flowchart TD
@@ -80,7 +80,7 @@ You may encounter references to **YOLO12** or **YOLO13** in community discussion
 
 ## Detailed Model Comparisons
 
-Explore the technical comparisons below to understand specific architectural differences, such as backbone selection, head design, and loss functions. They are organized by model:
+Select a starting model below. Each comparison includes an interactive chart, a benchmark table, and a code example.
 
 ### YOLO26 vs
 

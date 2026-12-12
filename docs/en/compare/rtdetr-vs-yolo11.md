@@ -76,22 +76,18 @@ The table below compares COCO accuracy and speed. RTDETRv2 is slightly more accu
 
 Ultralytics models are designed for a straightforward user experience. The `ultralytics` Python package provides a unified API that handles [data augmentation](https://docs.ultralytics.com/guides/yolo-data-augmentation), [distributed training](https://www.ultralytics.com/glossary/distributed-training), and model export. RTDETRv2's research repository requires more boilerplate and configuration, while Ultralytics provides a complete pipeline from data to deployment.
 
-Train RT-DETR and YOLO11 on the same dataset split with the Ultralytics package, then compare validation mAP in [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases).
+Save predictions for the same image with YOLO11n and the original RT-DETR-L. The table above reports RTDETRv2 results. One epoch on COCO8 checks YOLO11 training and ONNX export. For an accuracy comparison, train both models longer on the same split and compare validation mAP with [Ultralytics Platform logging](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases).
 
 ```python
 from ultralytics import RTDETR, YOLO
 
-# Load an RTDETR model through the Ultralytics API
-model_rtdetr = RTDETR("rtdetr-l.pt")
+image = "https://ultralytics.com/images/bus.jpg"
+RTDETR("rtdetr-l.pt")(image)[0].save(filename="rtdetr.jpg")
+model = YOLO("yolo11n.pt")
+model(image)[0].save(filename="yolo11.jpg")
 
-# Load a highly optimized YOLO11 model
-model_yolo = YOLO("yolo11n.pt")
-
-# Train YOLO11 with highly efficient memory usage
-results = model_yolo.train(data="coco8.yaml", epochs=100, imgsz=640)
-
-# Export the trained YOLO model to ONNX format
-model_yolo.export(format="onnx")
+model.train(data="coco8.yaml", epochs=1, imgsz=640, batch=2)
+model.export(format="onnx")
 ```
 
 !!! tip "Streamline Your Workflow"

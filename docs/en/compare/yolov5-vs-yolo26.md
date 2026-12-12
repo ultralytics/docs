@@ -78,9 +78,9 @@ _Note: The YOLO26 Nano (YOLO26n) achieves 40.9 mAP compared to YOLOv5n's 28.0 mA
 
 ## Versatility and Task Support
 
-YOLOv5 is primarily known for [object detection](https://docs.ultralytics.com/tasks/detect). While later updates introduced basic segmentation, YOLO26 was built from the ground up to be a unified multi-task engine.
+The original YOLOv5 repository supports [object detection](https://docs.ultralytics.com/tasks/detect), instance segmentation, and image classification. YOLO26 covers all three tasks and adds semantic segmentation, depth estimation, pose estimation, and oriented detection.
 
-YOLO26 inherently supports:
+Beyond object detection, YOLO26 has the following task heads.
 
 - **Instance Segmentation:** Featuring task-specific multi-scale protos and semantic segmentation loss.
 - **[Semantic Segmentation](https://docs.ultralytics.com/tasks/semantic):** Dense per-pixel class labeling.
@@ -95,42 +95,39 @@ YOLO26 inherently supports:
 
 ## Usage and Code Examples
 
-The Ultralytics Python API makes switching between models simple. Because both models share the same well-maintained ecosystem, updating a YOLOv5u pipeline in the `ultralytics` package to YOLO26 only requires changing the weights file.
+The table compares the original anchor-based YOLOv5 with YOLO26. The `ultralytics` Python package loads the anchor-free YOLOv5u instead. To migrate the training and prediction example below from YOLOv5u to YOLO26, change `yolov5su.pt` to `yolo26n.pt`.
 
 ### Python Example
 
 ```python
 from ultralytics import YOLO
 
-# To use YOLOv5, load a v5 weights file
-# model = YOLO("yolov5su.pt")
-
-# Migrate to the recommended YOLO26 model
+# For YOLOv5u, substitute "yolov5su.pt"
 model = YOLO("yolo26n.pt")
 
-# Train on the COCO8 dataset; optimizer="auto" selects MuSGD for longer runs (>10k iterations)
+# Train a short COCO8 example with either checkpoint
 results = model.train(
     data="coco8.yaml",
-    epochs=100,
+    epochs=3,
     imgsz=640,
-    batch=32,  # YOLO26's low memory footprint allows larger batch sizes
+    batch=4,
 )
 
-# Run an NMS-free inference
-predictions = model("https://ultralytics.com/images/bus.jpg", nms=False)
+# With YOLO26, add nms=False to the call below to use its NMS-free head
+predictions = model("https://ultralytics.com/images/bus.jpg")
 predictions[0].show()
 ```
 
 ### CLI Example
 
-You can deploy YOLO26 directly via the command line using the [TensorRT](https://developer.nvidia.com/tensorrt) integration for maximum GPU throughput:
+On the target NVIDIA GPU, build a [TensorRT](https://developer.nvidia.com/tensorrt) engine and run it on a short video. The commands below export the pretrained checkpoint. To export your training run, substitute the path to `best.pt` and use the engine path printed by the export command.
 
 ```bash
 # Export the model to TensorRT format
 yolo export model=yolo26n.pt format=engine
 
 # Run inference with the compiled engine
-yolo predict model=yolo26n.engine source=path/to/video.mp4
+yolo predict model=yolo26n.engine source=https://ultralytics.com/assets/solutions_ci_demo.mp4
 ```
 
 ## Ideal Use Cases

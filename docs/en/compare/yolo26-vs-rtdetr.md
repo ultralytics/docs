@@ -132,7 +132,7 @@ model.export(format="onnx")
 
 ### A Well-Maintained Ecosystem
 
-Compare validation metrics across runs with [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases). Platform also supports cloud training, dataset management, and model deployment.
+Compare validation metrics across runs with [Ultralytics Platform logging](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases). For a no-code workflow, open [Ultralytics Platform](https://platform.ultralytics.com) to manage datasets, start cloud training, and deploy a model.
 
 ### Performance Balance
 

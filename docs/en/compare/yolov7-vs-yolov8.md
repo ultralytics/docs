@@ -99,7 +99,7 @@ predictions[0].show()
 
 !!! note "Experiment Tracking"
 
-    During YOLOv8 [hyperparameter tuning](https://docs.ultralytics.com/guides/hyperparameter-tuning), use [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases) to compare training loss and validation mAP across runs.
+    During YOLOv8 [hyperparameter tuning](https://docs.ultralytics.com/guides/hyperparameter-tuning), use [Ultralytics Platform logging](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases) to compare training loss and validation mAP across runs.
 
 ## Ideal Use Cases
 

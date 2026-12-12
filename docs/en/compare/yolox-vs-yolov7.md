@@ -144,7 +144,7 @@ model = YOLO("yolo26n.pt")
 results = model.train(data="coco8.yaml", epochs=100, imgsz=640)
 
 # Run inference on a test image
-predictions = model("path/to/image.jpg")
+predictions = model("https://ultralytics.com/images/bus.jpg")
 predictions[0].show()
 ```
 

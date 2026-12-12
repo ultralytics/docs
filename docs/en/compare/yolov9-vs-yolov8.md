@@ -59,22 +59,22 @@ The trade-off between speed and accuracy is the most critical factor when deploy
 | [YOLOv8l](https://platform.ultralytics.com/ultralytics/yolov8/yolov8l) | 640                         | 52.9                              | 375.2                                | 9.06                                      | 43.7                     | 165.1                   |
 | [YOLOv8x](https://platform.ultralytics.com/ultralytics/yolov8/yolov8x) | 640                         | 53.9                              | 479.1                                | 14.37                                     | 68.2                     | 257.8                   |
 
-When analyzing the metrics, YOLOv9 demonstrates a strong parameter-to-accuracy ratio, with higher mAP than YOLOv8 at each size. The YOLOv9c model achieves 53.0% mAP using only 25.5M parameters. However, YOLOv8 is faster on GPU at most sizes, with the YOLOv8n variant running in 1.47 ms on an [NVIDIA TensorRT](https://developer.nvidia.com/tensorrt) setup.
+Pair the models from smallest to largest (t/n, s/s, m/m, c/l, e/x). YOLOv9 has higher COCO mAP and fewer parameters in every pair. YOLOv8 runs faster on the T4 in four pairs. The exception is YOLOv9c, which reaches 53.0 mAP with 25.5M parameters and takes 7.16 ms per image compared with 9.06 ms for YOLOv8l.
+
+At 640 pixels, YOLOv9t reaches 38.3 mAP with 2.0M parameters. YOLOv8n reaches 37.3 mAP with 3.2M parameters and runs faster on the T4 at 1.47 ms per image versus 2.30 ms for YOLOv9t with [NVIDIA TensorRT](https://developer.nvidia.com/tensorrt).
 
 ## The Ultralytics Ecosystem Advantage
 
-A major consideration when choosing an architecture is the **Ease of Use** and the surrounding software ecosystem. Managing dependencies, writing custom data loaders, and handling complex export scripts can stall development. The integrated Ultralytics ecosystem handles these complexities.
-
-Whether you choose YOLOv8 or YOLOv9 (which is fully supported within the Ultralytics library), you benefit from a unified API, automatic [data augmentation techniques](https://docs.ultralytics.com/guides/yolo-data-augmentation), and streamlined [ONNX format](https://onnx.ai/) exporting. Ultralytics architectures also train efficiently and avoid the high CUDA memory use common in large transformer-based models.
+Use the same dataset split and training settings for YOLOv9t and YOLOv8n. Both use the same Python API for training, [data augmentation](https://docs.ultralytics.com/guides/yolo-data-augmentation), and [ONNX](https://onnx.ai/) export.
 
 ### Training Code Example
 
-Training either model using the Python API is straightforward and requires only a few lines of code.
+Run this example with `yolov8n.pt`, then use `yolov9t.pt` to repeat it. COCO8 is a small sample for checking the workflow. Use your own validation set to choose a model.
 
 ```python
 from ultralytics import YOLO
 
-# Load the preferred model (swap 'yolov9c.pt' with 'yolov8n.pt' as needed)
+# Use "yolov9t.pt" for the second run with the same settings
 model = YOLO("yolov8n.pt")
 
 # Train the model on your custom dataset

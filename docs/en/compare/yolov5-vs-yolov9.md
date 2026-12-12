@@ -86,29 +86,24 @@ As the table shows, YOLOv9 achieves higher raw accuracy at equivalent tiers, ref
 
 ## Training Methodologies and Ease of Use
 
-Much of the practical value of computer vision today lies in the accessibility of the toolchain.
+The table compares the original anchor-based YOLOv5s and YOLOv9s, both with 7.2M parameters. The Ultralytics package uses the anchor-free [YOLOv5su](https://docs.ultralytics.com/models/yolov5#performance-metrics) with 9.1M parameters. Benchmark that checkpoint separately on your target device.
 
 ### The Ultralytics Advantage
 
-While original research repositories for models like YOLOv9 are foundational, they often come with complex dependency matrices and boilerplate scripts. The [Ultralytics Python API](https://docs.ultralytics.com/usage/python) abstracts most of this complexity. With the Ultralytics ecosystem, you can train, evaluate, and export both YOLOv5 and YOLOv9 with an identical, unified syntax.
+Both small detectors use the same [Ultralytics Python API](https://docs.ultralytics.com/usage/python) for training and export. Change only the checkpoint name to repeat the run with YOLOv5su.
 
 ```python
 from ultralytics import YOLO
 
-# Load a pre-trained YOLOv5 model for fast deployment
-model_v5 = YOLO("yolov5su.pt")  # YOLOv5u: anchor-free YOLOv5 weights for the ultralytics package
-
-# Or leverage a YOLOv9 model for high-fidelity accuracy
-model_v9 = YOLO("yolov9c.pt")
-
-# Train on the COCO8 example dataset
-results = model_v9.train(data="coco8.yaml", epochs=50, imgsz=640)
-
-# Export the trained model to ONNX
-model_v9.export(format="onnx")
+# Repeat with "yolov5su.pt"
+model = YOLO("yolov9s.pt")
+model.train(data="coco8.yaml", epochs=1, imgsz=640, batch=2)
+model.export(format="onnx")
 ```
 
-This single-API approach provides broad **Versatility**, supporting not just detection but also instance segmentation, [pose estimation](https://docs.ultralytics.com/tasks/pose), and [oriented bounding boxes (OBB)](https://docs.ultralytics.com/tasks/obb), depending on the model chosen. Track training metrics with [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases).
+One epoch on COCO8 checks the workflow. For an accuracy comparison, train longer on your dataset with the same image size, training budget, and validation split. Track training metrics with [Ultralytics Platform logging](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases).
+
+YOLOv5u supports detection only. For [instance segmentation](https://docs.ultralytics.com/tasks/segment), use `yolov9c-seg.pt` or `yolov9e-seg.pt`. For [pose estimation](https://docs.ultralytics.com/tasks/pose) or [oriented bounding boxes (OBB)](https://docs.ultralytics.com/tasks/obb), use `yolo26n-pose.pt` or `yolo26n-obb.pt`, respectively.
 
 ## Ideal Use Cases and Real-World Applications
 

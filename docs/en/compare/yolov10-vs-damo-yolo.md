@@ -140,7 +140,7 @@ Training large models can quickly become computationally expensive. The Ultralyt
 
 !!! note "Experiment Tracking"
 
-    Track YOLOv10 training loss and validation mAP with [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases).
+    Track YOLOv10 training loss and validation mAP with [Ultralytics Platform logging](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases).
 
 ### Versatility Across Tasks
 

@@ -74,28 +74,20 @@ RTDETRv2-x reaches a peak [mean Average Precision (mAP)](https://www.ultralytics
 
 ## Training Efficiency and Code Simplicity
 
-One of the key strengths of the Ultralytics ecosystem is its unified API. If you choose the transformer architecture of RT-DETR for a compute-heavy task, you can still use it entirely within the Ultralytics Python package and switch models by changing a single line of code.
+RT-DETR-L and YOLOv5u use the same prediction and training calls. Only the model class and checkpoint change. The example saves predictions for the same image and runs one epoch on COCO8 to check YOLOv5u training. The table above benchmarks RTDETRv2 and anchor-based YOLOv5.
 
 ```python
 from ultralytics import RTDETR, YOLO
 
-# Load the Ultralytics YOLOv5 small model
-model_yolo = YOLO("yolov5su.pt")  # YOLOv5u: anchor-free YOLOv5 weights for the ultralytics package
+image = "https://ultralytics.com/images/bus.jpg"
+RTDETR("rtdetr-l.pt")(image)[0].save(filename="rtdetr.jpg")
+model = YOLO("yolov5su.pt")
+model(image)[0].save(filename="yolov5u.jpg")
 
-# Load the RT-DETR large model via Ultralytics
-model_rtdetr = RTDETR("rtdetr-l.pt")
-
-# Train YOLOv5 on your custom data
-model_yolo.train(data="coco8.yaml", epochs=100, imgsz=640)
-
-# Run inference with both models
-results_yolo = model_yolo("https://ultralytics.com/images/bus.jpg")
-results_rtdetr = model_rtdetr("https://ultralytics.com/images/bus.jpg")
-
-results_yolo[0].show()
+model.train(data="coco8.yaml", epochs=1, imgsz=640, batch=2)
 ```
 
-Track runs with [Ultralytics Platform](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases). The Ultralytics package also supports one-line exports to [ONNX](https://onnx.ai/) and [OpenVINO](https://docs.ultralytics.com/integrations/openvino).
+For an accuracy comparison, train both models longer on the same dataset split. Track runs with [Ultralytics Platform logging](https://docs.ultralytics.com/platform/train/cloud-training#remote-training) or [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases). The Ultralytics package also supports one-line exports to [ONNX](https://onnx.ai/) and [OpenVINO](https://docs.ultralytics.com/integrations/openvino).
 
 ## Real-World Applications and Ideal Use Cases
 
