@@ -50,5 +50,5 @@ uvx --from ultralytics-actions --with codespell ultralytics-actions-format # the
 
 - Production merges this repo with `docs/en/` from `ultralytics/ultralytics` and runs `zensical build --strict`; relative links may resolve only in that combined tree, and frontmatter that is not valid YAML (e.g. an unquoted `: `) breaks the whole build.
 - `links.yml` failures come from rendered pages on all four sites, mostly content that lives in other sources; fix the page's source, not this repo, unless the link is in `docs/en/compare/`.
-- Every CI check hits the live network by design; bot-protected domains are handled by the shared exclude regex, accept codes and `ultralytics/actions/retry` wrappers, so expect occasional flakes.
+- The link checks (`links.yml`, `links_local.yml`) and `download_websites.yml` hit the live network by design; `format.yml` does not; bot-protected domains are handled by the shared exclude regex, accept codes and `ultralytics/actions/retry` wrappers, so expect occasional flakes.
 - `tag.yml` is manual-only and gated to `glenn-jocher`; there is no version file or package publish.
