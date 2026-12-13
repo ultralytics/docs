@@ -66,7 +66,7 @@ The live documentation at [docs.ultralytics.com](https://docs.ultralytics.com) i
 
 - `links.yml` downloads rendered pages for `www.ultralytics.com`, `docs.ultralytics.com`, `academy.ultralytics.com`, and `handbook.ultralytics.com`, then checks links, spelling, and large images.
 - `publish.yml` triggers the centralized publisher on every push to `main`.
-- `links_local.yml` checks repository Markdown and HTML links on every push, pull request, and daily, with an optional broader link scan on manual runs.
+- `links_local.yml` checks repository Markdown and HTML links on pushes and pull requests to `main` and daily, with an optional broader link scan on manual runs.
 - `download_websites.yml` can download public website pages for inspection.
 
 Production combines this repository's content with the other documentation sources, validates the complete tree with `zensical build --strict`, and renders it through Ultralytics' centralized publishing service. This repository therefore has no standalone site build; use the workflows above to check published pages.

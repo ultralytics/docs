@@ -66,7 +66,7 @@ uv pip install -r requirements.txt
 
 - `links.yml` 下载 `www.ultralytics.com`、`docs.ultralytics.com`、`academy.ultralytics.com` 和 `handbook.ultralytics.com` 的渲染页面，然后检查链接、拼写和大图片。
 - `publish.yml` 在每次推送到 `main` 时触发集中发布服务。
-- `links_local.yml` 在每次推送、拉取请求时以及每天检查仓库中 Markdown 和 HTML 的链接，手动运行时可选择进行更广泛的链接扫描。
+- `links_local.yml` 在推送到 `main` 及向 `main` 发起拉取请求时以及每天检查仓库中 Markdown 和 HTML 的链接，手动运行时可选择进行更广泛的链接扫描。
 - `download_websites.yml` 可下载公开网站页面以供检查。
 
 生产环境会将本仓库的内容与其他文档来源合并，使用 `zensical build --strict` 验证完整的文档树，并通过 Ultralytics 的集中发布服务进行渲染。因此本仓库没有独立的站点构建流程；请使用上述工作流检查已发布的页面。

@@ -1,9 +1,5 @@
 # AGENTS.md
 
-This file provides guidance to AI coding agents (Claude Code, etc.) when working with code in this repository. CLAUDE.md is a symlink to this file.
-
-This repository (AGPL-3.0) holds public documentation source consumed by https://docs.ultralytics.com plus automated QA workflows that check links, spelling, and image sizes across Ultralytics websites.
-
 ## Core Principles (CRITICAL)
 
 **Less is more. The simplest solution is the best solution.** The action hierarchy for every change: **Delete > Replace > Add**.
@@ -31,24 +27,28 @@ After opening a PR:
 ## Commands
 
 ```bash
-uv pip install -r requirements.txt                                        # beautifulsoup4, requests, pandas (for utils/)
-python utils/check_image_sizes.py DOWNLOAD_DIR WEBSITE                    # flag images >750 KB, as links.yml runs it
-lychee --scheme 'https' './**/*.md' './**/*.html'                         # PR link check (simplified); CI flags are in links_local.yml
-npx prettier@3.8.5 --tab-width 4 --print-width 120 --write "docs/**/*.md" # docs Markdown, exactly as Ultralytics Actions runs it
-npx prettier@3.8.5 --print-width 120 --write "*.md" "**/*.yml"            # root Markdown and YAML
+uv pip install -r requirements.txt                                         # beautifulsoup4, requests, pandas for utils/
+python utils/check_image_sizes.py DOWNLOAD_DIR WEBSITE                     # flags images > 750 KB, as links.yml runs it per site
+uvx --from ultralytics-actions --with codespell ultralytics-actions-format # the bot's exact Ruff, Prettier and codespell pass
 ```
 
-- There is no test suite, build, or coverage — PR CI is `links_local.yml` (lychee over all repo `*.md`/`*.html` against the live web, so a dead URL fails CI) plus Ultralytics Actions in `format.yml`, which only toggles steps (Ruff, Prettier, codespell, headers, PR review); their flags live in `ultralytics/actions` `action.yml`.
+- There are no tests and no site build. PR CI is `links_local.yml` (frontmatter YAML check, then lychee over every repo `*.md`/`*.html` against the live web, so a dead URL fails the PR) plus Ultralytics Actions in `format.yml`.
 
-## Architecture
+## Where to look
 
-This repo is one public content source for https://docs.ultralytics.com. Additional source lives in `ultralytics/ultralytics` under `docs/en/`; the centralized validation path combines the sources before running `zensical build --strict`. Relative links may therefore resolve only in the complete content tree. This repository intentionally has no standalone Zensical configuration or site build; the centralized publisher renders and deploys production.
-
-Workflows: `publish.yml` triggers the centralized publisher on every `main` push; `links.yml` downloads rendered www/docs/academy/handbook sites and checks links, spelling, and image sizes; `links_local.yml` checks repository links on push, PR, and daily; `download_websites.yml` is manual-only; and `stale.yml` manages inactive issues and PRs. Releases are manual: `tag.yml` is `workflow_dispatch`-only and gated to `github.repository == 'ultralytics/docs' && github.actor == 'glenn-jocher'`; there is no version file or package publish.
+- Model comparison pages → `docs/en/compare/` (`index.md` hub plus one `<a>-vs-<b>.md` page per pair); the only content in this repo.
+- Published-site QA (links, spelling, image sizes for www/docs/academy/handbook) → `.github/workflows/links.yml` + `utils/check_image_sizes.py`.
+- Repo link and frontmatter checks → `links_local.yml`; production deploy hook on `main` pushes → `publish.yml`; lychee URL ignores → `.lycheeignore`.
 
 ## Conventions
 
-- Every `.py`/`.yml` file opens with the `# Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license` header — Ultralytics Actions adds it automatically, so don't add or revert these manually.
-- Pairwise compare pages follow a fixed shape: YAML frontmatter (`title`, `comments: true`, `description`, `keywords` — the `index.md` hub omits `title`), a `<canvas>` whose `active-models` data is rendered by the centralized publisher, and benchmark tables where **bold** marks the better value; model `{ .md-button }` links (usually "Learn more about <model>") point to platform.ultralytics.com only for models with Platform pages (YOLO26, YOLO11, YOLOv8, YOLOv5) and to docs.ultralytics.com or GitHub for the rest.
-- Link-checker exclusions live in `.lycheeignore` (one regex per line) and in the `--exclude` lists inside `links.yml`/`links_local.yml`; the bot-protected-domain regex and `--accept` codes are duplicated verbatim in all three lychee calls (one in `links.yml`, two in `links_local.yml`) and must stay in sync, while the other `--exclude` patterns are workflow-specific.
-- All CI checks hit the live network by design (link checks, website downloads, the publish hook); expect occasional flakes from bot-protected domains, handled via `ultralytics/actions/retry` wrappers plus the accept-code and exclude lists.
+- Compare pages share one shape: YAML frontmatter (`title`, `comments: true`, `description`, `keywords`; the `index.md` hub omits `title`), a `<canvas id="modelComparisonChart" ... active-models='[...]'>` whose chart the publisher renders, and benchmark tables where **bold** marks the better value. `{ .md-button }` model links go to platform.ultralytics.com only for YOLO26, YOLO11, YOLOv8 and YOLOv5 (the models with Platform pages) and to docs.ultralytics.com or GitHub otherwise.
+- Prettier formats Markdown under `docs/` with `--tab-width 4` (nested list items indent 4 spaces); Ultralytics Actions auto-commits formatting and license headers to PRs.
+- The bot-protected-domain `--exclude` regex and `--accept` codes are duplicated verbatim in the three lychee calls (one in `links.yml`, two in `links_local.yml`) and must stay in sync; the second `--exclude` in each workflow is workflow-specific.
+
+## Pitfalls
+
+- Production merges this repo with `docs/en/` from `ultralytics/ultralytics` and runs `zensical build --strict`; relative links may resolve only in that combined tree, and frontmatter that is not valid YAML (e.g. an unquoted `: `) breaks the whole build.
+- `links.yml` failures come from rendered pages on all four sites, mostly content that lives in other sources; fix the page's source, not this repo, unless the link is in `docs/en/compare/`.
+- Every CI check hits the live network by design; bot-protected domains are handled by the shared exclude regex, accept codes and `ultralytics/actions/retry` wrappers, so expect occasional flakes.
+- `tag.yml` is manual-only and gated to `glenn-jocher`; there is no version file or package publish.
