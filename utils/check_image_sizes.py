@@ -1,6 +1,5 @@
 # Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
 
-import os
 import re
 import sys
 from collections import defaultdict
@@ -128,31 +127,10 @@ def check_image_sizes(download_dir, website, threshold_kb=750, max_workers=32, i
 
     if large_images:
         print(f"\n⚠️ Found {len(large_images)} images > {threshold_kb} KB")
-        output = [f"*{len(large_images)} images > {threshold_kb}KB*"]
-        for size_kb, fmt, pages, url in large_images[:10]:
-            # Extract filename from URL for concise display
-            filename = Path(urlparse(url).path).name or "image"
-            # Append format if filename doesn't have an extension
-            if not Path(filename).suffix and fmt:
-                filename = f"{filename}{fmt}"
-            # Truncate from start if too long, keeping extension visible
-            if len(filename) > 40:
-                filename = f"...{filename[-37:]}"
-            # Get first page URL for context
-            page_url = next(iter(unique_images[url]))
-            # Format as Slack hyperlink to avoid auto-expansion: <url|text>
-            output.append(f"• {size_kb:.0f}KB <{url}|{filename}> ➜ {page_url}")
-        if len(large_images) > 10:
-            repo = os.environ.get("GITHUB_REPOSITORY", "")
-            run_id = os.environ.get("GITHUB_RUN_ID", "")
-            if repo and run_id:
-                output.append(
-                    f"...{len(large_images) - 10} more ➜ <https://github.com/{repo}/actions/runs/{run_id}|Action summary>"
-                )
-
-        result = "\\n".join(output)
-        with open(os.environ.get("GITHUB_ENV", os.devnull), "a") as f:
-            f.write(f"IMAGE_RESULTS<<EOF\n{result}\nEOF\n")
+        for size_kb, _, _, url in large_images:
+            print(f"{size_kb:.1f} KB {url}")
+            for page in sorted(unique_images[url]):
+                print(f"  {page}")
         return 1
     else:
         print(f"\n✅ No images > {threshold_kb} KB")
