@@ -39,8 +39,6 @@ Created by researchers at the Alibaba Group, DAMO-YOLO focuses heavily on Neural
 - **arXiv:** [2211.15444v2](https://arxiv.org/abs/2211.15444v2)
 - **GitHub:** [tinyvision/DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO)
 
-[Learn more about DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO/blob/master/README.md){ .md-button }
-
 ## Architectural Innovations
 
 Both models leverage unique structural concepts to achieve their real-time performance, though their approaches differ significantly.
@@ -124,9 +122,7 @@ YOLOv5 is a strong choice for:
 - **Resource-Constrained Training:** Environments with limited GPU resources where YOLOv5's efficient training pipeline and lower memory requirements are advantageous.
 - **Extensive Export Format Support:** Projects requiring deployment across many formats including [ONNX](https://docs.ultralytics.com/integrations/onnx), [TensorRT](https://docs.ultralytics.com/integrations/tensorrt), [CoreML](https://docs.ultralytics.com/integrations/coreml), and [LiteRT](https://docs.ultralytics.com/integrations/litert).
 
-### When to Choose DAMO-YOLO
-
-DAMO-YOLO is recommended for:
+### DAMO-YOLO Use Cases
 
 - **High-Throughput Video Analytics:** Processing high-FPS video streams on fixed NVIDIA GPU infrastructure where batch-1 throughput is the primary metric.
 - **Industrial Manufacturing Lines:** Scenarios with strict GPU latency constraints on dedicated hardware, such as real-time quality inspection on assembly lines.

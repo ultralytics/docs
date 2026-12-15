@@ -42,8 +42,6 @@ RTDETRv2 uses an end-to-end transformer architecture that avoids NMS. It improve
 - **Resource Intensive:** [Transformer](https://www.ultralytics.com/glossary/transformer) architectures typically require more CUDA memory during training than CNNs, making them expensive to fine-tune on standard hardware.
 - **Inference Speed Variability:** While fast, the heavy attention calculations can lead to lower [FPS in computer vision](https://www.ultralytics.com/blog/understanding-the-role-of-fps-in-computer-vision) on edge devices lacking dedicated AI accelerators.
 
-[Learn more about RTDETRv2](https://github.com/lyuwenyu/RT-DETR/tree/main/rtdetrv2_pytorch#readme){ .md-button }
-
 ## YOLOv10: Real-Time End-to-End Object Detection
 
 YOLOv10 represents a major shift in the [YOLO object detection](https://www.ultralytics.com/glossary/object-detection-architectures) lineage by addressing the long-standing NMS bottleneck directly within a CNN framework.
@@ -92,7 +90,7 @@ When evaluating models for production, accuracy has to be weighed against comput
 | YOLOv10l   | 640                         | 53.2                              | -                                    | 7.28                                      | 24.4                     | 120.3                   |
 | YOLOv10x   | 640                         | **54.4**                          | -                                    | 10.70                                     | 29.5                     | 160.4                   |
 
-RTDETRv2 is slightly more accurate at the small, medium, and large scales (48.1, 51.9, and 53.4 mAP versus 46.3, 51.1, and 53.2 for YOLOv10s, m, and l), but YOLOv10 is faster and smaller at every scale. YOLOv10x matches RTDETRv2-x in accuracy (54.4 vs 54.3 mAP) with 29.5M instead of 76M parameters and 10.70 ms instead of 15.03 ms TensorRT latency. The nano and small variants make YOLOv10 attractive for [edge computing and AIoT](https://www.ultralytics.com/blog/edge-ai-and-aiot-upgrade-any-camera-with-ultralytics-yolov8-in-a-no-code-way) applications.
+RTDETRv2 is slightly more accurate at the small, medium, and large scales (48.1, 51.9, and 53.4 mAP versus 46.3, 51.1, and 53.2 for YOLOv10s, m, and l), but YOLOv10 is faster and smaller at every scale. YOLOv10x matches RTDETRv2-x in accuracy (54.4 vs 54.3 mAP) with 29.5M instead of 76M parameters and 10.70 ms instead of 15.03 ms TensorRT latency. For [edge computing and AIoT](https://www.ultralytics.com/blog/edge-ai-and-aiot-upgrade-any-camera-with-ultralytics-yolov8-in-a-no-code-way), compare peak memory and latency on the device itself.
 
 !!! tip "Choosing the Right Scale"
 
@@ -102,17 +100,13 @@ RTDETRv2 is slightly more accurate at the small, medium, and large scales (48.1,
 
 Choosing between RT-DETR and YOLOv10 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose RT-DETR
-
-RT-DETR is a strong choice for:
+### RT-DETR Use Cases
 
 - **Transformer-Based Detection Research:** Projects exploring attention mechanisms and transformer architectures for end-to-end object detection without NMS.
 - **High-Accuracy Scenarios with Flexible Latency:** Applications where detection accuracy is the top priority and slightly higher inference latency is acceptable.
 - **Large Object Detection:** Scenes with primarily medium-to-large objects where the global attention mechanism of transformers provides a natural advantage.
 
-### When to Choose YOLOv10
-
-YOLOv10 is recommended for:
+### YOLOv10 Use Cases
 
 - **NMS-Free Real-Time Detection:** Applications that benefit from end-to-end detection without Non-Maximum Suppression, reducing deployment complexity.
 - **Balanced Speed-Accuracy Tradeoffs:** Projects requiring a strong balance between inference speed and detection accuracy across various model scales.

@@ -28,8 +28,6 @@ DAMO-YOLO introduces several technical innovations for real-time object detectio
 - **ZeroHead Design:** A heavily simplified detection head that minimizes the computational complexity of the final prediction layers.
 - **AlignedOTA and Distillation:** DAMO-YOLO employs Aligned Optimal Transport Assignment (AlignedOTA) to resolve label assignment ambiguities, paired with a knowledge distillation enhancement strategy to boost the accuracy of smaller student models using larger teacher networks.
 
-[Learn more about DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO/blob/master/README.md){ .md-button }
-
 ## The Ultralytics Advantage: YOLO26
 
 Released on January 14, 2026, by Glenn Jocher and Jing Qiu at [Ultralytics](https://www.ultralytics.com), **YOLO26** is the current recommended Ultralytics model for accessible, high-performance vision AI. Building on [YOLO11](https://docs.ultralytics.com/models/yolo11) and [YOLOv10](https://docs.ultralytics.com/models/yolov10), YOLO26 is designed from the ground up for edge-first deployment, multi-task versatility, and ease of use.
@@ -123,9 +121,7 @@ If a project demands more than just object detection—such as analyzing player 
 
 Choosing between DAMO-YOLO and YOLO26 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose DAMO-YOLO
-
-DAMO-YOLO is a strong choice for:
+### DAMO-YOLO Use Cases
 
 - **High-Throughput Video Analytics:** Processing high-FPS video streams on fixed NVIDIA GPU infrastructure where batch-1 throughput is the primary metric.
 - **Industrial Manufacturing Lines:** Scenarios with strict GPU latency constraints on dedicated hardware, such as real-time quality inspection on assembly lines.

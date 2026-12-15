@@ -73,8 +73,6 @@ The core of EfficientDet is the **Bi-directional Feature Pyramid Network (BiFPN)
 - **Slower Training:** Training EfficientDet from scratch is slow and requires careful hyperparameter tuning compared to the rapid convergence of YOLO architectures.
 - **Inference Speed:** While parameter-efficient, the complex BiFPN operations often result in slower real-world inference speeds on standard hardware compared to highly optimized YOLO models.
 
-[Learn more about EfficientDet](https://github.com/google/automl/tree/master/efficientdet){ .md-button }
-
 ## Performance and Benchmarks
 
 The real test of these models is their empirical performance on standard benchmarks like the [COCO dataset](https://cocodataset.org/). The table below illustrates the critical differences in parameter count, floating-point operations (FLOPs), and inference latency on [NVIDIA T4 GPUs](https://www.nvidia.com/en-us/data-center/tesla-t4/).
@@ -103,17 +101,13 @@ YOLOv10 holds a large advantage in GPU inference speed. For example, YOLOv10s ac
 
 Choosing between YOLOv10 and EfficientDet depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose YOLOv10
-
-YOLOv10 is a strong choice for:
+### YOLOv10 Use Cases
 
 - **NMS-Free Real-Time Detection:** Applications that benefit from end-to-end detection without Non-Maximum Suppression, reducing deployment complexity.
 - **Balanced Speed-Accuracy Tradeoffs:** Projects requiring a strong balance between inference speed and detection accuracy across various model scales.
 - **Consistent-Latency Applications:** Deployment scenarios where predictable inference times are critical, such as [robotics](https://www.ultralytics.com/glossary/robotics) or autonomous systems.
 
-### When to Choose EfficientDet
-
-EfficientDet is recommended for:
+### EfficientDet Use Cases
 
 - **Google Cloud and TPU Pipelines:** TensorFlow-based systems on Google Cloud TPU infrastructure, where EfficientDet's reference implementation supports TPU training.
 - **Compound Scaling Research:** Academic benchmarking focused on studying the effects of balanced network depth, width, and resolution scaling.

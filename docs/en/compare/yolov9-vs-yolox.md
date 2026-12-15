@@ -39,8 +39,6 @@ Released in mid-2021, YOLOX shifted the YOLO series toward an anchor-free design
 
 While YOLOX was influential in its time, achieving excellent [mean average precision (mAP)](https://www.ultralytics.com/glossary/mean-average-precision-map) and eliminating anchor box hyperparameter tuning, its underlying architecture has since been surpassed by modern networks that better balance parameter count and feature retention.
 
-[Learn more about YOLOX](https://github.com/Megvii-BaseDetection/YOLOX){ .md-button }
-
 !!! note "Anchor-Free Evolution"
 
     Both YOLOX and newer Ultralytics models embrace anchor-free designs, reducing the complexity of hyperparameter tuning and improving generalization across diverse datasets.
@@ -114,17 +112,13 @@ For robotics navigation, missing small objects can be catastrophic. The GELAN ar
 
 Choosing between YOLOv9 and YOLOX depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose YOLOv9
-
-YOLOv9 is a strong choice for:
+### YOLOv9 Use Cases
 
 - **Information Bottleneck Research:** Academic projects studying Programmable Gradient Information (PGI) and Generalized Efficient Layer Aggregation Network (GELAN) architectures.
 - **Gradient Flow Optimization Studies:** Research focused on understanding and mitigating information loss in deep network layers during training.
 - **High-Accuracy Detection Benchmarking:** Scenarios where YOLOv9's strong COCO benchmark performance is needed as a reference point for architectural comparisons.
 
-### When to Choose YOLOX
-
-YOLOX is recommended for:
+### YOLOX Use Cases
 
 - **Anchor-Free Detection Research:** Academic research using YOLOX's clean, anchor-free architecture as a baseline for experimenting with new detection heads or loss functions.
 - **Ultra-Lightweight Edge Devices:** Deploying on microcontrollers or legacy mobile hardware where the YOLOX-Nano variant's extremely small footprint (0.91M parameters) is critical.

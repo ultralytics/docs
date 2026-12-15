@@ -105,7 +105,7 @@ predictions[0].show()
 
 Choosing between these architectures often comes down to the specific constraints of your deployment environment.
 
-### When to Choose YOLOv7
+### YOLOv7 Use Cases
 
 - **Legacy Benchmarking:** Suitable for researchers needing a fixed baseline to compare against 2022's architectural standards.
 - **Pre-Existing Heavy Infrastructure:** Environments built around NVIDIA V100 or A100 GPUs where YOLOv7's output tensors are embedded in a legacy C++ pipeline.

@@ -21,13 +21,9 @@ Understanding the core mechanics of these models is crucial for machine learning
 
 Building on the success of the original RT-DETR, RTDETRv2 utilizes a hybrid encoder and a [transformer decoder](https://arxiv.org/abs/1706.03762). This design allows the model to process global context effectively, making it very good at distinguishing between overlapping objects in dense scenes. The most significant advantage of this architecture is its native [NMS-free (Non-Maximum Suppression)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) design. By eliminating the NMS post-processing step, RTDETRv2 streamlines the inference pipeline and ensures more stable latency across varying hardware configurations.
 
-[Learn more about RTDETRv2](https://github.com/lyuwenyu/RT-DETR/tree/main/rtdetrv2_pytorch){ .md-button }
-
 ### DAMO-YOLO: Advancing CNN Efficiency
 
 DAMO-YOLO, on the other hand, remains rooted in the CNN-based YOLO lineage but introduces several notable enhancements. It uses Neural Architecture Search ([NAS](https://www.ultralytics.com/glossary/neural-architecture-search-nas)) to optimize its backbone for feature extraction efficiency. It also incorporates an efficient RepGFPN (Reparameterized Generalized Feature Pyramid Network) and a ZeroHead design, alongside AlignedOTA and [knowledge distillation](https://www.ultralytics.com/glossary/knowledge-distillation) techniques. These innovations allow DAMO-YOLO to achieve rapid inference speeds while maintaining a competitive mAP<sup>val</sup><sub>50-95</sub> score.
-
-[Learn more about DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO){ .md-button }
 
 !!! note "Architectural Divergence"
 

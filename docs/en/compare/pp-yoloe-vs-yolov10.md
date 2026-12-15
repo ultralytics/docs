@@ -30,8 +30,6 @@ Developed by the PaddlePaddle Authors at Baidu, PP-YOLOE+ is an evolutionary ste
 
 **Weaknesses:** The primary drawback of PP-YOLOE+ is its heavy reliance on the PaddlePaddle ecosystem, which can be less intuitive for developers accustomed to PyTorch. It also requires traditional Non-Maximum Suppression (NMS) for post-processing, which adds latency and deployment complexity.
 
-[Learn more about PP-YOLOE+](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md){ .md-button }
-
 ### YOLOv10 Overview
 
 Released by researchers at Tsinghua University, YOLOv10 brought a significant architectural shift by eliminating NMS from the inference pipeline.
@@ -124,17 +122,13 @@ model.export(format="onnx", simplify=True)
 
 Choosing between PP-YOLOE+ and YOLOv10 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose PP-YOLOE+
-
-PP-YOLOE+ is a strong choice for:
+### PP-YOLOE+ Use Cases
 
 - **PaddlePaddle Ecosystem Integration:** Organizations with existing infrastructure built on [Baidu's PaddlePaddle](https://www.paddlepaddle.org.cn/) framework and tooling.
 - **Paddle Lite Edge Deployment:** Deploying to hardware with highly optimized inference kernels specifically for the Paddle Lite or Paddle inference engine.
 - **High-Accuracy Server-Side Detection:** Scenarios prioritizing maximum detection accuracy on powerful GPU servers where framework dependency is not a concern.
 
-### When to Choose YOLOv10
-
-YOLOv10 is recommended for:
+### YOLOv10 Use Cases
 
 - **NMS-Free Real-Time Detection:** Applications that benefit from end-to-end detection without Non-Maximum Suppression, reducing deployment complexity.
 - **Balanced Speed-Accuracy Tradeoffs:** Projects requiring a strong balance between inference speed and detection accuracy across various model scales.
@@ -150,6 +144,6 @@ For most new projects, Ultralytics YOLO26 offers the best combination of perform
 
 ## Conclusion
 
-PP-YOLOE+ remains a dependable option for teams committed to the Baidu ecosystem and industrial server environments. YOLOv10 is an important academic milestone that proved the viability of NMS-free, real-time detection.
+PP-YOLOE+ uses the PaddlePaddle ecosystem. YOLOv10 introduced an end-to-end approach to real-time detection without NMS.
 
 However, for developers seeking the best blend of accuracy, fast inference, and multi-task capabilities, **Ultralytics YOLO26** is the recommended choice. Its innovations in training efficiency and edge-first deployment make it a robust and versatile solution for production-grade computer vision.

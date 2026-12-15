@@ -73,17 +73,13 @@ The data reveals that YOLOv6-3.0n offers the fastest inference, making it suitab
 
 Choosing between YOLOv6 and YOLOv7 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose YOLOv6
-
-YOLOv6 is a strong choice for:
+### YOLOv6 Use Cases
 
 - **Industrial Hardware-Aware Deployment:** Scenarios where the model's hardware-aware design and efficient reparameterization provide optimized performance on specific target hardware.
 - **Fast Single-Stage Detection:** Applications prioritizing raw inference speed on GPU for real-time video processing in controlled environments.
 - **Meituan Ecosystem Integration:** Teams already working within [Meituan's](https://www.meituan.com/) technology stack and deployment infrastructure.
 
-### When to Choose YOLOv7
-
-YOLOv7 is recommended for:
+### YOLOv7 Use Cases
 
 - **Academic Benchmarking:** Reproducing 2022-era state-of-the-art results or studying the effects of E-ELAN and trainable bag-of-freebies techniques.
 - **Reparameterization Research:** Investigating planned reparameterized convolutions and compound model scaling strategies.

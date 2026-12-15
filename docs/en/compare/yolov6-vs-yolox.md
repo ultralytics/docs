@@ -55,8 +55,6 @@ Additionally, YOLOX built strong data augmentation strategies (such as MixUp and
 
     The decoupled head in YOLOX was a major milestone, inspiring subsequent generations of detection models by proving that separating task-specific features leads to higher overall accuracy.
 
-[Learn more about YOLOX](https://github.com/Megvii-BaseDetection/YOLOX){ .md-button }
-
 ## Performance and Metrics Comparison
 
 When comparing these models head-to-head, trade-offs between speed, parameter count, and accuracy become evident. Below is a detailed performance table highlighting key models from both families.
@@ -81,17 +79,13 @@ While YOLOX offers very lightweight variants like the Nano, YOLOv6-3.0 scales be
 
 Choosing between YOLOv6 and YOLOX depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose YOLOv6
-
-YOLOv6 is a strong choice for:
+### YOLOv6 Use Cases
 
 - **Industrial Hardware-Aware Deployment:** Scenarios where the model's hardware-aware design and efficient reparameterization provide optimized performance on specific target hardware.
 - **Fast Single-Stage Detection:** Applications prioritizing raw inference speed on GPU for real-time video processing in controlled environments.
 - **Meituan Ecosystem Integration:** Teams already working within [Meituan's](https://www.meituan.com/) technology stack and deployment infrastructure.
 
-### When to Choose YOLOX
-
-YOLOX is recommended for:
+### YOLOX Use Cases
 
 - **Anchor-Free Detection Research:** Academic research using YOLOX's clean, anchor-free architecture as a baseline for experimenting with new detection heads or loss functions.
 - **Ultra-Lightweight Edge Devices:** Deploying on microcontrollers or legacy mobile hardware where the YOLOX-Nano variant's extremely small footprint (0.91M parameters) is critical.

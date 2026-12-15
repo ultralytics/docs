@@ -17,8 +17,8 @@ This guide compares the two models, analyzing their architectural innovations, [
 
 Both models achieve strong results, but they cater to different deployment constraints and development ecosystems.
 
-- **Choose YOLOv9 if:** You need efficient parameter utilization and fast inference on edge devices. YOLOv9 focuses on CNN parameter efficiency, making it well suited to environments where computational resources are strictly limited.
-- **Choose RTDETRv2 if:** You require the global context modeling that transformers provide, particularly in scenes with severe occlusion or complex object relationships, and you have the hardware to support a slightly heavier architecture.
+- **YOLOv9** uses a convolutional architecture. For edge devices, measure inference time and memory use on the target hardware.
+- **RTDETRv2** uses attention to model relationships across the image. Compare recall on occluded objects and measure peak memory.
 - **Choose YOLO26 (Recommended) if:** You want NMS-free inference with CNN efficiency. As the newest generation available on [Ultralytics Platform](https://platform.ultralytics.com), YOLO26 features an optional **End-to-End NMS-Free Design** (`nms=False`, similar to DETR models), eliminating post-processing bottlenecks, and YOLO26n offers up to 43% faster CPU inference than YOLO11n.
 
 ## Technical Specifications and Authorship
@@ -42,8 +42,6 @@ Understanding the origins and design intent of these models provides useful cont
 - **Date:** 2024-07-24
 - **arXiv:** [https://arxiv.org/abs/2407.17140](https://arxiv.org/abs/2407.17140)
 - **GitHub:** [lyuwenyu/RT-DETR](https://github.com/lyuwenyu/RT-DETR/tree/main/rtdetrv2_pytorch)
-
-[Learn more about RTDETRv2](https://github.com/lyuwenyu/RT-DETR/tree/main/rtdetrv2_pytorch){ .md-button }
 
 ## Architectural Innovations
 
@@ -119,7 +117,7 @@ A major limitation of specialized models like RTDETRv2 is their narrow focus on 
 
 ### High-Speed Edge Analytics
 
-For retail environments or manufacturing lines requiring real-time product recognition on edge devices, **YOLOv9** is the stronger choice. Its GELAN architecture provides high throughput on constrained hardware like the [NVIDIA Jetson](https://docs.ultralytics.com/guides/nvidia-jetson) series, enabling automated quality control without significant lag.
+For retail or manufacturing applications running on devices such as the [NVIDIA Jetson](https://docs.ultralytics.com/guides/nvidia-jetson) series, measure YOLOv9 throughput at the camera input resolution.
 
 ### Complex Scene Analysis
 
@@ -129,17 +127,13 @@ In scenarios such as dense crowd monitoring or complex traffic intersections whe
 
 Choosing between YOLOv9 and RT-DETR depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose YOLOv9
-
-YOLOv9 is a strong choice for:
+### YOLOv9 Use Cases
 
 - **Information Bottleneck Research:** Academic projects studying Programmable Gradient Information (PGI) and Generalized Efficient Layer Aggregation Network (GELAN) architectures.
 - **Gradient Flow Optimization Studies:** Research focused on understanding and mitigating information loss in deep network layers during training.
 - **High-Accuracy Detection Benchmarking:** Scenarios where YOLOv9's strong COCO benchmark performance is needed as a reference point for architectural comparisons.
 
-### When to Choose RT-DETR
-
-RT-DETR is recommended for:
+### RT-DETR Use Cases
 
 - **Transformer-Based Detection Research:** Projects exploring attention mechanisms and transformer architectures for end-to-end object detection without NMS.
 - **High-Accuracy Scenarios with Flexible Latency:** Applications where detection accuracy is the top priority and slightly higher inference latency is acceptable.

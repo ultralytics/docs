@@ -29,8 +29,6 @@ Developed to push the boundaries of real-time detection, DAMO-YOLO leverages aut
 
 DAMO-YOLO is built around a Neural Architecture Search (NAS) backbone that optimizes for both speed and accuracy. It introduces the RepGFPN (Reparameterized Generalized Feature Pyramid Network), which enhances feature fusion while maintaining high inference speeds. Furthermore, its ZeroHead design minimizes the computational overhead typically associated with detection heads. The model also uses AlignedOTA (Aligned Optimal Transport Assignment) label assignment and knowledge distillation, so even the smallest variants learn rich representations from larger models.
 
-[Learn more about DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO){ .md-button }
-
 ### EfficientDet: Scalability Through Compound Scaling
 
 Contrasting with the speed-first approach, EfficientDet focuses on systematic scalability across various compute budgets.
@@ -44,8 +42,6 @@ Contrasting with the speed-first approach, EfficientDet focuses on systematic sc
 - **GitHub:** [https://github.com/google/automl/tree/master/efficientdet](https://github.com/google/automl/tree/master/efficientdet)
 
 EfficientDet introduces the BiFPN (Bidirectional Feature Pyramid Network), which enables fast multi-scale feature fusion. Unlike traditional methods that scale up architectures by arbitrarily adding layers or channels, EfficientDet uses a compound scaling method that uniformly scales the resolution, depth, and width of the backbone, feature network, and box/class prediction networks simultaneously. This allowed it to achieve state-of-the-art accuracy at the time of its release on high-end hardware, while offering smaller variants for constrained environments.
-
-[Learn more about EfficientDet](https://github.com/google/automl/tree/master/efficientdet){ .md-button }
 
 ## Performance and Metrics Comparison
 
@@ -73,17 +69,13 @@ EfficientDet-d7 achieves the highest overall accuracy, making it suitable for de
 
 Choosing between DAMO-YOLO and EfficientDet depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose DAMO-YOLO
-
-DAMO-YOLO is a strong choice for:
+### DAMO-YOLO Use Cases
 
 - **High-Throughput Video Analytics:** Processing high-FPS video streams on fixed NVIDIA GPU infrastructure where batch-1 throughput is the primary metric.
 - **Industrial Manufacturing Lines:** Scenarios with strict GPU latency constraints on dedicated hardware, such as real-time quality inspection on assembly lines.
 - **Neural Architecture Search Research:** Studying the effects of automated architecture search (MAE-NAS) and efficient reparameterized backbones on detection performance.
 
-### When to Choose EfficientDet
-
-EfficientDet is recommended for:
+### EfficientDet Use Cases
 
 - **Google Cloud and TPU Pipelines:** TensorFlow-based systems on Google Cloud TPU infrastructure, where EfficientDet's reference implementation supports TPU training.
 - **Compound Scaling Research:** Academic benchmarking focused on studying the effects of balanced network depth, width, and resolution scaling.

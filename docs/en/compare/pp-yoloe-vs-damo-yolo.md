@@ -34,8 +34,6 @@ PP-YOLOE+ introduces several architectural enhancements to improve upon previous
 - **GitHub:** [PaddlePaddle/PaddleDetection](https://github.com/PaddlePaddle/PaddleDetection/)
 - **Docs:** [PP-YOLOE+ Documentation](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md)
 
-[Learn more about PP-YOLOE+](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md){ .md-button }
-
 ## DAMO-YOLO: Neural Architecture Search at the Edge
 
 Created by the [Alibaba DAMO Academy](https://damo.alibaba.com/), DAMO-YOLO takes a distinctly different approach. Instead of manually designing the backbone, the research team used Neural Architecture Search (NAS) to discover efficient network topologies tailored for strict latency constraints.
@@ -57,8 +55,6 @@ DAMO-YOLO emphasizes low latency and high accuracy through an automated and dist
 - **arXiv:** [2211.15444v2](https://arxiv.org/abs/2211.15444v2)
 - **GitHub:** [tinyvision/DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO)
 - **Docs:** [DAMO-YOLO Documentation](https://github.com/tinyvision/DAMO-YOLO/blob/master/README.md)
-
-[Learn more about DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO){ .md-button }
 
 !!! tip "Framework Lock-in"
 
@@ -125,8 +121,8 @@ model.export(format="onnx")
 
 Selecting the right computer vision architecture depends heavily on your team's ecosystem integration and deployment targets.
 
-- **Choose PP-YOLOE+** if your entire pipeline is deeply embedded in the Baidu PaddlePaddle ecosystem. It remains a good choice for static image analysis on powerful servers where maximizing accuracy is the primary objective.
-- **Choose DAMO-YOLO** if you are conducting specific research into Neural Architecture Search algorithms, or if you have the engineering resources to maintain complex distillation pipelines to achieve aggressive TensorRT latency targets.
+- **PP-YOLOE+** uses PaddlePaddle. For server-side image analysis, compare accuracy and throughput at the intended batch size.
+- **DAMO-YOLO** uses neural architecture search and distillation. Measure TensorRT latency on the target GPU and account for the compute needed for training.
 - **Choose Ultralytics YOLO26** for almost all modern production scenarios. The [Ultralytics ecosystem](https://www.ultralytics.com) provides extensive documentation, lower memory requirements, and a streamlined API. Whether you are building [automated quality control](https://www.ultralytics.com/solutions/computer-vision-in-manufacturing) systems or running real-time tracking on a Raspberry Pi, YOLO26's NMS-free architecture delivers fast, stable, and accurate results out of the box.
 
 For developers exploring other solutions, the Ultralytics documentation also provides extensive resources on the widely adopted [YOLOv8](https://platform.ultralytics.com/ultralytics/yolov8) and the robust [YOLO11](https://docs.ultralytics.com/models/yolo11), ensuring you have the right model for any computer vision challenge.

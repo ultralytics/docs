@@ -77,17 +77,13 @@ YOLOv10 achieves higher [mean average precision (mAP)](https://www.ultralytics.c
 
 Choosing between YOLOv6 and YOLOv10 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose YOLOv6
-
-YOLOv6 is a strong choice for:
+### YOLOv6 Use Cases
 
 - **Industrial Hardware-Aware Deployment:** Scenarios where the model's hardware-aware design and efficient reparameterization provide optimized performance on specific target hardware.
 - **Fast Single-Stage Detection:** Applications prioritizing raw inference speed on GPU for real-time video processing in controlled environments.
 - **Meituan Ecosystem Integration:** Teams already working within [Meituan's](https://www.meituan.com/) technology stack and deployment infrastructure.
 
-### When to Choose YOLOv10
-
-YOLOv10 is recommended for:
+### YOLOv10 Use Cases
 
 - **NMS-Free Real-Time Detection:** Applications that benefit from end-to-end detection without Non-Maximum Suppression, reducing deployment complexity.
 - **Balanced Speed-Accuracy Tradeoffs:** Projects requiring a strong balance between inference speed and detection accuracy across various model scales.

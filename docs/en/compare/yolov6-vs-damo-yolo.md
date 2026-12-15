@@ -40,8 +40,6 @@ Created by [Alibaba Group](https://www.alibabagroup.com/), DAMO-YOLO uses Neural
 
 DAMO-YOLO stands out with its RepGFPN (Reparameterized Generalized Feature Pyramid Network) for efficient multi-scale feature fusion and its ZeroHead design, which significantly reduces the computational overhead in the detection head. It also incorporates AlignedOTA label assignment and knowledge distillation techniques to boost accuracy without inflating the model's parameter count.
 
-[Learn more about DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO){ .md-button }
-
 !!! note "Distillation Overhead"
 
     While DAMO-YOLO achieves excellent accuracy, its heavy reliance on knowledge distillation during training requires a much larger "teacher" model. This significantly increases the [CUDA memory](https://docs.pytorch.org/docs/stable/notes/cuda.html) required during the training phase compared to simpler architectures.
@@ -110,12 +108,12 @@ model.export(format="onnx")
 
 Choosing the right architecture depends on your deployment constraints:
 
-### When to use YOLOv6-3.0
+### YOLOv6-3.0 Use Cases
 
 - **High-Batch Video Analytics:** Excellent for processing dense video streams on enterprise GPU servers where TensorRT can be fully utilized.
 - **Industrial Automation:** High-speed manufacturing lines performing [quality control](https://www.ultralytics.com/blog/manufacturing-automation) defect detection.
 
-### When to use DAMO-YOLO
+### DAMO-YOLO Use Cases
 
 - **Custom Silicon:** Researching Neural Architecture Search mapping for specific, proprietary NPU hardware.
 - **Academic Research:** Benchmarking novel knowledge distillation techniques for real-time networks.

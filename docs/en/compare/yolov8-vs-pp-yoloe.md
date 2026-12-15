@@ -44,8 +44,6 @@ PP-YOLOE+ is an evolutionary step from previous PP-YOLO iterations, designed to 
 - **GitHub:** [PaddleDetection Repository](https://github.com/PaddlePaddle/PaddleDetection/)
 - **Docs:** [PP-YOLOE+ Configuration](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md)
 
-[Learn more about PP-YOLOE+](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md){ .md-button }
-
 ### Architectural Focus
 
 PP-YOLOE+ introduced the CSPRepResNet backbone and implemented the Efficient Task-aligned Head (ET-head) to improve detection accuracy. It relies heavily on the [PaddlePaddle](https://www.paddlepaddle.org.cn/) deep learning framework. While it achieves high accuracy on standard benchmark datasets like the [COCO dataset](https://cocodataset.org/), its implementation is tied to the PaddlePaddle ecosystem, which can make it challenging to integrate into standard [PyTorch](https://pytorch.org/) or [TensorFlow](https://www.tensorflow.org/) pipelines popular in the broader AI community.
@@ -113,9 +111,7 @@ YOLOv8 is a strong choice for:
 - **Established Production Systems:** Existing production environments already built on the YOLOv8 architecture with stable, well-tested deployment pipelines.
 - **Broad Community and Ecosystem Support:** Applications benefiting from YOLOv8's extensive tutorials, third-party integrations, and active community resources.
 
-### When to Choose PP-YOLOE+
-
-PP-YOLOE+ is recommended for:
+### PP-YOLOE+ Use Cases
 
 - **PaddlePaddle Ecosystem Integration:** Organizations with existing infrastructure built on Baidu's PaddlePaddle framework and tooling.
 - **Paddle Lite Edge Deployment:** Deploying to hardware with highly optimized inference kernels specifically for the Paddle Lite or Paddle inference engine.

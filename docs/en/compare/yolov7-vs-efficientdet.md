@@ -34,8 +34,6 @@ Both models were developed by prominent research teams and introduced significan
 - **arXiv:** [EfficientDet: Scalable and Efficient Object Detection](https://arxiv.org/abs/1911.09070)
 - **GitHub:** [Google AutoML EfficientDet](https://github.com/google/automl/tree/master/efficientdet)
 
-[Learn more about EfficientDet](https://github.com/google/automl/tree/master/efficientdet){ .md-button }
-
 ## Architectural Differences and Balanced Analysis
 
 Understanding the fundamental structural differences between these networks is crucial for effective [model deployment](https://docs.ultralytics.com/guides/model-deployment-options).

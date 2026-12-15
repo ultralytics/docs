@@ -39,8 +39,6 @@ YOLOX emerged as an [anchor-free](https://www.ultralytics.com/glossary/anchor-fr
 - **GitHub:** [Megvii-BaseDetection/YOLOX](https://github.com/Megvii-BaseDetection/YOLOX)
 - **Docs:** [YOLOX Official Documentation](https://github.com/Megvii-BaseDetection/YOLOX/tree/main/docs)
 
-[Learn more about YOLOX](https://github.com/Megvii-BaseDetection/YOLOX){ .md-button }
-
 ## Architectural Highlights and Innovations
 
 Both frameworks diverge from traditional anchor-based detectors, but they solve different problems in the object detection pipeline.
@@ -117,17 +115,13 @@ This simple syntax provides immediate access to [automatic mixed precision](http
 
 Choosing between YOLOv10 and YOLOX depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose YOLOv10
-
-YOLOv10 is a strong choice for:
+### YOLOv10 Use Cases
 
 - **NMS-Free Real-Time Detection:** Applications that benefit from end-to-end detection without Non-Maximum Suppression, reducing deployment complexity.
 - **Balanced Speed-Accuracy Tradeoffs:** Projects requiring a strong balance between inference speed and detection accuracy across various model scales.
 - **Consistent-Latency Applications:** Deployment scenarios where predictable inference times are critical, such as [robotics](https://www.ultralytics.com/glossary/robotics) or autonomous systems.
 
-### When to Choose YOLOX
-
-YOLOX is recommended for:
+### YOLOX Use Cases
 
 - **Anchor-Free Detection Research:** Academic research using YOLOX's clean, anchor-free architecture as a baseline for experimenting with new detection heads or loss functions.
 - **Ultra-Lightweight Edge Devices:** Deploying on microcontrollers or legacy mobile hardware where the YOLOX-Nano variant's extremely small footprint (0.91M parameters) is critical.

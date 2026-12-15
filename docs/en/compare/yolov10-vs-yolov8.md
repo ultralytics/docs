@@ -126,7 +126,7 @@ Key improvements in YOLO26 include:
 
 When deciding between these architectures, consider the specific needs of your deployment environment:
 
-- **Choose YOLOv10 if:** You are working on a pure object detection pipeline where squeezing every bit of parameter efficiency is critical, and you want to experiment with the early implementations of NMS-free architectures.
+- **YOLOv10** uses dual label assignments during training to support detection without a separate NMS step at inference.
 - **Choose Ultralytics YOLOv8 if:** You need a stable, production-ready model supported by the [Ultralytics Platform](https://platform.ultralytics.com). It is a good choice if your project requires multiple tasks (e.g., detecting objects and then segmenting them) using a unified, easy-to-maintain codebase.
 - **Choose YOLO26 (Recommended) if:** You want the best balance of accuracy, optional end-to-end NMS-free inference, and fast speeds on CPU and edge hardware.
 

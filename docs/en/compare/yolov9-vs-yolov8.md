@@ -91,9 +91,7 @@ model.export(format="onnx")
 
 Choosing between YOLOv9 and YOLOv8 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose YOLOv9
-
-YOLOv9 is a strong choice for:
+### YOLOv9 Use Cases
 
 - **Information Bottleneck Research:** Academic projects studying Programmable Gradient Information (PGI) and Generalized Efficient Layer Aggregation Network (GELAN) architectures.
 - **Gradient Flow Optimization Studies:** Research focused on understanding and mitigating information loss in deep network layers during training.

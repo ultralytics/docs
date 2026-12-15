@@ -81,9 +81,7 @@ At 640 pixels, YOLO11n has 2.6M parameters and YOLOv6-3.0n has 4.7M. Peak traini
 
 Choosing between YOLOv6 and YOLO11 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose YOLOv6
-
-YOLOv6 is a strong choice for:
+### YOLOv6 Use Cases
 
 - **Industrial Hardware-Aware Deployment:** Scenarios where the model's hardware-aware design and efficient reparameterization provide optimized performance on specific target hardware.
 - **Fast Single-Stage Detection:** Applications prioritizing raw inference speed on GPU for real-time video processing in controlled environments.
@@ -140,6 +138,6 @@ Released in January 2026, YOLO26 introduces several efficiency and accuracy impr
 
 ## Conclusion and Recommendations
 
-If your deployment environment is strictly confined to heavily engineered industrial GPU pipelines requiring batch inference, **YOLOv6-3.0** remains a viable option. However, for the vast majority of real-world scenarios requiring scalable, easy-to-train, and highly accurate models, **Ultralytics YOLO11** and the newer **YOLO26** are the recommended choices.
+For an existing YOLOv6-3.0 deployment, compare GPU throughput at the production batch size. For new projects, Ultralytics recommends **YOLO26**.
 
 The Ultralytics ecosystem lets you move quickly from dataset collection to edge deployment, backed by extensive documentation and community support. For those exploring other efficient architectures, [YOLOv8](https://platform.ultralytics.com/ultralytics/yolov8) remains a proven option for established deployments, while new projects can start directly with YOLO26.

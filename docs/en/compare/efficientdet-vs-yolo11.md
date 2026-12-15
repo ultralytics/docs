@@ -28,8 +28,6 @@ Developed by researchers at Google Brain, EfficientDet introduced a principled a
 - **GitHub:** [https://github.com/google/automl/tree/master/efficientdet](https://github.com/google/automl/tree/master/efficientdet)
 - **Docs:** [https://github.com/google/automl/tree/master/efficientdet#readme](https://github.com/google/automl/tree/master/efficientdet#readme)
 
-[Learn more about EfficientDet](https://github.com/google/automl/tree/master/efficientdet){ .md-button }
-
 ### YOLO11
 
 YOLO11 represents a significant evolution in the Ultralytics ecosystem, improving real-time performance, parameter efficiency, and multi-task learning.
@@ -107,8 +105,9 @@ results[0].show()
 
 ## Ideal Use Cases
 
-**When to use EfficientDet:**
-EfficientDet remains a viable choice for research environments heavily entrenched in TensorFlow pipelines.
+**EfficientDet use cases**
+
+EfficientDet uses TensorFlow and scales the backbone, feature network, and prediction heads together.
 
 **When to use YOLO11:**
 YOLO11 is a strong choice for modern enterprise deployments. Its speed makes it well suited to [autonomous vehicles](https://www.ultralytics.com/blog/ai-in-self-driving-cars), real-time sports analytics, and high-throughput manufacturing defect detection. Its lower memory usage also enables flexible deployment on resource-constrained hardware like the [NVIDIA Jetson](https://docs.ultralytics.com/guides/nvidia-jetson).

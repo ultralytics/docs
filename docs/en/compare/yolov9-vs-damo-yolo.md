@@ -39,8 +39,6 @@ Developed by Alibaba Group, DAMO-YOLO takes a different approach, using automate
 - **Date:** November 23, 2022
 - **Links:** [arXiv](https://arxiv.org/abs/2211.15444v2), [GitHub](https://github.com/tinyvision/DAMO-YOLO)
 
-[Learn more about DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO/blob/master/README.md){ .md-button }
-
 DAMO-YOLO relies on a MAE-NAS (Maximum Entropy Neural Architecture Search) backbone to automatically generate efficient network structures. It utilizes a RepGFPN (Reparameterized Generalized Feature Pyramid Network) for robust feature fusion and a "ZeroHead" design to minimize the computational burden of the detection head. Additionally, it incorporates AlignedOTA for label assignment and knowledge distillation to boost the performance of its smaller variants.
 
 !!! note "The Role of NAS in Computer Vision"
@@ -108,17 +106,13 @@ A hallmark of Ultralytics models is their versatility. Beyond standard bounding 
 
 Choosing between YOLOv9 and DAMO-YOLO depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose YOLOv9
-
-YOLOv9 is a strong choice for:
+### YOLOv9 Use Cases
 
 - **Information Bottleneck Research:** Academic projects studying Programmable Gradient Information (PGI) and Generalized Efficient Layer Aggregation Network (GELAN) architectures.
 - **Gradient Flow Optimization Studies:** Research focused on understanding and mitigating information loss in deep network layers during training.
 - **High-Accuracy Detection Benchmarking:** Scenarios where YOLOv9's strong COCO benchmark performance is needed as a reference point for architectural comparisons.
 
-### When to Choose DAMO-YOLO
-
-DAMO-YOLO is recommended for:
+### DAMO-YOLO Use Cases
 
 - **High-Throughput Video Analytics:** Processing high-FPS video streams on fixed NVIDIA GPU infrastructure where batch-1 throughput is the primary metric.
 - **Industrial Manufacturing Lines:** Scenarios with strict GPU latency constraints on dedicated hardware, such as real-time quality inspection on assembly lines.
@@ -153,5 +147,5 @@ If you are currently researching [YOLO11](https://platform.ultralytics.com/ultra
 Choosing the right model depends on your specific operational constraints:
 
 - **DAMO-YOLO** offers useful insight into NAS-driven optimization, providing competitive speeds for very specific hardware profiles where its RepGFPN architecture shines.
-- **YOLOv9** is an excellent choice for researchers focusing on retaining fine-grained visual details, leveraging its PGI architecture to prevent information loss in deep networks.
+- **YOLOv9** uses programmable gradient information (PGI) to address information loss during training.
 - **Ultralytics YOLO26** is the recommended choice for new enterprise and research applications. Its ease of use, NMS-free architecture, and MuSGD training optimizations make it reliable, accurate, and easy to deploy.

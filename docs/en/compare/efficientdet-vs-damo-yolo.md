@@ -33,8 +33,6 @@ EfficientDet's primary contribution is the Bi-directional Feature Pyramid Networ
 
 The key strength of EfficientDet lies in its parameter efficiency. For tasks where [mean Average Precision (mAP)](https://www.ultralytics.com/glossary/mean-average-precision-map) needs to be maximized within a fixed compute budget, its compound scaling method is highly predictable. However, EfficientDet is complex to train from scratch and often demands substantial [hyperparameter tuning](https://docs.ultralytics.com/guides/hyperparameter-tuning). Its heavy reliance on specific TensorFlow operations also makes transitioning to edge deployments via ONNX or TensorRT more cumbersome compared to the streamlined [export capabilities](https://docs.ultralytics.com/modes/export) found in modern YOLO models.
 
-[Learn more about EfficientDet](https://github.com/google/automl/tree/master/efficientdet#readme){ .md-button }
-
 ## DAMO-YOLO: Automated Architecture Search in Action
 
 DAMO-YOLO represents a distinct approach, using [Neural Architecture Search (NAS)](https://www.ultralytics.com/glossary/neural-architecture-search-nas) to automatically design efficient network structures for real-time inference.
@@ -54,8 +52,6 @@ DAMO-YOLO introduces several novel technologies. It uses a NAS-generated backbon
 ### Strengths and Weaknesses
 
 DAMO-YOLO stands out for its GPU inference speed, engineered for deployment on NVIDIA architectures using [TensorRT](https://docs.ultralytics.com/integrations/tensorrt). By stripping away heavy head structures, the model delivers low-latency predictions. However, the automated architecture search can make the model structure opaque and difficult to manually debug or fine-tune for custom edge devices. Unlike the versatile [Ultralytics YOLO11](https://platform.ultralytics.com/ultralytics/yolo11), DAMO-YOLO is primarily focused on standard bounding box detection, lacking native support for tasks like [pose estimation](https://docs.ultralytics.com/tasks/pose) or [oriented bounding box (OBB)](https://docs.ultralytics.com/tasks/obb) detection out of the box.
-
-[Learn more about DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO/blob/master/README.md){ .md-button }
 
 ## Performance Comparison
 
@@ -85,17 +81,13 @@ Understanding the empirical trade-offs is essential for selecting a model. The t
 
 Choosing between EfficientDet and DAMO-YOLO depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose EfficientDet
-
-EfficientDet is a strong choice for:
+### EfficientDet Use Cases
 
 - **Google Cloud and TPU Pipelines:** TensorFlow-based systems on Google Cloud TPU infrastructure, where EfficientDet's reference implementation supports TPU training.
 - **Compound Scaling Research:** Academic benchmarking focused on studying the effects of balanced network depth, width, and resolution scaling.
 - **Mobile Deployment via LiteRT:** Projects that specifically require [LiteRT](https://developers.google.com/edge/litert) (formerly TensorFlow Lite) export for Android or embedded Linux devices.
 
-### When to Choose DAMO-YOLO
-
-DAMO-YOLO is recommended for:
+### DAMO-YOLO Use Cases
 
 - **High-Throughput Video Analytics:** Processing high-FPS video streams on fixed NVIDIA GPU infrastructure where batch-1 throughput is the primary metric.
 - **Industrial Manufacturing Lines:** Scenarios with strict GPU latency constraints on dedicated hardware, such as real-time quality inspection on assembly lines.

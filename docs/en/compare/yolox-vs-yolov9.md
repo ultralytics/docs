@@ -32,8 +32,6 @@ YOLOX introduced several key changes to the standard detection pipeline. It impl
 
 The primary strength of YOLOX lies in its simplified design. The anchor-free mechanism means developers spend less time running clustering algorithms to find optimal anchor sizes for their specific data. However, as an older architecture natively built without recent advancements in self-attention or gradient pathing, it does not match the parameter efficiency of newer networks. It also lacks native support for advanced tasks like [instance segmentation](https://docs.ultralytics.com/tasks/segment) and [pose estimation](https://docs.ultralytics.com/tasks/pose) within a unified API.
 
-[Learn more about YOLOX](https://github.com/Megvii-BaseDetection/YOLOX){ .md-button }
-
 ## YOLOv9: Maximizing Gradient Information
 
 In 2024, YOLOv9 introduced a theory-driven approach to the information bottleneck problem inherent in deep convolutional neural networks.

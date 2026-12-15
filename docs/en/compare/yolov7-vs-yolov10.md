@@ -100,17 +100,13 @@ model.export(format="onnx")
 
 Choosing between YOLOv7 and YOLOv10 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose YOLOv7
-
-YOLOv7 is a strong choice for:
+### YOLOv7 Use Cases
 
 - **Academic Benchmarking:** Reproducing 2022-era state-of-the-art results or studying the effects of E-ELAN and trainable bag-of-freebies techniques.
 - **Reparameterization Research:** Investigating planned reparameterized convolutions and compound model scaling strategies.
 - **Existing Custom Pipelines:** Projects with heavily customized pipelines built around YOLOv7's specific architecture that cannot easily be refactored.
 
-### When to Choose YOLOv10
-
-YOLOv10 is recommended for:
+### YOLOv10 Use Cases
 
 - **NMS-Free Real-Time Detection:** Applications that benefit from end-to-end detection without Non-Maximum Suppression, reducing deployment complexity.
 - **Balanced Speed-Accuracy Tradeoffs:** Projects requiring a strong balance between inference speed and detection accuracy across various model scales.

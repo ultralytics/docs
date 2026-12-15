@@ -73,9 +73,7 @@ Evaluating models on the industry-standard [COCO dataset](https://cocodataset.or
 
 Choosing between YOLOv6 and YOLOv8 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose YOLOv6
-
-YOLOv6 is a strong choice for:
+### YOLOv6 Use Cases
 
 - **Industrial Hardware-Aware Deployment:** Scenarios where the model's hardware-aware design and efficient reparameterization provide optimized performance on specific target hardware.
 - **Fast Single-Stage Detection:** Applications prioritizing raw inference speed on GPU for real-time video processing in controlled environments.

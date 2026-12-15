@@ -51,8 +51,6 @@ EfficientDet introduced the Bi-directional Feature Pyramid Network (BiFPN), whic
 
 EfficientDet is highly parameter-efficient. It achieves strong [mean Average Precision (mAP)](https://www.ultralytics.com/glossary/mean-average-precision-map) with relatively few parameters compared to older object detectors. However, the reference implementation is built on TensorFlow, which brings more complex dependency management, slower training cycles, and higher memory requirements during training than optimized PyTorch implementations. Its inference on modern GPUs is also considerably slower than recent YOLO architectures.
 
-[Learn more about EfficientDet](https://github.com/google/automl/tree/master/efficientdet){ .md-button }
-
 ## Detailed Performance Comparison
 
 The table below contrasts the technical specifications of YOLOv6-3.0 and EfficientDet across various metrics. Note how YOLOv6-3.0 leads in GPU speed, while EfficientDet scales up to higher mAP at the cost of significant latency.
@@ -104,17 +102,13 @@ For developers seeking the best balance of speed and accuracy, [Ultralytics YOLO
 
 Choosing between YOLOv6 and EfficientDet depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose YOLOv6
-
-YOLOv6 is a strong choice for:
+### YOLOv6 Use Cases
 
 - **Industrial Hardware-Aware Deployment:** Scenarios where the model's hardware-aware design and efficient reparameterization provide optimized performance on specific target hardware.
 - **Fast Single-Stage Detection:** Applications prioritizing raw inference speed on GPU for real-time video processing in controlled environments.
 - **Meituan Ecosystem Integration:** Teams already working within [Meituan's](https://www.meituan.com/) technology stack and deployment infrastructure.
 
-### When to Choose EfficientDet
-
-EfficientDet is recommended for:
+### EfficientDet Use Cases
 
 - **Google Cloud and TPU Pipelines:** TensorFlow-based systems on Google Cloud TPU infrastructure, where EfficientDet's reference implementation supports TPU training.
 - **Compound Scaling Research:** Academic benchmarking focused on studying the effects of balanced network depth, width, and resolution scaling.

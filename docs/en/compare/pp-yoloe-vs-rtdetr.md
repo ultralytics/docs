@@ -32,8 +32,6 @@ PP-YOLOE+ relies on a CSPRepResNet backbone and a PAN-style feature pyramid netw
 
 The primary strength of PP-YOLOE+ lies in its robust performance on standard server hardware and its deep integration with Baidu's tools. It is well-suited for traditional industrial workflows, such as static [defect detection](https://www.ultralytics.com/blog/how-vision-ai-enhances-defect-detection-on-production-lines) in manufacturing environments where hardware constraints are not overly restrictive.
 
-[Learn more about PP-YOLOE+](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md){ .md-button }
-
 !!! tip "Ecosystem Considerations"
 
     While PP-YOLOE+ offers strong accuracy, deploying it outside of its native ecosystem can sometimes require additional conversion steps, unlike the native export formats readily available in modern Ultralytics pipelines.
@@ -59,8 +57,6 @@ RTDETRv2 uses a hybrid architecture, combining a CNN backbone for feature extrac
 
 The transformer architecture makes RTDETRv2 highly effective in scenarios where understanding global context is crucial. However, transformer models typically demand significantly higher CUDA memory during both training and inference compared to lightweight CNNs. It is best suited for environments with unconstrained hardware, such as cloud-based [video analytics](https://www.ultralytics.com/blog/behind-the-scenes-of-vision-ai-in-streaming) running on powerful GPU servers.
 
-[Learn more about RTDETRv2](https://github.com/lyuwenyu/RT-DETR/tree/main/rtdetrv2_pytorch){ .md-button }
-
 ## Performance and Metrics Comparison
 
 When evaluating these models, the trade-off between mean Average Precision (mAP) and computational cost (measured in FLOPs and inference latency) is paramount. The table below outlines the key metrics for various scales of both PP-YOLOE+ and RTDETRv2.
@@ -84,17 +80,13 @@ While RTDETRv2 shows strong mAP at the cost of higher parameter counts and FLOPs
 
 Choosing between PP-YOLOE+ and RT-DETR depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose PP-YOLOE+
-
-PP-YOLOE+ is a strong choice for:
+### PP-YOLOE+ Use Cases
 
 - **PaddlePaddle Ecosystem Integration:** Organizations with existing infrastructure built on [Baidu's PaddlePaddle](https://www.paddlepaddle.org.cn/) framework and tooling.
 - **Paddle Lite Edge Deployment:** Deploying to hardware with highly optimized inference kernels specifically for the Paddle Lite or Paddle inference engine.
 - **High-Accuracy Server-Side Detection:** Scenarios prioritizing maximum detection accuracy on powerful GPU servers where framework dependency is not a concern.
 
-### When to Choose RT-DETR
-
-RT-DETR is recommended for:
+### RT-DETR Use Cases
 
 - **Transformer-Based Detection Research:** Projects exploring attention mechanisms and transformer architectures for end-to-end object detection without NMS.
 - **High-Accuracy Scenarios with Flexible Latency:** Applications where detection accuracy is the top priority and slightly higher inference latency is acceptable.

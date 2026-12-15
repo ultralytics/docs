@@ -41,8 +41,6 @@ Introduced by Google Brain, EfficientDet approaches object detection by systemat
 
 EfficientDet relies on an EfficientNet backbone combined with a **Bidirectional Feature Pyramid Network (BiFPN)**. BiFPN allows for easy and fast multi-scale feature fusion. The architecture uses a compound scaling method that uniformly scales the resolution, depth, and width for all backbone, feature network, and box/class prediction networks simultaneously.
 
-[Learn more about EfficientDet](https://github.com/google/automl/tree/master/efficientdet#readme){ .md-button }
-
 !!! tip "Choosing the Right Framework"
 
     While theoretical architectures are important, the software ecosystem often determines project success. Ultralytics provides a [streamlined Python API](https://docs.ultralytics.com/usage/python) and robust deployment tools that reduce time-to-market compared to complex, research-oriented codebases.
@@ -106,8 +104,9 @@ model.export(format="onnx")
 
 Different structural paradigms make these models suited for distinct scenarios.
 
-**When to use EfficientDet:**
-EfficientDet remains a viable option in legacy systems heavily entrenched in the TensorFlow ecosystem where migration to PyTorch is infeasible. It is also historically notable in [medical image analysis](https://www.ultralytics.com/glossary/medical-image-analysis) research where slower offline processing of high-resolution scans is acceptable.
+**EfficientDet use cases**
+
+EfficientDet uses TensorFlow. It is also historically notable in [medical image analysis](https://www.ultralytics.com/glossary/medical-image-analysis) research where slower offline processing of high-resolution scans is acceptable.
 
 **When to use YOLOv9:**
 YOLOv9 suits applications that need high accuracy without a large parameter count. Applications such as [smart city traffic management](https://www.ultralytics.com/blog/ai-in-traffic-management-from-congestion-to-coordination) and high-density crowd monitoring benefit from PGI's ability to preserve feature detail.

@@ -38,8 +38,6 @@ YOLO11's main strength is versatility. While many models focus solely on boundin
 - **GitHub:** [https://github.com/tinyvision/DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO)
 - **Docs:** [https://github.com/tinyvision/DAMO-YOLO/blob/master/README.md](https://github.com/tinyvision/DAMO-YOLO/blob/master/README.md)
 
-[Learn more about DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO){ .md-button }
-
 DAMO-YOLO is built around re-parameterization and automated search. Using MAE-NAS (Maximum Entropy Neural Architecture Search), the authors designed a custom backbone that improves inference speed on specialized hardware. It also adds an optimized neck called Efficient RepGFPN and a lightweight ZeroHead to minimize latency.
 
 !!! note "Other Models to Consider"
@@ -102,9 +100,7 @@ YOLO11 is a strong choice for:
 - **Multi-Task Vision Applications:** Projects requiring detection, segmentation, pose estimation, and OBB within a single unified framework.
 - **Rapid Prototyping and Deployment:** Teams that need to move quickly from data collection to production using the [Ultralytics Python API](https://docs.ultralytics.com/usage/python).
 
-### When to Choose DAMO-YOLO
-
-DAMO-YOLO is recommended for:
+### DAMO-YOLO Use Cases
 
 - **High-Throughput Video Analytics:** Processing high-FPS video streams on fixed NVIDIA GPU infrastructure where batch-1 throughput is the primary metric.
 - **Industrial Manufacturing Lines:** Scenarios with strict GPU latency constraints on dedicated hardware, such as real-time quality inspection on assembly lines.

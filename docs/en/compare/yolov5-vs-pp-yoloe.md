@@ -48,8 +48,6 @@ Introduced in April 2022, PP-YOLOE+ builds on previous PP-YOLO iterations. Devel
 
 PP-YOLOE+ uses an [anchor-free](https://www.ultralytics.com/glossary/anchor-free-detectors) design and a CSPRepResNet backbone. It incorporates Task Alignment Learning (TAL) and an Efficient Task-aligned Head to improve precision. While PP-YOLOE+ achieves high accuracy, its main limitation is its dependency on the [PaddlePaddle](https://github.com/PaddlePaddle/Paddle) framework, which can add a learning curve and integration friction for teams already invested in PyTorch or TensorFlow.
 
-[Learn more about PP-YOLOE+](https://github.com/PaddlePaddle/PaddleDetection/){ .md-button }
-
 ## Performance and Benchmarks
 
 When evaluating these models for production, understanding the trade-offs between precision, inference speed, and parameter footprint is crucial. The table below outlines key [performance metrics](https://docs.ultralytics.com/guides/yolo-performance-metrics) across different size variants.
@@ -116,9 +114,7 @@ YOLOv5 is a strong choice for:
 - **Resource-Constrained Training:** Environments with limited GPU resources where YOLOv5's efficient training pipeline and lower memory requirements are advantageous.
 - **Extensive Export Format Support:** Projects requiring deployment across many formats including [ONNX](https://docs.ultralytics.com/integrations/onnx), [TensorRT](https://docs.ultralytics.com/integrations/tensorrt), [CoreML](https://docs.ultralytics.com/integrations/coreml), and [LiteRT](https://docs.ultralytics.com/integrations/litert).
 
-### When to Choose PP-YOLOE+
-
-PP-YOLOE+ is recommended for:
+### PP-YOLOE+ Use Cases
 
 - **PaddlePaddle Ecosystem Integration:** Organizations with existing infrastructure built on [Baidu's PaddlePaddle](https://www.paddlepaddle.org.cn/) framework and tooling.
 - **Paddle Lite Edge Deployment:** Deploying to hardware with highly optimized inference kernels specifically for the Paddle Lite or Paddle inference engine.
@@ -151,10 +147,12 @@ Additionally, you might consider [YOLO11](https://platform.ultralytics.com/ultra
 
 The choice between YOLOv5 and PP-YOLOE+ ultimately depends on your deployment environment and project constraints.
 
-**Ideal YOLOv5 Applications:**
+**Ideal YOLOv5 Applications**
+
 YOLOv5's low resource requirements and ease of use make it a common choice for [edge AI](https://www.ultralytics.com/glossary/edge-ai). It works well in applications requiring high frame rates on limited hardware, such as real-time [robotics](https://www.ultralytics.com/glossary/robotics), mobile application integration, and multi-camera traffic monitoring systems. Its support for instance segmentation and image classification within the same framework makes it adaptable.
 
-**Ideal PP-YOLOE+ Applications:**
-PP-YOLOE+ is best suited for scenarios where the highest accuracy matters more than the fastest inference, and for industrial inspection pipelines at organizations whose technical stacks are already built on Baidu's PaddlePaddle ecosystem.
+**PP-YOLOE+ Applications**
+
+For industrial inspection with PaddlePaddle, measure PP-YOLOE+ recall on defects and latency at the line's operating speed.
 
 In summary, while PP-YOLOE+ delivers strong precision benchmarks, Ultralytics YOLO models combine a strong performance balance, simple deployment, and a developer-friendly design that helps computer vision projects move from concept to production.

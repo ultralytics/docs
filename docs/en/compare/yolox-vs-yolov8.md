@@ -32,8 +32,6 @@ YOLOX integrates several key modifications that set it apart from its predecesso
 
 Furthermore, YOLOX employs the SimOTA label assignment strategy. This dynamic assignment method formulates the matching of ground truth objects to predictions as an optimal transport problem, effectively reducing training time while boosting [mean average precision (mAP)](https://docs.ultralytics.com/guides/yolo-performance-metrics). The model also utilizes strong data augmentation techniques, including MixUp and Mosaic, though it notably turns them off during the final epochs to stabilize the learned features.
 
-[Learn more about YOLOX](https://github.com/Megvii-BaseDetection/YOLOX){ .md-button }
-
 ## YOLOv8: The Versatile Ecosystem Standard
 
 Building upon years of continuous research, [Ultralytics YOLOv8](https://platform.ultralytics.com/ultralytics/yolov8) is a major step forward for Ultralytics models. It was designed from the ground up to be not just an object detector, but a comprehensive, multi-task framework capable of handling a wide array of visual recognition challenges with an accessible API.
@@ -106,9 +104,7 @@ This unified interface is a hallmark of the well-maintained Ultralytics ecosyste
 
 Choosing between YOLOX and YOLOv8 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose YOLOX
-
-YOLOX is a strong choice for:
+### YOLOX Use Cases
 
 - **Anchor-Free Detection Research:** Academic research using YOLOX's clean, anchor-free architecture as a baseline for experimenting with new detection heads or loss functions.
 - **Ultra-Lightweight Edge Devices:** Deploying on microcontrollers or legacy mobile hardware where the YOLOX-Nano variant's extremely small footprint (0.91M parameters) is critical.

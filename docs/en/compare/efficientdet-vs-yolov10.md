@@ -27,9 +27,7 @@ Introduced in late 2019, EfficientDet set a new benchmark for scalable, accurate
 
 EfficientDet is built on the EfficientNet backbone and uses a novel Bi-directional Feature Pyramid Network (BiFPN). Unlike traditional [Feature Pyramid Networks (FPN)](https://www.ultralytics.com/glossary/feature-pyramid-network-fpn) that sum features without distinguishing their importance, BiFPN employs learnable weights to fuse multi-scale features. This allows the network to effectively learn which resolution features contribute most to the final prediction. EfficientDet also uses a compound scaling method that uniformly scales the resolution, depth, and width for the backbone, feature network, and box/class prediction networks simultaneously.
 
-While EfficientDet remains a solid choice for legacy systems deeply integrated with older TensorFlow pipelines, it comes with considerable memory requirements during training and relies on an older ecosystem that can be cumbersome compared to modern, dynamic frameworks.
-
-[Learn more about EfficientDet](https://github.com/google/automl/tree/master/efficientdet#readme){ .md-button }
+Existing TensorFlow pipelines may already include EfficientDet. Check training memory requirements and compatibility with the deployed TensorFlow version.
 
 ## YOLOv10: The NMS-Free Innovator
 
@@ -107,17 +105,13 @@ model.export(format="onnx")
 
 Choosing between EfficientDet and YOLOv10 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose EfficientDet
-
-EfficientDet is a strong choice for:
+### EfficientDet Use Cases
 
 - **Google Cloud and TPU Pipelines:** TensorFlow-based systems on Google Cloud TPU infrastructure, where EfficientDet's reference implementation supports TPU training.
 - **Compound Scaling Research:** Academic benchmarking focused on studying the effects of balanced network depth, width, and resolution scaling.
 - **Mobile Deployment via LiteRT:** Projects that specifically require [LiteRT](https://developers.google.com/edge/litert) (formerly TensorFlow Lite) export for Android or embedded Linux devices.
 
-### When to Choose YOLOv10
-
-YOLOv10 is recommended for:
+### YOLOv10 Use Cases
 
 - **NMS-Free Real-Time Detection:** Applications that benefit from end-to-end detection without Non-Maximum Suppression, reducing deployment complexity.
 - **Balanced Speed-Accuracy Tradeoffs:** Projects requiring a strong balance between inference speed and detection accuracy across various model scales.

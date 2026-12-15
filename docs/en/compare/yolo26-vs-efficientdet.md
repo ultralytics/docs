@@ -52,9 +52,7 @@ Key innovations of EfficientDet include:
 - **BiFPN (Bi-directional Feature Pyramid Network):** A mechanism that allows easy and fast multi-scale feature fusion, enabling the network to better understand objects of varying sizes.
 - **Compound Scaling:** A heuristic method to scale up resolution, depth, and width uniformly, creating a family of models from d0 (smallest) to d7 (largest).
 
-While EfficientDet remains a solid choice for bounding box detection, it lacks the modern multi-task versatility (such as native [OBB tasks](https://docs.ultralytics.com/tasks/obb)) and the streamlined, unified [Python](https://www.python.org/) ecosystem that modern developers expect.
-
-[Learn more about EfficientDet](https://github.com/google/automl/tree/master/efficientdet#readme){ .md-button }
+EfficientDet predicts axis-aligned bounding boxes. Ultralytics YOLO26 also supports [OBB tasks](https://docs.ultralytics.com/tasks/obb) through the same [Python](https://www.python.org/) API.
 
 ## Performance and Metrics Comparison
 
@@ -119,7 +117,7 @@ model.export(format="engine")
 - **Multitasking:** When a single pipeline requires bounding boxes, segmentation masks, and tracking, YOLO26 handles all of them in one framework.
 - **Drone & Aerial Imagery:** The combination of ProgLoss and STAL improves the detection of small objects from high altitudes.
 
-**When to use EfficientDet:**
+**EfficientDet use cases**
 
 - **Legacy TensorFlow Pipelines:** If your infrastructure supports only TensorFlow SavedModels or requires specific TensorFlow Serving pipelines, EfficientDet provides native compatibility.
 - **Resource-constrained TPUs:** EfficientDet was optimized for Google's custom [Tensor Processing Units (TPUs)](https://www.ultralytics.com/glossary/tpu-tensor-processing-unit).

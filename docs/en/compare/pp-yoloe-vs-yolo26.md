@@ -26,8 +26,6 @@ The origins and design philosophies behind these models provide useful context f
 - **GitHub:** [PaddleDetection Repository](https://github.com/PaddlePaddle/PaddleDetection/)
 - **Docs:** [PP-YOLOE+ Documentation](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md)
 
-[Learn more about PP-YOLOE+](https://github.com/PaddlePaddle/PaddleDetection/){ .md-button }
-
 **YOLO26 Details:**
 
 - **Authors:** Glenn Jocher and Jing Qiu
@@ -123,9 +121,9 @@ print(f"Model successfully exported to: {export_path}")
 
 ## Ideal Use Cases
 
-### When to Choose PP-YOLOE+
+### PP-YOLOE+ Use Cases
 
-- **Legacy PaddlePaddle Infrastructure:** If an enterprise is already deeply embedded in Baidu's technology stack and uses hardware pre-configured for Paddle Inference, PP-YOLOE+ is a safe, stable choice.
+- **Legacy PaddlePaddle Infrastructure:** Existing PP-YOLOE+ deployments may depend on Paddle Inference and its hardware support.
 - **Existing Paddle-Based Production Lines:** Industrial vision pipelines that already run PP-YOLOE+ for automated defect detection can keep using their established tooling.
 
 ### When to Choose YOLO26

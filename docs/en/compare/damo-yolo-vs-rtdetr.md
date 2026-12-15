@@ -28,8 +28,6 @@ Developed by researchers at Alibaba Group, DAMO-YOLO introduces a fast and accur
 - **GitHub:** [tinyvision/DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO)
 - **Docs:** [DAMO-YOLO Documentation](https://github.com/tinyvision/DAMO-YOLO/blob/master/README.md)
 
-[Learn more about DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO){ .md-button }
-
 ### Understanding RTDETRv2
 
 Baidu's RTDETRv2 is a notable step forward for Real-Time Detection Transformers. Unlike Convolutional Neural Network (CNN) detectors that rely on Non-Maximum Suppression (NMS), RTDETRv2 uses self-attention to model global context across the entire image. It directly outputs bounding boxes, entirely bypassing the NMS post-processing step. This model introduces a "bag of freebies" training strategy to improve the baseline accuracy without increasing inference latency.
@@ -42,8 +40,6 @@ Baidu's RTDETRv2 is a notable step forward for Real-Time Detection Transformers.
 - **arXiv:** [2407.17140](https://arxiv.org/abs/2407.17140)
 - **GitHub:** [RT-DETR Repository](https://github.com/lyuwenyu/RT-DETR/tree/main/rtdetrv2_pytorch)
 - **Docs:** [RTDETRv2 Documentation](https://github.com/lyuwenyu/RT-DETR/tree/main/rtdetrv2_pytorch#readme)
-
-[Learn more about RTDETRv2](https://github.com/lyuwenyu/RT-DETR/tree/main/rtdetrv2_pytorch){ .md-button }
 
 !!! tip "Embracing Transformers in Vision AI"
 

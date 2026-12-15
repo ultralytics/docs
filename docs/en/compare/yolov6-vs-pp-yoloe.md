@@ -43,8 +43,6 @@ YOLOv6-3.0 utilizes an **EfficientRep** backbone, specifically designed to maxim
 
 PP-YOLOE+ is an **anchor-free** detector that introduces a dynamic label assignment strategy known as TAL (Task Alignment Learning). It utilizes a CSPRepResNet backbone, which efficiently captures semantic features while maintaining computational efficiency. The model is optimized for deployment via TensorRT and OpenVINO, making it a strong contender for edge and server deployments, provided the user is comfortable with the PaddlePaddle framework. Ultralytics models can also be [exported to PaddlePaddle](https://docs.ultralytics.com/integrations/paddlepaddle) when a project requires it.
 
-[Learn more about PP-YOLOE+](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md){ .md-button }
-
 !!! tip "Framework Considerations"
 
     While PP-YOLOE+ delivers excellent results, its reliance on PaddlePaddle can present a learning curve for engineers accustomed to PyTorch. Utilizing a unified framework like [Ultralytics](https://docs.ultralytics.com) can reduce setup time.
@@ -108,12 +106,12 @@ This simple API, combined with lower memory usage during training compared to tr
 
 Choosing the right model dictates the success of your deployment pipeline.
 
-### When to use YOLOv6-3.0
+### YOLOv6-3.0 Use Cases
 
 - **High-Speed Manufacturing:** Environments where industrial cameras feed directly into dedicated NVIDIA T4 or A100 GPUs, requiring consistent inference under 5ms.
 - **Server-Side Video Analytics:** Processing multiple dense video streams where pure GPU throughput is the primary bottleneck.
 
-### When to use PP-YOLOE+
+### PP-YOLOE+ Use Cases
 
 - **Baidu/Paddle Ecosystems:** Enterprise environments heavily invested in the PaddlePaddle tech stack or deploying specifically on hardware optimized for Baidu's toolchain.
 - **High-Accuracy Static Images:** Scenarios where the Extra-Large (PP-YOLOE+x) model's high mAP is more critical than edge deployment speed.

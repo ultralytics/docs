@@ -22,8 +22,6 @@ Before comparing their structural differences, it is important to understand the
 - **GitHub:** [Megvii-BaseDetection/YOLOX](https://github.com/Megvii-BaseDetection/YOLOX)
 - **Documentation:** [YOLOX Official Docs](https://github.com/Megvii-BaseDetection/YOLOX/tree/main/docs)
 
-[Learn more about YOLOX](https://github.com/Megvii-BaseDetection/YOLOX/tree/main/docs){ .md-button }
-
 **EfficientDet Details:**
 
 - **Authors:** Mingxing Tan, Ruoming Pang, and Quoc V. Le
@@ -31,8 +29,6 @@ Before comparing their structural differences, it is important to understand the
 - **Date:** November 20, 2019
 - **arXiv:** [EfficientDet: Scalable and Efficient Object Detection](https://arxiv.org/abs/1911.09070)
 - **GitHub & Docs:** [Google AutoML EfficientDet](https://github.com/google/automl/tree/master/efficientdet)
-
-[Learn more about EfficientDet](https://github.com/google/automl/tree/master/efficientdet#readme){ .md-button }
 
 <canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOX", "EfficientDet"]'></canvas>
 
@@ -86,17 +82,13 @@ The data highlights a clear divergence in design philosophy. EfficientDet-d7 ach
 
 Choosing between YOLOX and EfficientDet depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose YOLOX
-
-YOLOX is a strong choice for:
+### YOLOX Use Cases
 
 - **Anchor-Free Detection Research:** Academic research using YOLOX's clean, anchor-free architecture as a baseline for experimenting with new detection heads or loss functions.
 - **Ultra-Lightweight Edge Devices:** Deploying on microcontrollers or legacy mobile hardware where the YOLOX-Nano variant's extremely small footprint (0.91M parameters) is critical.
 - **SimOTA Label Assignment Studies:** Research projects investigating optimal transport-based label assignment strategies and their impact on training convergence.
 
-### When to Choose EfficientDet
-
-EfficientDet is recommended for:
+### EfficientDet Use Cases
 
 - **Google Cloud and TPU Pipelines:** TensorFlow-based systems on Google Cloud TPU infrastructure, where EfficientDet's reference implementation supports TPU training.
 - **Compound Scaling Research:** Academic benchmarking focused on studying the effects of balanced network depth, width, and resolution scaling.

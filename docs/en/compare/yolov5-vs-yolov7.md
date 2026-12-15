@@ -104,9 +104,9 @@ By contrast, utilizing the original YOLOv7 repository generally involves cloning
 
 ## Real-World Applications and Ideal Use Cases
 
-### When to Choose YOLOv7
+### YOLOv7 Use Cases
 
-YOLOv7 remains a strong candidate for academic benchmarking or specific legacy GPU pipelines where maximum mAP is the sole objective and the system is already tailored to its anchor-based output tensors. Researchers exploring gradient path analysis often utilize YOLOv7 as a baseline.
+For an existing YOLOv7 deployment, check whether downstream code depends on the shape of its anchor-based output tensors. Include decoding and postprocessing when benchmarking latency.
 
 ### When to Choose YOLOv5
 

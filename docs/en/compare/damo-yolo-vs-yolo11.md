@@ -108,9 +108,7 @@ Industries leveraging YOLO11 include:
 
 Choosing between DAMO-YOLO and YOLO11 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose DAMO-YOLO
-
-DAMO-YOLO is a strong choice for:
+### DAMO-YOLO Use Cases
 
 - **High-Throughput Video Analytics:** Processing high-FPS video streams on fixed NVIDIA GPU infrastructure where batch-1 throughput is the primary metric.
 - **Industrial Manufacturing Lines:** Scenarios with strict GPU latency constraints on dedicated hardware, such as real-time quality inspection on assembly lines.

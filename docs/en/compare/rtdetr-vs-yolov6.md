@@ -34,8 +34,6 @@ RTDETRv2's "Bag-of-Freebies" training improvements, combined with global attenti
 
     While transformers excel at complex scene understanding, they typically require more CUDA memory during training than CNNs. This can limit batch sizes on standard consumer GPUs and increase overall training time.
 
-[Learn more about RTDETRv2](https://github.com/lyuwenyu/RT-DETR/tree/main/rtdetrv2_pytorch){ .md-button }
-
 ## YOLOv6-3.0: Industrial Throughput Maximization
 
 Originating from the Vision AI Department at Meituan, YOLOv6-3.0 was designed for industrial pipelines where GPU throughput is the priority.
@@ -76,17 +74,13 @@ YOLOv6-3.0 is faster on T4 TensorRT at every comparable size (for example, 5.28 
 
 Choosing between RT-DETR and YOLOv6 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose RT-DETR
-
-RT-DETR is a strong choice for:
+### RT-DETR Use Cases
 
 - **Transformer-Based Detection Research:** Projects exploring attention mechanisms and transformer architectures for end-to-end object detection without NMS.
 - **High-Accuracy Scenarios with Flexible Latency:** Applications where detection accuracy is the top priority and slightly higher inference latency is acceptable.
 - **Large Object Detection:** Scenes with primarily medium-to-large objects where the global attention mechanism of transformers provides a natural advantage.
 
-### When to Choose YOLOv6
-
-YOLOv6 is recommended for:
+### YOLOv6 Use Cases
 
 - **Industrial Hardware-Aware Deployment:** Scenarios where the model's hardware-aware design and efficient reparameterization provide optimized performance on specific target hardware.
 - **Fast Single-Stage Detection:** Applications prioritizing raw inference speed on GPU for real-time video processing in controlled environments.
@@ -148,6 +142,6 @@ model.export(format="onnx")
 
 ## Summary
 
-When comparing RTDETRv2 and YOLOv6-3.0, the decision largely depends on your specific hardware and latency constraints. RTDETRv2 shines in research environments and server-side processing where handling complex overlapping objects is critical. YOLOv6-3.0 remains a strong choice for high-throughput manufacturing lines equipped with powerful NVIDIA GPUs.
+To evaluate RTDETRv2 on overlapping objects, measure recall on crowded images. For a manufacturing line running YOLOv6-3.0, measure throughput on the production GPU at the expected batch size.
 
 For developers who want NMS-free inference like a transformer together with the speed and low memory footprint of a CNN, **YOLO26** is the recommended choice. Its documentation, active community, and Ultralytics tooling help vision AI projects move from prototype to production.

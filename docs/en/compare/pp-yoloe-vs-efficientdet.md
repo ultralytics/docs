@@ -23,8 +23,6 @@ PP-YOLOE+ is an improved version of PP-YOLOE, itself an evolution of the PP-YOLO
 - **arXiv:** [2203.16250](https://arxiv.org/abs/2203.16250)
 - **Docs:** [PaddleDetection README](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md)
 
-[Learn more about PP-YOLOE+](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md){ .md-button }
-
 PP-YOLOE+ features a CSPRepResNet backbone, an Efficient Task-aligned head (ET-head), and relies heavily on varifocal loss for classification alongside distribution focal loss for bounding box regression. Its transition to an [anchor-free detector](https://www.ultralytics.com/glossary/anchor-free-detectors) design helped streamline the post-processing pipeline, making it highly competitive when it was released.
 
 !!! tip "Integration Benefits"
@@ -40,8 +38,6 @@ EfficientDet takes a different approach to [object detection](https://docs.ultra
 - **Date:** 2019-11-20
 - **arXiv:** [1911.09070](https://arxiv.org/abs/1911.09070)
 - **Docs:** [Brain AutoML README](https://github.com/google/automl/tree/master/efficientdet#readme)
-
-[Learn more about EfficientDet](https://github.com/google/automl/tree/master/efficientdet){ .md-button }
 
 The cornerstone of EfficientDet is its Bi-directional Feature Pyramid Network (BiFPN). Unlike traditional FPNs, BiFPN enables fast multi-scale feature fusion by introducing learnable weights to learn the importance of different input features. Coupled with an EfficientNet [backbone](https://www.ultralytics.com/glossary/backbone), EfficientDet systematically scales up network width, depth, and resolution simultaneously.
 
@@ -74,17 +70,13 @@ As shown, PP-YOLOE+ generally scales better in raw mAP for high-end GPUs, while 
 
 Choosing between PP-YOLOE+ and EfficientDet depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose PP-YOLOE+
-
-PP-YOLOE+ is a strong choice for:
+### PP-YOLOE+ Use Cases
 
 - **PaddlePaddle Ecosystem Integration:** Organizations with existing infrastructure built on [Baidu's PaddlePaddle](https://www.paddlepaddle.org.cn/) framework and tooling.
 - **Paddle Lite Edge Deployment:** Deploying to hardware with highly optimized inference kernels specifically for the Paddle Lite or Paddle inference engine.
 - **High-Accuracy Server-Side Detection:** Scenarios prioritizing maximum detection accuracy on powerful GPU servers where framework dependency is not a concern.
 
-### When to Choose EfficientDet
-
-EfficientDet is recommended for:
+### EfficientDet Use Cases
 
 - **Google Cloud and TPU Pipelines:** TensorFlow-based systems on Google Cloud TPU infrastructure, where EfficientDet's reference implementation supports TPU training.
 - **Compound Scaling Research:** Academic benchmarking focused on studying the effects of balanced network depth, width, and resolution scaling.
@@ -136,4 +128,4 @@ For those exploring other alternatives, architectures like [RT-DETR](https://doc
 
 ## Conclusion
 
-PP-YOLOE+ remains a strong choice for specific server deployments within the Paddle ecosystem, and EfficientDet continues to be an interesting study in automated architecture design. However, for modern applications demanding [real-time inference](https://www.ultralytics.com/glossary/real-time-inference), ease of deployment, and minimal memory requirements, **Ultralytics YOLO26** provides the most compelling performance balance. Its optional NMS-free design and fast CPU performance make it the recommended choice for modern AI infrastructure.
+PP-YOLOE+ uses PaddlePaddle, while EfficientDet uses compound scaling. For new [real-time inference](https://www.ultralytics.com/glossary/real-time-inference) projects, we recommend **Ultralytics YOLO26**. It supports end-to-end inference without a separate NMS step. Benchmark at the same input resolution on your deployment hardware.

@@ -26,7 +26,7 @@ Introduced on February 21, 2024, YOLOv9 tackles the theoretical issue of informa
 - **Reference:** [YOLOv9 arXiv Paper](https://arxiv.org/abs/2402.13616)
 - **Repository:** [YOLOv9 GitHub](https://github.com/WongKinYiu/yolov9)
 
-YOLOv9 introduces the **Generalized Efficient Layer Aggregation Network (GELAN)**, which maximizes parameter utilization by combining the strengths of CSPNet and ELAN. Furthermore, it employs **Programmable Gradient Information (PGI)**, an auxiliary supervision mechanism ensuring deep layers retain critical spatial information. This makes YOLOv9 strong for tasks demanding high feature fidelity, such as [medical image analysis](https://www.ultralytics.com/glossary/medical-image-analysis) or distant surveillance.
+YOLOv9 combines CSPNet and ELAN in its **Generalized Efficient Layer Aggregation Network (GELAN)**. **Programmable Gradient Information (PGI)** provides auxiliary supervision during training. For tasks such as [medical image analysis](https://www.ultralytics.com/glossary/medical-image-analysis), evaluate recall by object size.
 
 [Learn more about YOLOv9](https://docs.ultralytics.com/models/yolov9){ .md-button }
 
@@ -65,7 +65,7 @@ When benchmarking these two model families on the standard MS COCO dataset, dist
 ### Analyzing the Data
 
 1. **Latency vs. Accuracy:** The YOLOv10 models generally offer faster inference. For instance, YOLOv10s achieves 46.3% mAP at just 2.49 ms on TensorRT, compared to YOLOv9s, which requires 3.54 ms for a similar 46.8% mAP.
-2. **Top-Tier Accuracy:** For research scenarios demanding maximum detection accuracy, YOLOv9e remains a strong choice, reaching 55.6% mAP, with PGI helping it extract subtle features reliably.
+2. **Accuracy:** YOLOv9e reaches 55.6% mAP.
 3. **Efficiency:** YOLOv10 excels in [FLOPs efficiency](https://www.ultralytics.com/glossary/flops). This translates directly into lower power consumption, a crucial metric for battery-operated devices running vision AI models.
 
 !!! tip "Deployment Tip"
@@ -104,8 +104,8 @@ Whether you need to log metrics to [MLflow](https://docs.ultralytics.com/integra
 
 Choosing between these models depends on your deployment constraints:
 
-- **Choose YOLOv9 if:** You are working on [small object detection](https://www.ultralytics.com/blog/exploring-small-object-detection-with-ultralytics-yolo11) tasks, such as aerial drone imagery or [detecting small tumors](https://www.ultralytics.com/blog/using-yolo11-for-tumor-detection-in-medical-imaging), where the GELAN architecture's feature retention provides the highest fidelity.
-- **Choose YOLOv10 if:** Your primary target is [real-time inference](https://www.ultralytics.com/blog/real-time-inferences-in-vision-ai-solutions-are-making-an-impact) on edge devices. The NMS-free design makes it well suited to autonomous robotics, real-time traffic monitoring, and [smart surveillance](https://www.ultralytics.com/blog/smart-surveillance-ultralytics-yolo11).
+- **YOLOv9:** For [small object detection](https://www.ultralytics.com/blog/exploring-small-object-detection-with-ultralytics-yolo11), such as finding objects in aerial imagery or [detecting small tumors](https://www.ultralytics.com/blog/using-yolo11-for-tumor-detection-in-medical-imaging), compare recall at the smallest relevant object sizes.
+- **YOLOv10:** Its NMS-free design removes a postprocessing step. For [real-time inference](https://www.ultralytics.com/blog/real-time-inferences-in-vision-ai-solutions-are-making-an-impact) in robotics, traffic monitoring, or [smart surveillance](https://www.ultralytics.com/blog/smart-surveillance-ultralytics-yolo11), measure the full time from frame capture to prediction.
 
 ## Future-Proofing: The Shift to YOLO26
 

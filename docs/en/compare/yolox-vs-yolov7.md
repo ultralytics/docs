@@ -30,8 +30,6 @@ Introduced by researchers at Megvii in July 2021, YOLOX represented a major shif
 
 YOLOX introduced an **[anchor-free](https://www.ultralytics.com/glossary/anchor-free-detectors)** approach, which significantly reduced the number of design parameters and heuristic tweaking required for custom datasets. It implemented a decoupled head, separating the classification and regression tasks, which improved convergence speed and accuracy. Additionally, YOLOX utilized advanced [data augmentation](https://www.ultralytics.com/glossary/data-augmentation) strategies like MixUp and Mosaic to enhance model robustness.
 
-[Learn more about YOLOX](https://github.com/Megvii-BaseDetection/YOLOX/tree/main/docs){ .md-button }
-
 !!! note "Anchor-Free Advantage"
 
     By predicting one box per location instead of several anchor boxes, YOLOX reduces the number of predictions that must be matched to ground truths using Intersection over Union (IoU) during training, which simplifies label assignment and can lower [CUDA memory](https://www.ultralytics.com/glossary/gpu-graphics-processing-unit) use.
@@ -87,23 +85,19 @@ For constrained edge devices like [Raspberry Pi](https://docs.ultralytics.com/gu
 
 ### High-Fidelity Video Analytics
 
-For processing high-resolution feeds in industrial defect detection or dense traffic monitoring, **YOLOv7** is the stronger choice. Its robust feature aggregation allows it to maintain high accuracy even when objects are partially occluded or varying greatly in scale.
+For high-resolution feeds in industrial inspection or traffic monitoring, evaluate YOLOv7 on partially occluded objects and compare accuracy across object sizes.
 
 ## Use Cases and Recommendations
 
 Choosing between YOLOX and YOLOv7 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose YOLOX
-
-YOLOX is a strong choice for:
+### YOLOX Use Cases
 
 - **Anchor-Free Detection Research:** Academic research using YOLOX's clean, anchor-free architecture as a baseline for experimenting with new detection heads or loss functions.
 - **Ultra-Lightweight Edge Devices:** Deploying on microcontrollers or legacy mobile hardware where the YOLOX-Nano variant's extremely small footprint (0.91M parameters) is critical.
 - **SimOTA Label Assignment Studies:** Research projects investigating optimal transport-based label assignment strategies and their impact on training convergence.
 
-### When to Choose YOLOv7
-
-YOLOv7 is recommended for:
+### YOLOv7 Use Cases
 
 - **Academic Benchmarking:** Reproducing 2022-era state-of-the-art results or studying the effects of E-ELAN and trainable bag-of-freebies techniques.
 - **Reparameterization Research:** Investigating planned reparameterized convolutions and compound model scaling strategies.

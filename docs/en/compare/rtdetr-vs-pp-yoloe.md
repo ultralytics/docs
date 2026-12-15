@@ -27,8 +27,6 @@ RTDETRv2 builds on the original Real-Time Detection Transformer and pairs a CNN 
 - **arXiv:** [2407.17140](https://arxiv.org/abs/2407.17140)
 - **GitHub:** [RT-DETR Repository](https://github.com/lyuwenyu/RT-DETR/tree/main/rtdetrv2_pytorch)
 
-[Learn more about RTDETRv2](https://github.com/lyuwenyu/RT-DETR/tree/main/rtdetrv2_pytorch){ .md-button }
-
 ### PP-YOLOE+
 
 PP-YOLOE+ is an improved version of PP-YOLOE from the PaddleDetection team, optimized for industrial applications. It uses a scalable CNN architecture with an anchor-free detection head. Designed for strong speed-accuracy trade-offs, it introduces techniques such as the Efficient Task-aligned Head (ET-head) and distribution focal loss to improve [small object detection](https://www.ultralytics.com/blog/exploring-small-object-detection-with-ultralytics-yolo11).
@@ -38,8 +36,6 @@ PP-YOLOE+ is an improved version of PP-YOLOE from the PaddleDetection team, opti
 - **Date:** 2022-04-02
 - **arXiv:** [2203.16250](https://arxiv.org/abs/2203.16250)
 - **GitHub:** [PaddleDetection Repository](https://github.com/PaddlePaddle/PaddleDetection/)
-
-[Learn more about PP-YOLOE+](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md){ .md-button }
 
 !!! tip "Ecosystem Integration"
 
@@ -128,17 +124,13 @@ Choosing between these architectures often depends on the specific hardware and 
 
 Choosing between RT-DETR and PP-YOLOE+ depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose RT-DETR
-
-RT-DETR is a strong choice for:
+### RT-DETR Use Cases
 
 - **Transformer-Based Detection Research:** Projects exploring attention mechanisms and transformer architectures for end-to-end object detection without NMS.
 - **High-Accuracy Scenarios with Flexible Latency:** Applications where detection accuracy is the top priority and slightly higher inference latency is acceptable.
 - **Large Object Detection:** Scenes with primarily medium-to-large objects where the global attention mechanism of transformers provides a natural advantage.
 
-### When to Choose PP-YOLOE+
-
-PP-YOLOE+ is recommended for:
+### PP-YOLOE+ Use Cases
 
 - **PaddlePaddle Ecosystem Integration:** Organizations with existing infrastructure built on [Baidu's PaddlePaddle](https://www.paddlepaddle.org.cn/) framework and tooling.
 - **Paddle Lite Edge Deployment:** Deploying to hardware with highly optimized inference kernels specifically for the Paddle Lite or Paddle inference engine.

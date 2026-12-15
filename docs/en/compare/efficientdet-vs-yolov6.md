@@ -32,8 +32,6 @@ EfficientDet's core innovation is the **BiFPN (Bi-directional Feature Pyramid Ne
 
 EfficientDet achieves excellent [mean average precision (mAP)](https://www.ultralytics.com/glossary/mean-average-precision-map) relative to its parameter count, making it highly accurate for its time. However, it relies heavily on older [TensorFlow](https://www.tensorflow.org/) environments. This dependency often results in complex hyperparameter tuning, higher memory usage during training, and slower inference latency on standard hardware compared to modern PyTorch-based one-stage detectors.
 
-[Learn more about EfficientDet](https://github.com/google/automl/tree/master/efficientdet){ .md-button }
-
 ## YOLOv6-3.0: Industrial Throughput Champion
 
 Built for high-volume industrial processing, YOLOv6-3.0 is a [convolutional neural network (CNN)](https://www.ultralytics.com/glossary/convolutional-neural-network-cnn) designed from the ground up to maximize throughput on hardware accelerators like NVIDIA T4 and A100 GPUs.
@@ -83,17 +81,13 @@ Understanding the raw [performance metrics](https://docs.ultralytics.com/guides/
 
 Choosing between EfficientDet and YOLOv6 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose EfficientDet
-
-EfficientDet is a strong choice for:
+### EfficientDet Use Cases
 
 - **Google Cloud and TPU Pipelines:** TensorFlow-based systems on Google Cloud TPU infrastructure, where EfficientDet's reference implementation supports TPU training.
 - **Compound Scaling Research:** Academic benchmarking focused on studying the effects of balanced network depth, width, and resolution scaling.
 - **Mobile Deployment via LiteRT:** Projects that specifically require [LiteRT](https://developers.google.com/edge/litert) (formerly TensorFlow Lite) export for Android or embedded Linux devices.
 
-### When to Choose YOLOv6
-
-YOLOv6 is recommended for:
+### YOLOv6 Use Cases
 
 - **Industrial Hardware-Aware Deployment:** Scenarios where the model's hardware-aware design and efficient reparameterization provide optimized performance on specific target hardware.
 - **Fast Single-Stage Detection:** Applications prioritizing raw inference speed on GPU for real-time video processing in controlled environments.

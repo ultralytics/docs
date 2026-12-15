@@ -71,8 +71,6 @@ Unlike traditional CNNs, RTDETRv2 is natively end-to-end. By leveraging transfor
 - CPU inference speeds are notably slower than specialized edge CNNs, limiting its use in mobile or IoT devices.
 - Setup and tuning can be complex for teams accustomed to traditional [machine learning operations (MLOps)](https://www.ultralytics.com/glossary/machine-learning-operations-mlops).
 
-[Learn more about RTDETRv2](https://github.com/lyuwenyu/RT-DETR/tree/main/rtdetrv2_pytorch){ .md-button }
-
 ## Detailed Performance Comparison
 
 The following table benchmarks YOLOv6-3.0 and RTDETRv2 across key performance indicators. Note the contrast between the parameter efficiency of YOLOv6 and the raw accuracy of RTDETRv2.
@@ -97,17 +95,13 @@ The following table benchmarks YOLOv6-3.0 and RTDETRv2 across key performance in
 
 Choosing between YOLOv6 and RT-DETR depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose YOLOv6
-
-YOLOv6 is a strong choice for:
+### YOLOv6 Use Cases
 
 - **Industrial Hardware-Aware Deployment:** Scenarios where the model's hardware-aware design and efficient reparameterization provide optimized performance on specific target hardware.
 - **Fast Single-Stage Detection:** Applications prioritizing raw inference speed on GPU for real-time video processing in controlled environments.
 - **Meituan Ecosystem Integration:** Teams already working within [Meituan's](https://www.meituan.com/) technology stack and deployment infrastructure.
 
-### When to Choose RT-DETR
-
-RT-DETR is recommended for:
+### RT-DETR Use Cases
 
 - **Transformer-Based Detection Research:** Projects exploring attention mechanisms and transformer architectures for end-to-end object detection without NMS.
 - **High-Accuracy Scenarios with Flexible Latency:** Applications where detection accuracy is the top priority and slightly higher inference latency is acceptable.

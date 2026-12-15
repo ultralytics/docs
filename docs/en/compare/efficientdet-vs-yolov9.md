@@ -29,8 +29,6 @@ Developed by Google Research, EfficientDet focuses on systematic scaling and eff
 **Key Architectural Features:**
 EfficientDet relies heavily on a Bi-directional Feature Pyramid Network (BiFPN), which enables fast multi-scale feature fusion. Alongside this, it uses a compound scaling method that uniformly scales the resolution, depth, and width of the network. While highly accurate for its time, EfficientDet is heavily tethered to older [TensorFlow](https://www.tensorflow.org/) environments, making modern deployment pipelines complex.
 
-[Learn more about EfficientDet](https://github.com/google/automl/tree/master/efficientdet#readme){ .md-button }
-
 ### YOLOv9: Solving the Information Bottleneck
 
 Developed by researchers at Academia Sinica, YOLOv9 tackles the degradation of information as data passes through deep neural networks.
@@ -78,17 +76,13 @@ YOLOv9 is much faster at comparable accuracy. For instance, YOLOv9e achieves **5
 
 Choosing between EfficientDet and YOLOv9 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose EfficientDet
-
-EfficientDet is a strong choice for:
+### EfficientDet Use Cases
 
 - **Google Cloud and TPU Pipelines:** TensorFlow-based systems on Google Cloud TPU infrastructure, where EfficientDet's reference implementation supports TPU training.
 - **Compound Scaling Research:** Academic benchmarking focused on studying the effects of balanced network depth, width, and resolution scaling.
 - **Mobile Deployment via LiteRT:** Projects that specifically require [LiteRT](https://developers.google.com/edge/litert) (formerly TensorFlow Lite) export for Android or embedded Linux devices.
 
-### When to Choose YOLOv9
-
-YOLOv9 is recommended for:
+### YOLOv9 Use Cases
 
 - **Information Bottleneck Research:** Academic projects studying Programmable Gradient Information (PGI) and Generalized Efficient Layer Aggregation Network (GELAN) architectures.
 - **Gradient Flow Optimization Studies:** Research focused on understanding and mitigating information loss in deep network layers during training.
@@ -144,5 +138,5 @@ print(f"Validation mAP: {metrics.box.map}")
 Choosing between these architectures depends heavily on your deployment target.
 
 - **Legacy Cloud Deployments:** EfficientDet was popular for offline, cloud-based batch processing where high accuracy was needed and strict real-time constraints did not apply.
-- **Academic Research:** YOLOv9 remains an interesting choice for researchers exploring the limits of CNN design and analyzing gradient flows through network layers.
+- **Academic Research:** YOLOv9 uses PGI to address gradient flow during training.
 - **Edge Computing and IoT:** **YOLO26** is well suited to real-world edge applications. Its NMS-free pipeline and [Oriented Bounding Box (OBB)](https://docs.ultralytics.com/tasks/obb) capabilities make it a strong option for smart city traffic analysis, retail inventory monitoring, and drone-based inspection, with a good balance of high accuracy and rapid inference speed.

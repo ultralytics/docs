@@ -28,8 +28,6 @@ Developed by the [Alibaba Group](https://www.alibabagroup.com/), DAMO-YOLO intro
 
 DAMO-YOLO employs Maximum Entropy Neural Architecture Search (MAE-NAS) to automatically design backbones optimized for hardware efficiency. It also features an efficient RepGFPN (Re-parameterized Generalized Feature Pyramid Network) for neck feature fusion and a lightweight "ZeroHead" design. It also relies on knowledge distillation during training to boost the student model's representation power.
 
-[Learn more about DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO){ .md-button }
-
 ### PP-YOLOE+
 
 From the [Baidu](https://www.baidu.com/) PaddlePaddle team, PP-YOLOE+ is an incremental upgrade to the PP-YOLOE architecture. It focuses on large-scale pre-training and refined loss functions to deliver high mAP, especially within its native deep learning framework.
@@ -42,8 +40,6 @@ From the [Baidu](https://www.baidu.com/) PaddlePaddle team, PP-YOLOE+ is an incr
 - **Docs:** [PP-YOLOE+ Configs](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md)
 
 PP-YOLOE+ utilizes a CSPRepResNet backbone and an ET-head (Efficient Task-aligned head). The "plus" version adds pre-training on the [Objects365 dataset](https://docs.ultralytics.com/datasets/detect/objects365), which improves its ability to generalize across diverse real-world environments.
-
-[Learn more about PP-YOLOE+](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md){ .md-button }
 
 ## Architectural Comparison
 
@@ -86,13 +82,13 @@ By contrast, the modern Ultralytics YOLO26 model avoids these bottlenecks. Using
 
 ## Real-World Applications and Ideal Use Cases
 
-### When to use DAMO-YOLO
+### DAMO-YOLO Use Cases
 
 DAMO-YOLO suits high-throughput edge inference where latency is the main bottleneck. Its small variants excel in environments like [traffic management systems](https://www.ultralytics.com/blog/optimizingtraffic-management-with-ultralytics-yolo11) or basic drone surveillance, provided your engineering team has the bandwidth to manage its complex distillation and re-parameterization processes.
 
-### When to use PP-YOLOE+
+### PP-YOLOE+ Use Cases
 
-PP-YOLOE+ is a good fit when you are already invested in the Baidu ecosystem or are running large-scale server deployments. Its high mAP makes it suitable for complex [medical image analysis](https://www.ultralytics.com/glossary/medical-image-analysis) or dense [manufacturing defect detection](https://www.ultralytics.com/solutions/computer-vision-in-manufacturing).
+PP-YOLOE+ runs in PaddlePaddle. For workloads such as [medical image analysis](https://www.ultralytics.com/glossary/medical-image-analysis) or [manufacturing defect detection](https://www.ultralytics.com/solutions/computer-vision-in-manufacturing), measure recall on small objects and latency at the resolution used in production.
 
 ### The Ultralytics Advantage
 

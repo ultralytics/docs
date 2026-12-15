@@ -76,8 +76,6 @@ DAMO-YOLO introduces several techniques tailored for industrial applications. Th
 
 The architecture also uses an **Efficient RepGFPN** neck. This feature pyramid network is designed to improve feature fusion across different scales, which is critical for complex tasks like [aerial imagery analysis](https://www.ultralytics.com/blog/12-aerial-imagery-use-cases-powered-by-computer-vision) where objects vary widely in size. DAMO-YOLO also implements a **ZeroHead**, a minimal detection head that reduces the complexity of the final prediction layers and saves computation during inference.
 
-[Learn more about DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO){ .md-button }
-
 ## Performance Comparison
 
 When evaluating object detection architectures, finding the right trade-off between inference speed, parameter efficiency, and detection accuracy is essential. The table below compares the performance of YOLOv10 and DAMO-YOLO across their respective model sizes.
@@ -102,17 +100,13 @@ YOLOv10 is more accurate than DAMO-YOLO at comparable scales while using fewer p
 
 Choosing between YOLOv10 and DAMO-YOLO depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose YOLOv10
-
-YOLOv10 is a strong choice for:
+### YOLOv10 Use Cases
 
 - **NMS-Free Real-Time Detection:** Applications that benefit from end-to-end detection without Non-Maximum Suppression, reducing deployment complexity.
 - **Balanced Speed-Accuracy Tradeoffs:** Projects requiring a strong balance between inference speed and detection accuracy across various model scales.
 - **Consistent-Latency Applications:** Deployment scenarios where predictable inference times are critical, such as [robotics](https://www.ultralytics.com/glossary/robotics) or autonomous systems.
 
-### When to Choose DAMO-YOLO
-
-DAMO-YOLO is recommended for:
+### DAMO-YOLO Use Cases
 
 - **High-Throughput Video Analytics:** Processing high-FPS video streams on fixed NVIDIA GPU infrastructure where batch-1 throughput is the primary metric.
 - **Industrial Manufacturing Lines:** Scenarios with strict GPU latency constraints on dedicated hardware, such as real-time quality inspection on assembly lines.

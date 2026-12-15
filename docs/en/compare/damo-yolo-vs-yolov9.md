@@ -40,8 +40,6 @@ Developed by researchers at Alibaba Group, DAMO-YOLO focuses heavily on automate
 - **Official GitHub:** [tinyvision/DAMO-YOLO Repository](https://github.com/tinyvision/DAMO-YOLO)
 - **Documentation:** [DAMO-YOLO README](https://github.com/tinyvision/DAMO-YOLO/blob/master/README.md)
 
-[Learn more about DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO/blob/master/README.md){ .md-button }
-
 ### YOLOv9
 
 Introduced as a solution to information loss in deep convolutional networks, YOLOv9 focuses on preserving gradient information during training.
@@ -107,17 +105,13 @@ Different architectures suit specific industries based on their resource require
 
 Choosing between DAMO-YOLO and YOLOv9 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose DAMO-YOLO
-
-DAMO-YOLO is a strong choice for:
+### DAMO-YOLO Use Cases
 
 - **High-Throughput Video Analytics:** Processing high-FPS video streams on fixed NVIDIA GPU infrastructure where batch-1 throughput is the primary metric.
 - **Industrial Manufacturing Lines:** Scenarios with strict GPU latency constraints on dedicated hardware, such as real-time quality inspection on assembly lines.
 - **Neural Architecture Search Research:** Studying the effects of automated architecture search (MAE-NAS) and efficient reparameterized backbones on detection performance.
 
-### When to Choose YOLOv9
-
-YOLOv9 is recommended for:
+### YOLOv9 Use Cases
 
 - **Information Bottleneck Research:** Academic projects studying Programmable Gradient Information (PGI) and Generalized Efficient Layer Aggregation Network (GELAN) architectures.
 - **Gradient Flow Optimization Studies:** Research focused on understanding and mitigating information loss in deep network layers during training.
