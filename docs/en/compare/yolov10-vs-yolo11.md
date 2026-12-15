@@ -81,6 +81,8 @@ A critical factor for enterprise adoption is the **Well-Maintained Ecosystem**. 
 
 In [Ultralytics Platform](https://platform.ultralytics.com), you can manage a dataset, train YOLO11, and compare results across runs. If you already track experiments in [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases), the Ultralytics integration can log your training metrics.
 
+The Ultralytics Python API trains YOLO11 on COCO8 and exports the trained model to ONNX in the following example.
+
 ```python
 from ultralytics import YOLO
 
