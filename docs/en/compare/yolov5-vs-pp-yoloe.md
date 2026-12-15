@@ -147,11 +147,12 @@ Additionally, you might consider [YOLO11](https://platform.ultralytics.com/ultra
 
 The choice between YOLOv5 and PP-YOLOE+ ultimately depends on your deployment environment and project constraints.
 
-**Ideal YOLOv5 Applications:**
+**Ideal YOLOv5 Applications**
+
 YOLOv5's low resource requirements and ease of use make it a common choice for [edge AI](https://www.ultralytics.com/glossary/edge-ai). It works well in applications requiring high frame rates on limited hardware, such as real-time [robotics](https://www.ultralytics.com/glossary/robotics), mobile application integration, and multi-camera traffic monitoring systems. Its support for instance segmentation and image classification within the same framework makes it adaptable.
 
-**PP-YOLOE+ applications**
+**PP-YOLOE+ Applications**
 
-For industrial inspection with PaddlePaddle, measure PP-YOLOE+ recall on defects and latency at the line’s operating speed.
+For industrial inspection with PaddlePaddle, measure PP-YOLOE+ recall on defects and latency at the line's operating speed.
 
 In summary, while PP-YOLOE+ delivers strong precision benchmarks, Ultralytics YOLO models combine a strong performance balance, simple deployment, and a developer-friendly design that helps computer vision projects move from concept to production.

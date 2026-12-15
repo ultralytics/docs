@@ -107,6 +107,7 @@ model.export(format="onnx")
 Understanding where each model excels ensures you select the right tool for the job.
 
 **YOLOv6-3.0 use cases**
+
 For YOLOv6 pipelines that use TensorRT 7.x or 8.x for [manufacturing automation](https://www.ultralytics.com/blog/manufacturing-automation), check runtime compatibility on the installed GPUs.
 
 **When to choose YOLO11:**

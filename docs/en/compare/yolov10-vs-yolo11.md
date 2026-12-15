@@ -79,7 +79,7 @@ YOLOv10's architecture emphasizes reducing computational redundancy. By optimizi
 
 A critical factor for enterprise adoption is the **Well-Maintained Ecosystem**. Research repositories often become less active after the initial paper publication. The Ultralytics ecosystem behind YOLO11 provides an actively maintained, end-to-end developer experience.
 
-In [Ultralytics Platform](https://platform.ultralytics.com), you can manage a dataset, train YOLO11, and compare results across runs. The Ultralytics Python API also lets you train and export models in a few lines of code.
+In [Ultralytics Platform](https://platform.ultralytics.com), you can manage a dataset, train YOLO11, and compare results across runs. If you already track experiments in [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases), the Ultralytics integration can log your training metrics.
 
 ```python
 from ultralytics import YOLO

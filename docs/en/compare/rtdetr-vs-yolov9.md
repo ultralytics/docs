@@ -89,17 +89,13 @@ With thorough documentation, automatic experiment tracking, and export to format
 
 ## Ideal Use Cases
 
-### Where RTDETRv2 Excels
-
-Thanks to its global attention mechanism, RTDETRv2 is well suited to **server-side processing** and environments where global context is important. It performs well in:
+### RTDETRv2 Use Cases
 
 - **Medical Imaging:** Identifying subtle anomalies where surrounding context is critical.
 - **Aerial Surveillance:** Analyzing high-resolution drone footage where wide spatial context helps interpret the scene.
 - **Dense Crowd Analysis:** Detecting individuals in crowded scenes, where NMS can suppress overlapping true detections.
 
-### Where YOLOv9 Excels
-
-On resource-constrained edge devices, test YOLOv9 against the memory and latency limits of each application.
+### YOLOv9 Edge Use Cases
 
 - **Robotics:** Real-time navigation and obstacle avoidance where minimal latency is required.
 - **Smart City IoT:** Deploying on edge devices like the [NVIDIA Jetson](https://docs.ultralytics.com/guides/nvidia-jetson) for traffic monitoring.

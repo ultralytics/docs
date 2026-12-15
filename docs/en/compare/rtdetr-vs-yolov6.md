@@ -142,6 +142,6 @@ model.export(format="onnx")
 
 ## Summary
 
-For scenes with overlapping objects, compare recall on crowded images. For manufacturing lines, measure throughput on the production GPU at the expected batch size.
+To evaluate RTDETRv2 on overlapping objects, measure recall on crowded images. For a manufacturing line running YOLOv6-3.0, measure throughput on the production GPU at the expected batch size.
 
 For developers who want NMS-free inference like a transformer together with the speed and low memory footprint of a CNN, **YOLO26** is the recommended choice. Its documentation, active community, and Ultralytics tooling help vision AI projects move from prototype to production.

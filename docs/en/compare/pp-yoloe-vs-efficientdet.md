@@ -128,4 +128,4 @@ For those exploring other alternatives, architectures like [RT-DETR](https://doc
 
 ## Conclusion
 
-PP-YOLOE+ uses PaddlePaddle, while EfficientDet uses compound scaling. For [real-time inference](https://www.ultralytics.com/glossary/real-time-inference), Ultralytics YOLO26 supports end-to-end inference without a separate NMS step. Benchmark all three at the same input resolution on your deployment hardware.
+PP-YOLOE+ uses PaddlePaddle, while EfficientDet uses compound scaling. For new [real-time inference](https://www.ultralytics.com/glossary/real-time-inference) projects, we recommend **Ultralytics YOLO26**. It supports end-to-end inference without a separate NMS step. Benchmark at the same input resolution on your deployment hardware.

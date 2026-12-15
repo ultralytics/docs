@@ -105,6 +105,7 @@ model.export(format="onnx")
 Different structural paradigms make these models suited for distinct scenarios.
 
 **EfficientDet use cases**
+
 EfficientDet uses TensorFlow. It is also historically notable in [medical image analysis](https://www.ultralytics.com/glossary/medical-image-analysis) research where slower offline processing of high-resolution scans is acceptable.
 
 **When to use YOLOv9:**

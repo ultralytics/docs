@@ -105,7 +105,8 @@ predictions[0].show()
 ## Real-World Use Cases
 
 **PP-YOLOE+ use cases**
-If your organization is deeply embedded within the Baidu software stack or relies heavily on specialized hardware that mandates the PaddlePaddle framework, PP-YOLOE+ is a solid performer. It is often used in specialized manufacturing pipelines with existing Paddle integration.
+
+Some manufacturing pipelines use PP-YOLOE+ with specialized hardware that requires PaddlePaddle.
 
 **When to choose YOLOv5:**
 For most developers, researchers, and enterprises, YOLOv5 remains a strong option. Its PyTorch roots mean it is instantly compatible with tools like [Weights & Biases](https://wandb.ai/site) for tracking, and it exports cleanly to [TensorRT](https://docs.ultralytics.com/integrations/tensorrt) for NVIDIA GPU acceleration or CoreML for Apple devices. It performs well in diverse fields ranging from agricultural crop monitoring to high-speed drone navigation.

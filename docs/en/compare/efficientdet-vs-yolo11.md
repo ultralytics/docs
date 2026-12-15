@@ -106,6 +106,7 @@ results[0].show()
 ## Ideal Use Cases
 
 **EfficientDet use cases**
+
 EfficientDet uses TensorFlow and scales the backbone, feature network, and prediction heads together.
 
 **When to use YOLO11:**
