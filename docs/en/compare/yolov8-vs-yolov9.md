@@ -148,9 +148,7 @@ YOLOv8 is a strong choice for:
 - **Established Production Systems:** Existing production environments already built on the YOLOv8 architecture with stable, well-tested deployment pipelines.
 - **Broad Community and Ecosystem Support:** Applications benefiting from YOLOv8's extensive tutorials, third-party integrations, and active community resources.
 
-### When to Choose YOLOv9
-
-YOLOv9 is recommended for:
+### YOLOv9 Use Cases
 
 - **Information Bottleneck Research:** Academic projects studying Programmable Gradient Information (PGI) and Generalized Efficient Layer Aggregation Network (GELAN) architectures.
 - **Gradient Flow Optimization Studies:** Research focused on understanding and mitigating information loss in deep network layers during training.

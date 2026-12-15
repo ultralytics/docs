@@ -24,8 +24,6 @@ Developed by researchers at Baidu, RTDETRv2 builds on the original [RT-DETR](htt
 
 A defining characteristic of RTDETRv2 is its natively **end-to-end NMS-free design**. By removing [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) from post-processing, the model stabilizes inference latency and simplifies the deployment pipeline. The global attention mechanism helps the model with complex scenes and dense crowds, as it evaluates the entire image context simultaneously.
 
-[Learn more about RTDETRv2](https://github.com/lyuwenyu/RT-DETR/tree/main/rtdetrv2_pytorch){ .md-button }
-
 ### YOLOv9: Programmable Gradient Information
 
 YOLOv9, an efficient CNN-based architecture, tackles the information bottleneck problem inherent in deep neural networks. It introduces Programmable Gradient Information (PGI) and the Generalized Efficient Layer Aggregation Network (GELAN).
@@ -101,7 +99,7 @@ Thanks to its global attention mechanism, RTDETRv2 is well suited to **server-si
 
 ### Where YOLOv9 Excels
 
-YOLOv9 is a strong fit for **resource-constrained edge deployments**. Its computational efficiency suits:
+On resource-constrained edge devices, test YOLOv9 against the memory and latency limits of each application.
 
 - **Robotics:** Real-time navigation and obstacle avoidance where minimal latency is required.
 - **Smart City IoT:** Deploying on edge devices like the [NVIDIA Jetson](https://docs.ultralytics.com/guides/nvidia-jetson) for traffic monitoring.

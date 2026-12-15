@@ -33,8 +33,6 @@ While PP-YOLOE+ achieves strong [mean average precision (mAP)](https://www.ultra
 
     PP-YOLOE+ is highly optimized for deployment within Baidu's technology stack, making it a good choice if your production environment relies heavily on Paddle inference tools.
 
-[Learn more about PP-YOLOE+](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md){ .md-button }
-
 ## YOLOv6-3.0: Industrial Throughput
 
 Released by the Meituan Vision AI Department, YOLOv6-3.0 was explicitly engineered to serve as a next-generation object detector for industrial applications, prioritizing high throughput on GPU hardware.
@@ -74,17 +72,13 @@ The following table highlights key performance metrics, directly comparing the d
 
 Choosing between PP-YOLOE+ and YOLOv6 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose PP-YOLOE+
-
-PP-YOLOE+ is a strong choice for:
+### PP-YOLOE+ Use Cases
 
 - **PaddlePaddle Ecosystem Integration:** Organizations with existing infrastructure built on [Baidu's PaddlePaddle](https://www.paddlepaddle.org.cn/) framework and tooling.
 - **Paddle Lite Edge Deployment:** Deploying to hardware with highly optimized inference kernels specifically for the Paddle Lite or Paddle inference engine.
 - **High-Accuracy Server-Side Detection:** Scenarios prioritizing maximum detection accuracy on powerful GPU servers where framework dependency is not a concern.
 
-### When to Choose YOLOv6
-
-YOLOv6 is recommended for:
+### YOLOv6 Use Cases
 
 - **Industrial Hardware-Aware Deployment:** Scenarios where the model's hardware-aware design and efficient reparameterization provide optimized performance on specific target hardware.
 - **Fast Single-Stage Detection:** Applications prioritizing raw inference speed on GPU for real-time video processing in controlled environments.

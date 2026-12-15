@@ -24,8 +24,6 @@ Both models come from strong engineering teams but target slightly different eco
 - **GitHub:** [https://github.com/PaddlePaddle/PaddleDetection/](https://github.com/PaddlePaddle/PaddleDetection/)
 - **Docs:** [PaddleDetection README](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md)
 
-[Learn more about PP-YOLOE+](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md){ .md-button }
-
 **YOLOv5 Details:**
 
 - **Authors:** Glenn Jocher
@@ -106,7 +104,7 @@ predictions[0].show()
 
 ## Real-World Use Cases
 
-**When to choose PP-YOLOE+:**
+**PP-YOLOE+ use cases**
 If your organization is deeply embedded within the Baidu software stack or relies heavily on specialized hardware that mandates the PaddlePaddle framework, PP-YOLOE+ is a solid performer. It is often used in specialized manufacturing pipelines with existing Paddle integration.
 
 **When to choose YOLOv5:**

@@ -47,8 +47,6 @@ Developed by Baidu within the PaddlePaddle ecosystem, PP-YOLOE+ builds upon its 
 - **Date:** 2022-04-02
 - **arXiv:** [https://arxiv.org/abs/2203.16250](https://arxiv.org/abs/2203.16250)
 
-[Learn more about PP-YOLOE+](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md){ .md-button }
-
 ## Performance Metrics and Benchmarks
 
 Choosing the right model often comes down to the specific constraints of your hardware and latency requirements. The table below illustrates the trade-offs between accuracy (mAP), speed, and model complexity.
@@ -118,12 +116,12 @@ As computer vision evolves, newer architectures continue to raise the bar for sp
 
 Choosing between these architectures often depends on the specific deployment environment.
 
-### When to Choose PP-YOLOE+
+### PP-YOLOE+ Use Cases
 
 - **PaddlePaddle Integration:** If your infrastructure is already deeply integrated with Baidu's PaddlePaddle ecosystem, PP-YOLOE+ provides a native fit.
 - **Industrial Inspection on Baidu Stacks:** Manufacturing deployments where hardware and software stacks are already configured for Baidu's tools.
 
-### When to Choose YOLOv7
+### YOLOv7 Use Cases
 
 - **GPU-Accelerated Systems:** Performs well on server-grade GPUs for tasks requiring high throughput, such as [video analytics](https://www.ultralytics.com/blog/a-guide-on-tracking-moving-objects-in-videos-with-ultralytics-yolo-models).
 - **Robotics Integration:** Suitable for [integrating computer vision in robotics](https://www.ultralytics.com/blog/integrating-computer-vision-in-robotics-with-ultalytics-yolo11), allowing for fast decision-making in dynamic environments.

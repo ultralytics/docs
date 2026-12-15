@@ -26,8 +26,6 @@ Understanding the origins and primary design goals of each model provides essent
 
 Introduced in mid-2021, YOLOX represented a major shift by adopting an anchor-free design coupled with a decoupled head and the SimOTA label assignment strategy. By stepping away from the traditional anchor box mechanisms that dominated previous architectures, YOLOX helped bridge the gap between academic research and industrial application, offering a simple, effective framework for [object detection](https://docs.ultralytics.com/tasks/detect).
 
-[Learn more about YOLOX](https://github.com/Megvii-BaseDetection/YOLOX){ .md-button }
-
 ### YOLO26
 
 - **Authors:** Glenn Jocher and Jing Qiu
@@ -129,9 +127,7 @@ YOLO26 is designed for modern industrial applications. Because it natively suppo
 
 Choosing between YOLOX and YOLO26 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose YOLOX
-
-YOLOX is a strong choice for:
+### YOLOX Use Cases
 
 - **Anchor-Free Detection Research:** Academic research using YOLOX's clean, anchor-free architecture as a baseline for experimenting with new detection heads or loss functions.
 - **Ultra-Lightweight Edge Devices:** Deploying on microcontrollers or legacy mobile hardware where the YOLOX-Nano variant's extremely small footprint (0.91M parameters) is critical.

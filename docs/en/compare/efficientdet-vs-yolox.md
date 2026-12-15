@@ -30,8 +30,6 @@ EfficientDet is built on the EfficientNet backbone, applying a compound scaling 
 
 While EfficientDet's theoretical [FLOPs](https://www.ultralytics.com/glossary/flops) are very low, its reliance on the [TensorFlow](https://www.tensorflow.org/) ecosystem and older [AutoML](https://www.ultralytics.com/glossary/automated-machine-learning-automl) configurations can make it cumbersome to integrate into modern, fast-moving PyTorch workflows. Its complex multi-branch network can also lead to higher-than-expected memory consumption during training compared to modern YOLO variants.
 
-[Learn more about EfficientDet](https://github.com/google/automl/tree/master/efficientdet){ .md-button }
-
 ## YOLOX Overview
 
 Released two years later, YOLOX sought to bridge the gap between academic research and industrial deployment by transforming the traditional YOLO architecture into an anchor-free framework.
@@ -50,8 +48,6 @@ Released two years later, YOLOX sought to bridge the gap between academic resear
 YOLOX significantly simplified object detection design. By switching to an **anchor-free** design, YOLOX eliminated the need for complex, dataset-specific anchor box tuning, reducing heuristic overhead. It also integrated a decoupled head, separating classification and localization tasks, which substantially improved convergence speed. The **SimOTA** label assignment strategy optimized the allocation of positive samples dynamically during training.
 
 Despite these advancements, setting up the YOLOX repository can involve building C++ extensions and managing complex dependencies, which can hinder rapid [model deployment](https://docs.ultralytics.com/guides/model-deployment-options) for less experienced teams.
-
-[Learn more about YOLOX](https://github.com/Megvii-BaseDetection/YOLOX/tree/main/docs){ .md-button }
 
 ## Performance Comparison
 
@@ -77,23 +73,19 @@ When evaluating models for production, balancing [mean Average Precision (mAP)](
 
 !!! tip "Performance Insight"
 
-    While EfficientDet achieves high accuracy on its larger `d7` variants, YOLOX provides much lower latency on GPU hardware (via [TensorRT](https://developer.nvidia.com/tensorrt)), making it a better choice for high-FPS applications like autonomous driving or sports tracking.
+    While EfficientDet achieves high accuracy on its larger `d7` variants, YOLOX provides much lower latency on GPU hardware (via [TensorRT](https://developer.nvidia.com/tensorrt)).
 
 ## Use Cases and Recommendations
 
 Choosing between EfficientDet and YOLOX depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose EfficientDet
-
-EfficientDet is a strong choice for:
+### EfficientDet Use Cases
 
 - **Google Cloud and TPU Pipelines:** TensorFlow-based systems on Google Cloud TPU infrastructure, where EfficientDet's reference implementation supports TPU training.
 - **Compound Scaling Research:** Academic benchmarking focused on studying the effects of balanced network depth, width, and resolution scaling.
 - **Mobile Deployment via LiteRT:** Projects that specifically require [LiteRT](https://developers.google.com/edge/litert) (formerly TensorFlow Lite) export for Android or embedded Linux devices.
 
-### When to Choose YOLOX
-
-YOLOX is recommended for:
+### YOLOX Use Cases
 
 - **Anchor-Free Detection Research:** Academic research using YOLOX's clean, anchor-free architecture as a baseline for experimenting with new detection heads or loss functions.
 - **Ultra-Lightweight Edge Devices:** Deploying on low-power embedded or legacy mobile hardware where the YOLOX-Nano variant's extremely small footprint (0.91M parameters) is critical.
@@ -140,6 +132,6 @@ model.export(format="openvino")
 
 ## Conclusion: Making the Right Choice
 
-If you are maintaining a legacy system deeply embedded in the TensorFlow ecosystem, **EfficientDet** remains a stable choice, particularly where its compound-scaled variants are already integrated. If you require raw speed on existing anchor-free codebases, **YOLOX** serves as a fast, reliable detector.
+Existing TensorFlow deployments may depend on a particular **EfficientDet** variant. A switch to **YOLOX** also changes the output format because its detector is anchor-free.
 
 However, for new projects moving into production, the recommended choice is **Ultralytics YOLO26** (or the stable [YOLO11](https://platform.ultralytics.com/ultralytics/yolo11) for existing enterprise deployments). By offering optional end-to-end NMS-free inference, faster CPU speeds, and a straightforward deployment pipeline through formats like [OpenVINO](https://docs.openvino.ai/) and TensorRT, YOLO26 keeps your computer vision applications accurate, current, and easy to maintain.

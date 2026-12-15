@@ -38,8 +38,6 @@ Created by researchers at Alibaba Group, DAMO-YOLO focused heavily on Neural Arc
 - **arXiv:** [https://arxiv.org/abs/2211.15444v2](https://arxiv.org/abs/2211.15444v2)
 - **GitHub:** [https://github.com/tinyvision/DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO)
 
-[Learn more about DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO){ .md-button }
-
 ## Architectural Innovations
 
 ### YOLOv7: Gradient Path Analysis and Re-parameterization
@@ -121,12 +119,12 @@ While YOLOv7 remains a strong legacy architecture, the field has advanced rapidl
 
 ## Ideal Use Cases
 
-### When to Choose DAMO-YOLO
+### DAMO-YOLO Use Cases
 
 - **Academic Research in NAS:** If your organization is heavily invested in studying Neural Architecture Search methodologies.
 - **Hyper-Constrained Latency on Specific Hardware:** If you have the resources to run exhaustive NAS searches to find a tailored backbone for a custom AI accelerator chip.
 
-### When to Choose YOLOv7
+### YOLOv7 Use Cases
 
 - **Existing GPU Pipelines:** For teams maintaining legacy production pipelines deeply optimized around YOLOv7's specific E-ELAN architecture on high-end NVIDIA hardware.
 

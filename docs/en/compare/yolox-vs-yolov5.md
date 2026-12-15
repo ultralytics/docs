@@ -19,8 +19,6 @@ Both models emerged during a period of rapid advancement in real-time object det
 
 Released by researchers Zheng Ge, Songtao Liu, Feng Wang, Zeming Li, and Jian Sun at [Megvii](https://en.megvii.com/) on July 18, 2021, YOLOX introduced a significant shift by moving away from traditional anchor boxes. Documented in their [arXiv technical report](https://arxiv.org/abs/2107.08430), YOLOX integrated an [anchor-free](https://www.ultralytics.com/glossary/anchor-free-detectors) design with a decoupled head and the SimOTA label assignment strategy. This design aimed to bridge the gap between academic research and industrial application, offering strong performance on standard datasets.
 
-[Learn more about YOLOX](https://github.com/Megvii-BaseDetection/YOLOX/tree/main/docs){ .md-button }
-
 ### YOLOv5: The Standard for Production Vision AI
 
 Authored by Glenn Jocher and released by Ultralytics on June 26, 2020, YOLOv5 rapidly became one of the most widely deployed computer vision models. Built natively on the [PyTorch framework](https://pytorch.org/), it made state-of-the-art AI more accessible through its ease of use, fast training, and polished repository. YOLOv5's architecture balances speed, accuracy, and ease of deployment, making it popular for everything from edge devices to large cloud deployments.
@@ -126,7 +124,7 @@ Choosing between these models hinges on your project's operational environment.
 
 ### Where YOLOX Excels
 
-YOLOX remains a strong candidate in academic settings where researchers are explicitly studying anchor-free paradigms or label assignment strategies. It is also useful in scenarios where crowded scene detection is the primary metric and edge deployment speeds are secondary.
+YOLOX uses an anchor-free detection head and SimOTA label assignment. For crowded scenes, measure missed detections and duplicate predictions separately.
 
 ### Where YOLOv5 Excels
 

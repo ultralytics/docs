@@ -40,8 +40,6 @@ PP-YOLOE+ is an upgraded version of PP-YOLOE, which evolved from PP-YOLOv2, and 
 - **GitHub:** [https://github.com/PaddlePaddle/PaddleDetection/](https://github.com/PaddlePaddle/PaddleDetection/)
 - **Docs:** [PP-YOLOE+ Configuration Docs](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md)
 
-[Learn more about PP-YOLOE+](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md){ .md-button }
-
 ## Architectural Differences
 
 The architectures of YOLO11 and PP-YOLOE+ reflect different design priorities.
@@ -109,7 +107,7 @@ PP-YOLOE+ operates within the PaddleDetection ecosystem. While this framework is
 Choosing between these models depends on your specific deployment environment.
 
 - **Choose YOLO11** for agile development, [edge computing](https://www.ultralytics.com/glossary/edge-computing), and mobile applications. Its high inference speed, low memory footprint, and extensive export capabilities make it ideal for tasks like real-time [retail inventory management](https://www.ultralytics.com/blog/ai-for-smarter-retail-inventory-management) on standard CPUs, drone-based aerial imagery analysis, and complex multi-task pipelines.
-- **Choose PP-YOLOE+** if your production pipeline is already built on the PaddlePaddle ecosystem or if you are deploying to high-end, dedicated inference servers where memory constraints and hardware compatibility (outside of Paddle's optimized hardware) are not primary concerns.
+- **PP-YOLOE+** uses PaddlePaddle. For an existing PaddlePaddle deployment, check accelerator support and measure server memory use under load.
 
 ## The Next Generation: Introducing YOLO26
 

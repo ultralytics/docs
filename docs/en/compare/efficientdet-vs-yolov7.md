@@ -35,8 +35,6 @@ EfficientDet is highly scalable. Its smaller variants (d0-d2) are extremely para
 
 However, EfficientDet is heavily reliant on older [TensorFlow](https://www.tensorflow.org/) implementations and complex AutoML pipelines. This older infrastructure makes it difficult to integrate into modern PyTorch-centric workflows. It also suffers from significant inference latency on edge devices when scaling up to higher accuracy variants.
 
-[Learn more about EfficientDet](https://github.com/google/automl/tree/master/efficientdet){ .md-button }
-
 ## Understanding YOLOv7
 
 YOLOv7, introduced in 2022, brought a large improvement in speed and accuracy for real-time applications, establishing a new baseline for the YOLO family at the time.
@@ -87,17 +85,13 @@ When comparing these models, examining the trade-offs between accuracy, inferenc
 
 Choosing between EfficientDet and YOLOv7 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose EfficientDet
-
-EfficientDet is a strong choice for:
+### EfficientDet Use Cases
 
 - **Google Cloud and TPU Pipelines:** TensorFlow-based systems on Google Cloud TPU infrastructure, where EfficientDet's reference implementation supports TPU training.
 - **Compound Scaling Research:** Academic benchmarking focused on studying the effects of balanced network depth, width, and resolution scaling.
 - **Mobile Deployment via LiteRT:** Projects that specifically require [LiteRT](https://developers.google.com/edge/litert) (formerly TensorFlow Lite) export for Android or embedded Linux devices.
 
-### When to Choose YOLOv7
-
-YOLOv7 is recommended for:
+### YOLOv7 Use Cases
 
 - **Academic Benchmarking:** Reproducing 2022-era state-of-the-art results or studying the effects of E-ELAN and trainable bag-of-freebies techniques.
 - **Reparameterization Research:** Investigating planned reparameterized convolutions and compound model scaling strategies.

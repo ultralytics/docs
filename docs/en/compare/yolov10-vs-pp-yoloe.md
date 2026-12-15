@@ -53,8 +53,6 @@ PP-YOLOE+ uses a scalable CSPRepResNet backbone and a CSPPAN neck that strengthe
 
 The primary drawback of PP-YOLOE+ is its tight coupling to the PaddlePaddle framework. For teams accustomed to PyTorch or the unified Ultralytics ecosystem, adopting PP-YOLOE+ can introduce friction. Furthermore, its larger parameter count leads to higher memory requirements during training compared to equivalent [Ultralytics YOLO models](https://docs.ultralytics.com/models).
 
-[Learn more about PP-YOLOE+](https://github.com/PaddlePaddle/PaddleDetection/tree/release/2.8.1/configs/ppyoloe){ .md-button }
-
 ## Performance Benchmarks
 
 The following table presents a direct comparison of YOLOv10 and PP-YOLOE+ across various scales, highlighting the trade-offs between parameter efficiency, computational cost (FLOPs), and raw accuracy.
@@ -80,17 +78,13 @@ YOLOv10 is faster than PP-YOLOE+ on T4 TensorRT at every scale and uses fewer pa
 
 Choosing between YOLOv10 and PP-YOLOE+ depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose YOLOv10
-
-YOLOv10 is a strong choice for:
+### YOLOv10 Use Cases
 
 - **NMS-Free Real-Time Detection:** Applications that benefit from end-to-end detection without Non-Maximum Suppression, reducing deployment complexity.
 - **Balanced Speed-Accuracy Tradeoffs:** Projects requiring a strong balance between inference speed and detection accuracy across various model scales.
 - **Consistent-Latency Applications:** Deployment scenarios where predictable inference times are critical, such as [robotics](https://www.ultralytics.com/glossary/robotics) or autonomous systems.
 
-### When to Choose PP-YOLOE+
-
-PP-YOLOE+ is recommended for:
+### PP-YOLOE+ Use Cases
 
 - **PaddlePaddle Ecosystem Integration:** Organizations with existing infrastructure built on [Baidu's PaddlePaddle](https://www.paddlepaddle.org.cn/) framework and tooling.
 - **Paddle Lite Edge Deployment:** Deploying to hardware with highly optimized inference kernels specifically for the Paddle Lite or Paddle inference engine.

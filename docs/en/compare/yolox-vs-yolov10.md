@@ -26,8 +26,6 @@ Understanding the origins of these models provides context for their architectur
 - **GitHub:** [https://github.com/Megvii-BaseDetection/YOLOX](https://github.com/Megvii-BaseDetection/YOLOX)
 - **Docs:** [https://github.com/Megvii-BaseDetection/YOLOX/tree/main/docs](https://github.com/Megvii-BaseDetection/YOLOX/tree/main/docs)
 
-[Learn more about YOLOX](https://github.com/Megvii-BaseDetection/YOLOX){ .md-button }
-
 **YOLOv10 Details**
 
 - **Authors:** Ao Wang, Hui Chen, Lihao Liu, Kai Chen, Zijia Lin, Jungong Han, and Guiguang Ding
@@ -113,7 +111,7 @@ Choosing between these architectures depends largely on your hardware constraint
 
 ### Real-Time Video Analytics
 
-For applications requiring very low latency, such as autonomous driving or real-time traffic monitoring, YOLOv10 is the stronger choice. Its end-to-end NMS-free design provides predictable execution times, which is critical for safety systems where variable post-processing latency cannot be tolerated. The models achieve high frame rates on devices like the NVIDIA Jetson series.
+YOLOv10 removes the separate NMS step. For real-time traffic monitoring, compare latency across sparse and crowded frames.
 
 ### Academic Baselines and Edge Microcontrollers
 

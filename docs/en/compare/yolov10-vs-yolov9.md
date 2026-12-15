@@ -120,17 +120,13 @@ model.export(format="onnx")
 
 Choosing between YOLOv10 and YOLOv9 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose YOLOv10
-
-YOLOv10 is a strong choice for:
+### YOLOv10 Use Cases
 
 - **NMS-Free Real-Time Detection:** Applications that benefit from end-to-end detection without Non-Maximum Suppression, reducing deployment complexity.
 - **Balanced Speed-Accuracy Tradeoffs:** Projects requiring a strong balance between inference speed and detection accuracy across various model scales.
 - **Consistent-Latency Applications:** Deployment scenarios where predictable inference times are critical, such as [robotics](https://www.ultralytics.com/glossary/robotics) or autonomous systems.
 
-### When to Choose YOLOv9
-
-YOLOv9 is recommended for:
+### YOLOv9 Use Cases
 
 - **Information Bottleneck Research:** Academic projects studying Programmable Gradient Information (PGI) and Generalized Efficient Layer Aggregation Network (GELAN) architectures.
 - **Gradient Flow Optimization Studies:** Research focused on understanding and mitigating information loss in deep network layers during training.

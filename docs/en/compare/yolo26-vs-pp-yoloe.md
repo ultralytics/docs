@@ -38,8 +38,6 @@ Developed as an evolution of the PP-YOLO series, PP-YOLOE+ is an [anchor-free de
 - **GitHub:** [PaddleDetection Repository](https://github.com/PaddlePaddle/PaddleDetection/)
 - **Docs:** [PP-YOLOE+ Documentation](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md)
 
-[Learn more about PP-YOLOE+](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md){ .md-button }
-
 ## Architectural Innovations
 
 The differences in how these models process visual data affect their memory requirements, training stability, and inference latency.
@@ -113,7 +111,7 @@ model.export(format="onnx")
 
 Deciding between YOLO26 and PP-YOLOE+ depends largely on the constraints of your production environment.
 
-**When to deploy PP-YOLOE+:**
+**PP-YOLOE+ use cases**
 
 - **Baidu Ecosystem Integration:** Projects built on PaddlePaddle infrastructure or environments that standardize on Baidu's software stack.
 - **Server-Side Batch Processing:** Scenarios running on enterprise-grade hardware where latency jitter caused by NMS is less of a concern.
@@ -136,9 +134,7 @@ YOLO26 is a strong choice for:
 - **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26n's up to 43% faster CPU inference than YOLO11n provides a decisive advantage.
 - **Small Object Detection:** Challenging scenarios like aerial drone imagery or IoT sensor analysis where ProgLoss and STAL improve accuracy on small objects.
 
-### When to Choose PP-YOLOE+
-
-PP-YOLOE+ is recommended for:
+### PP-YOLOE+ Use Cases
 
 - **PaddlePaddle Ecosystem Integration:** Organizations with existing infrastructure built on [Baidu's PaddlePaddle](https://www.paddlepaddle.org.cn/) framework and tooling.
 - **Paddle Lite Edge Deployment:** Deploying to hardware with highly optimized inference kernels specifically for the Paddle Lite or Paddle inference engine.

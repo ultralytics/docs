@@ -57,8 +57,6 @@ RTDETRv2 represents a significant step forward for Vision Transformers. It lever
 
 Despite its advancements, RTDETRv2 carries the traditional burdens of transformer-based architectures. It demands significantly higher CUDA memory during both training and inference compared to CNNs. Additionally, its training convergence times are noticeably longer, requiring large amounts of high-quality annotated data (like the [COCO dataset](https://docs.ultralytics.com/datasets/detect/coco)) and heavy computational resources.
 
-[Learn more about RTDETRv2](https://github.com/lyuwenyu/RT-DETR/tree/main/rtdetrv2_pytorch#readme){ .md-button }
-
 ## Performance Comparison
 
 When benchmarking these models, it helps to look at accuracy, raw inference speed, and computational footprint together. Below is a direct comparison table.
@@ -129,7 +127,7 @@ Choosing the right architecture depends heavily on deployment constraints and ha
 - Legacy research projects where YOLOv7 is an established baseline.
 - Environments where raw GPU acceleration is abundant and NMS latency jitter is acceptable.
 
-**When to consider RTDETRv2:**
+**RTDETRv2 use cases**
 
 - High-end server deployments that need the highest mAP.
 - Scenarios where predictable, NMS-free inference latency is strictly required, provided you have the VRAM to support its transformer backbone.

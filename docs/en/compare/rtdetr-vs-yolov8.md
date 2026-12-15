@@ -30,8 +30,6 @@ RTDETRv2 uses a hybrid architecture that combines a CNN backbone with a transfor
 
 Despite their strong contextual understanding, transformer-based architectures like RTDETRv2 have high computational overhead during training. They need more CUDA memory, which makes them harder to train on consumer-grade hardware. Setting up a custom dataset and tuning training hyperparameters in the official repository also often requires domain expertise, as it lacks a beginner-friendly software wrapper. Deployment to low-power edge devices such as older [Raspberry Pi hardware](https://docs.ultralytics.com/guides/raspberry-pi) can also be challenging because attention layers are computationally expensive.
 
-[Learn more about RTDETRv2](https://github.com/lyuwenyu/RT-DETR/tree/main/rtdetrv2_pytorch){ .md-button }
-
 ## Model Overview: YOLOv8
 
 Since its release, [Ultralytics YOLOv8](https://platform.ultralytics.com/ultralytics/yolov8) has become a widely used standard for production computer vision, pairing a simple developer experience with strong accuracy.
@@ -109,9 +107,7 @@ Once trained, YOLOv8 exports in one line to [ONNX](https://docs.ultralytics.com/
 
 Choosing between RT-DETR and YOLOv8 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose RT-DETR
-
-RT-DETR is a strong choice for:
+### RT-DETR Use Cases
 
 - **Transformer-Based Detection Research:** Projects exploring attention mechanisms and transformer architectures for end-to-end object detection without NMS.
 - **High-Accuracy Scenarios with Flexible Latency:** Applications where detection accuracy is the top priority and slightly higher inference latency is acceptable.

@@ -30,8 +30,6 @@ Unlike traditional anchor-based detectors, RTDETRv2 uses a transformer-based app
 
 RTDETRv2 achieves strong benchmark results, but it can be harder to run in production. Transformer architectures generally use more memory during training and inference than CNNs, which can make deployment on resource-constrained [edge AI](https://www.ultralytics.com/glossary/edge-ai) devices difficult. Training transformers also typically requires larger batch sizes and more CUDA memory, which can be a bottleneck on limited hardware.
 
-[Learn more about RTDETRv2](https://github.com/lyuwenyu/RT-DETR/tree/main/rtdetrv2_pytorch){ .md-button }
-
 ## YOLO26: Edge-First Vision AI
 
 Released in January 2026, **Ultralytics YOLO26** is the latest Ultralytics YOLO model and the recommended choice for new projects. Its design targets simple production deployment and efficient inference on edge hardware.
@@ -106,9 +104,7 @@ model.export(format="onnx")
 
 Choosing between RT-DETR and YOLO26 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose RT-DETR
-
-RT-DETR is a strong choice for:
+### RT-DETR Use Cases
 
 - **Transformer-Based Detection Research:** Projects exploring attention mechanisms and transformer architectures for end-to-end object detection without NMS.
 - **High-Accuracy Scenarios with Flexible Latency:** Applications where detection accuracy is the top priority and slightly higher inference latency is acceptable.

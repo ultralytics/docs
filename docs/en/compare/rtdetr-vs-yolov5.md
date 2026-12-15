@@ -28,8 +28,6 @@ RTDETRv2 uses a hybrid CNN-Transformer architecture. A CNN backbone extracts fin
 
 RTDETRv2 achieves strong accuracy, particularly in complex, dense scenes where objects overlap, but it comes with trade-offs. The [attention mechanism](https://www.ultralytics.com/glossary/attention-mechanism) inherent to transformers requires more CUDA memory during training than standard CNNs. And while it performs well on GPUs like the NVIDIA A100 or T4, it is noticeably slower on standard CPUs and resource-constrained edge AI devices.
 
-[Learn more about RTDETRv2](https://github.com/lyuwenyu/RT-DETR/tree/main/rtdetrv2_pytorch){ .md-button }
-
 ## Ultralytics YOLOv5: The Industry Standard for Efficiency
 
 When it was released, Ultralytics YOLOv5 made high-performance computer vision accessible to developers worldwide through an intuitive, easy-to-use framework.
@@ -91,9 +89,7 @@ For an accuracy comparison, train both models longer on the same dataset split. 
 
 ## Real-World Applications and Ideal Use Cases
 
-### Where RTDETRv2 Shines
-
-RTDETRv2 is best suited for environments where hardware is not a constraint and accuracy is the main objective.
+### RTDETRv2 Use Cases
 
 - **Server-Side Medical Imaging:** Detecting subtle anomalies in high-resolution X-rays.
 - **Satellite Imagery:** Tracking dense, overlapping objects in [aerial surveillance](https://www.ultralytics.com/blog/12-aerial-imagery-use-cases-powered-by-computer-vision) tasks on powerful cloud clusters.

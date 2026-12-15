@@ -104,17 +104,13 @@ model.export(format="onnx")
 
 Choosing between YOLOv10 and YOLOv7 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose YOLOv10
-
-YOLOv10 is a strong choice for:
+### YOLOv10 Use Cases
 
 - **NMS-Free Real-Time Detection:** Applications that benefit from end-to-end detection without Non-Maximum Suppression, reducing deployment complexity.
 - **Balanced Speed-Accuracy Tradeoffs:** Projects requiring a strong balance between inference speed and detection accuracy across various model scales.
 - **Consistent-Latency Applications:** Deployment scenarios where predictable inference times are critical, such as [robotics](https://www.ultralytics.com/glossary/robotics) or autonomous systems.
 
-### When to Choose YOLOv7
-
-YOLOv7 is recommended for:
+### YOLOv7 Use Cases
 
 - **Academic Benchmarking:** Reproducing 2022-era state-of-the-art results or studying the effects of E-ELAN and trainable bag-of-freebies techniques.
 - **Reparameterization Research:** Investigating planned reparameterized convolutions and compound model scaling strategies.
@@ -151,13 +147,13 @@ YOLO26 brings several improvements designed for modern deployment environments:
 
 Selecting the right architecture depends heavily on your hardware and application constraints.
 
-### When to use YOLOv7
+### Existing YOLOv7 Deployments
 
-YOLOv7 remains a reliable choice for maintaining legacy pipelines that are already deeply integrated with its specific tensor structures or when replicating academic benchmarks from 2022 and 2023. It performs well on high-end server GPUs.
+When maintaining an existing YOLOv7 pipeline, check whether downstream processing depends on its output tensor shapes.
 
-### When to use YOLOv10
+### YOLOv10 Latency
 
-YOLOv10 suits scenarios requiring consistent latency. Because its NMS-free head avoids post-processing that grows with the number of detections, it works well for high-density crowd counting or [manufacturing defect detection](https://www.ultralytics.com/blog/how-vision-ai-enhances-defect-detection-on-production-lines) where the number of objects fluctuates but the processing time per frame must stay stable.
+YOLOv10 skips NMS. Measure per-frame latency for high-density crowd counting or [manufacturing defect detection](https://www.ultralytics.com/blog/how-vision-ai-enhances-defect-detection-on-production-lines) as the number of objects changes.
 
 ### When to use YOLO26
 

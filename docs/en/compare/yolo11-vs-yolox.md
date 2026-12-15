@@ -42,8 +42,6 @@ Developed by researchers at Megvii, **YOLOX** gained wide attention in 2021 by b
 
 YOLOX introduced a decoupled head and an anchor-free paradigm, which reduced the number of design parameters and improved performance on academic benchmarks at the time of its release.
 
-[Learn more about YOLOX](https://github.com/Megvii-BaseDetection/YOLOX/tree/main/docs){ .md-button }
-
 !!! tip "Did You Know?"
 
     The anchor-free design popularized by YOLOX inspired many subsequent architectures. Ultralytics adopted and refined these anchor-free concepts in later iterations like [YOLOv8](https://platform.ultralytics.com/ultralytics/yolov8) and YOLO11 to improve accuracy and deployment flexibility.
@@ -96,7 +94,7 @@ Furthermore, exporting an Ultralytics model to formats like [TensorRT](https://d
 
 ### When to Consider YOLOX
 
-YOLOX remains a valid option for specialized, legacy deployments where developers have already built customized C++ inference pipelines around its decoupled head tensor outputs. Researchers conducting comparative studies against 2021-era architectures may also still use YOLOX as a baseline.
+Existing YOLOX deployments may have custom C++ postprocessing that depends on its decoupled head outputs. Include that step in end-to-end benchmarks.
 
 ### Where YOLO11 Excels
 
@@ -118,9 +116,7 @@ YOLO11 is a strong choice for:
 - **Multi-Task Vision Applications:** Projects requiring [detection](https://docs.ultralytics.com/tasks/detect), segmentation, classification, pose estimation, and OBB within a single unified framework.
 - **Rapid Prototyping and Deployment:** Teams that need to move quickly from data collection to production using the streamlined [Ultralytics Python API](https://docs.ultralytics.com/usage/python).
 
-### When to Choose YOLOX
-
-YOLOX is recommended for:
+### YOLOX Use Cases
 
 - **Anchor-Free Detection Research:** Academic research using YOLOX's clean, anchor-free architecture as a baseline for experimenting with new detection heads or loss functions.
 - **Ultra-Lightweight Edge Devices:** Deploying on very constrained or legacy mobile hardware where the YOLOX-Nano variant's small footprint (0.91M parameters) is critical.

@@ -61,8 +61,6 @@ RTDETRv2 uses a transformer-based architecture, which processes images different
 - **Bag-of-Freebies:** The v2 iteration introduces a series of optimized training techniques (bag-of-freebies) that improve the baseline performance without adding inference cost.
 - **Global Context Awareness:** Because of its transformer attention layers, RTDETRv2 handles complex scenes where global context is necessary to distinguish overlapping or occluded objects.
 
-[Learn more about RTDETRv2](https://github.com/lyuwenyu/RT-DETR/tree/main/rtdetrv2_pytorch){ .md-button }
-
 ### Limitations of Transformer Models
 
 Transformer-based detection models like RTDETRv2 often face challenges in practical deployment. They generally need more CUDA memory during training than efficient CNNs, and the operations required by attention layers can make integration into diverse edge environments harder. For resource-constrained deployments, CNNs such as YOLO26 are usually easier to ship.
@@ -98,9 +96,7 @@ YOLO26 is a strong choice for:
 - **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26's up to 43% faster CPU inference (YOLO26n vs YOLO11n) provides a decisive advantage.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on small objects.
 
-### When to Choose RT-DETR
-
-RT-DETR is recommended for:
+### RT-DETR Use Cases
 
 - **Transformer-Based Detection Research:** Projects exploring attention mechanisms and transformer architectures for end-to-end object detection without NMS.
 - **High-Accuracy Scenarios with Flexible Latency:** Applications where detection accuracy is the top priority and slightly higher inference latency is acceptable.

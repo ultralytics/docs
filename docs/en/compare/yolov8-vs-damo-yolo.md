@@ -33,8 +33,6 @@ Both models were introduced around the same time but stem from different design 
 - **arXiv:** [DAMO-YOLO Research Paper](https://arxiv.org/abs/2211.15444v2)
 - **GitHub:** [DAMO-YOLO GitHub Repository](https://github.com/tinyvision/DAMO-YOLO)
 
-[Learn more about DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO/blob/master/README.md){ .md-button }
-
 ## Architectural Innovations
 
 ### YOLOv8: Versatile Anchor-Free Design
@@ -110,9 +108,7 @@ YOLOv8's combination of speed, accuracy, and ease of deployment makes it ideal f
 - **Healthcare Diagnostics:** Using instance segmentation to map anomalies in medical imagery quickly and accurately.
 - **Edge Deployments:** Built-in export to formats like [OpenVINO](https://docs.ultralytics.com/integrations/openvino) and [CoreML](https://docs.ultralytics.com/integrations/coreml) makes YOLOv8 well suited to constrained devices.
 
-### When to use DAMO-YOLO
-
-DAMO-YOLO can be beneficial in specific scenarios, particularly:
+### DAMO-YOLO Research and Deployment
 
 - **Academic NAS Research:** For teams studying re-parameterization or automated architecture design methodologies.
 - **Strictly GPU-Bound Pipelines:** Applications running exclusively on specific NVIDIA hardware where its NAS-designed structures were optimized for TensorRT execution.
@@ -129,9 +125,7 @@ YOLOv8 is a strong choice for:
 - **Established Production Systems:** Existing production environments already built on the YOLOv8 architecture with stable, well-tested deployment pipelines.
 - **Broad Community and Ecosystem Support:** Applications benefiting from YOLOv8's extensive tutorials, third-party integrations, and active community resources.
 
-### When to Choose DAMO-YOLO
-
-DAMO-YOLO is recommended for:
+### DAMO-YOLO Use Cases
 
 - **High-Throughput Video Analytics:** Processing high-FPS video streams on fixed NVIDIA GPU infrastructure where batch-1 throughput is the primary metric.
 - **Industrial Manufacturing Lines:** Scenarios with strict GPU latency constraints on dedicated hardware, such as real-time quality inspection on assembly lines.

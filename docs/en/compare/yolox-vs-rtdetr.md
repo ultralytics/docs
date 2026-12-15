@@ -30,8 +30,6 @@ YOLOX transitioned the YOLO family to an anchor-free paradigm, integrating a dec
 
     While YOLOX brought notable advancements, its reliance on traditional [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing can lead to higher latency compared to natively end-to-end models.
 
-[Learn more about YOLOX](https://github.com/Megvii-BaseDetection/YOLOX){ .md-button }
-
 ## RTDETRv2: Advancing Real-Time Vision Transformers
 
 Building on its predecessor, RT-DETR, RTDETRv2 uses Vision Transformers (ViTs) to achieve competitive accuracy while maintaining real-time inference speeds.
@@ -46,8 +44,6 @@ Building on its predecessor, RT-DETR, RTDETRv2 uses Vision Transformers (ViTs) t
 RTDETRv2 rethinks the detection pipeline with a transformer-based architecture that natively bypasses NMS. This is achieved through a hybrid encoder and IoU-aware query selection, which improves the initialization of object queries. The model effectively handles multi-scale features, allowing it to capture intricate details in complex environments, such as [traffic video detection at nighttime](https://www.ultralytics.com/blog/traffic-video-detection-at-nighttime-a-look-at-why-accuracy-is-key).
 
 However, transformers are resource-intensive. Training RTDETRv2 typically demands significantly more GPU memory and compute cycles than CNN-based alternatives, which can be a hurdle for teams operating within strict budget constraints or those requiring frequent [model tuning](https://docs.ultralytics.com/guides/hyperparameter-tuning).
-
-[Learn more about RTDETRv2](https://github.com/lyuwenyu/RT-DETR/tree/main/rtdetrv2_pytorch){ .md-button }
 
 ## Performance Comparison Table
 
@@ -73,17 +69,13 @@ RTDETRv2 achieves higher accuracy at similar latency (for example, 54.3 mAP at 1
 
 Choosing between YOLOX and RT-DETR depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose YOLOX
-
-YOLOX is a strong choice for:
+### YOLOX Use Cases
 
 - **Anchor-Free Detection Research:** Academic research using YOLOX's clean, anchor-free architecture as a baseline for experimenting with new detection heads or loss functions.
 - **Ultra-Lightweight Edge Devices:** Deploying on microcontrollers or legacy mobile hardware where the YOLOX-Nano variant's extremely small footprint (0.91M parameters) is critical.
 - **SimOTA Label Assignment Studies:** Research projects investigating optimal transport-based label assignment strategies and their impact on training convergence.
 
-### When to Choose RT-DETR
-
-RT-DETR is recommended for:
+### RT-DETR Use Cases
 
 - **Transformer-Based Detection Research:** Projects exploring attention mechanisms and transformer architectures for end-to-end object detection without NMS.
 - **High-Accuracy Scenarios with Flexible Latency:** Applications where detection accuracy is the top priority and slightly higher inference latency is acceptable.

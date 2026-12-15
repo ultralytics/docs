@@ -117,11 +117,9 @@ YOLOv5 is a mature model that suits deployments prioritizing stability, low memo
 - **Legacy Edge Hardware:** For devices like the Raspberry Pi or early generation NVIDIA Jetson Nanos, the straightforward convolutions of YOLOv5 help maintain consistent frame rates for applications like [smart parking management](https://docs.ultralytics.com/guides/parking-management).
 - **Rapid Prototyping:** The extensive availability of community tutorials, custom [pretrained weights](https://www.ultralytics.com/glossary/model-weights), and broad dataset compatibility makes it the fastest way to validate a proof-of-concept.
 
-### When to Choose YOLOv9
+### YOLOv9 Use Cases
 
-YOLOv9 is ideal for scenarios where capturing intricate details and minimizing false negatives is critical, even if it requires slightly more compute overhead.
-
-- **Aerial and Satellite Imagery:** The PGI framework helps maintain the fidelity of small objects, making YOLOv9 excellent for drone-based [agricultural monitoring](https://www.ultralytics.com/solutions/computer-vision-in-agriculture).
+- **Aerial and Satellite Imagery:** For drone-based [agricultural monitoring](https://www.ultralytics.com/solutions/computer-vision-in-agriculture), compare recall on small objects at the flight altitudes used in the field.
 - **Medical Imaging Diagnostics:** When detecting minute anomalies or lesions in high-resolution scans, the accurate gradient flow of GELAN provides a necessary edge in recall.
 - **High-End Retail Analytics:** Tracking overlapping products on dense shelves benefits from YOLOv9's stronger feature retention.
 

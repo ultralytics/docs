@@ -34,8 +34,6 @@ EfficientDet's primary strength lies in its parameter efficiency. At the time of
 
 However, EfficientDet relies on standard [non-maximum suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) during post-processing to filter overlapping bounding boxes, which can introduce latency bottlenecks in real-time pipelines. And while the training process is well documented, fine-tuning EfficientDet can be cumbersome compared to the streamlined developer experience of modern tools.
 
-[Learn more about EfficientDet](https://github.com/google/automl/tree/master/efficientdet){ .md-button }
-
 !!! info "Legacy Support"
 
     While EfficientDet paved the way for scalable networks, deploying these models on modern NPUs often requires extensive manual optimization. For streamlined deployments, newer [Ultralytics models](https://docs.ultralytics.com/models) offer 1-click export functionality.
@@ -60,8 +58,6 @@ RTDETRv2 builds on the [Real-Time Detection Transformer (RT-DETR)](https://docs.
 RTDETRv2 performs well in high-density environments where overlapping objects confuse traditional CNNs. It is highly accurate on complex benchmark [datasets like COCO](https://docs.ultralytics.com/datasets/detect/coco).
 
 Despite its accuracy, transformer models demand substantial memory. The training efficiency is notably lower; it requires significantly more epochs and higher [CUDA](https://developer.nvidia.com/cuda/toolkit) memory footprints to converge compared to CNNs. This makes RTDETRv2 less ideal for developers operating with constrained cloud budgets or those needing rapid prototyping.
-
-[Learn more about RTDETRv2](https://github.com/lyuwenyu/RT-DETR/tree/main/rtdetrv2_pytorch){ .md-button }
 
 !!! warning "Transformer Memory Constraints"
 
@@ -91,17 +87,13 @@ Understanding the raw [performance metrics](https://docs.ultralytics.com/guides/
 
 Choosing between EfficientDet and RT-DETR depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose EfficientDet
-
-EfficientDet is a strong choice for:
+### EfficientDet Use Cases
 
 - **Google Cloud and TPU Pipelines:** TensorFlow-based systems on Google Cloud TPU infrastructure, where EfficientDet's reference implementation supports TPU training.
 - **Compound Scaling Research:** Academic benchmarking focused on studying the effects of balanced network depth, width, and resolution scaling.
 - **Mobile Deployment via LiteRT:** Projects that specifically require [LiteRT](https://developers.google.com/edge/litert) (formerly TensorFlow Lite) export for Android or embedded Linux devices.
 
-### When to Choose RT-DETR
-
-RT-DETR is recommended for:
+### RT-DETR Use Cases
 
 - **Transformer-Based Detection Research:** Projects exploring attention mechanisms and transformer architectures for end-to-end object detection without NMS.
 - **High-Accuracy Scenarios with Flexible Latency:** Applications where detection accuracy is the top priority and slightly higher inference latency is acceptable.

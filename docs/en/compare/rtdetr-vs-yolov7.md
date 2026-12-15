@@ -31,8 +31,6 @@ The primary strength of RTDETRv2 lies in its ability to handle dense, overlappin
 
 However, this comes at a computational cost. Transformer models typically have a higher memory footprint during training and inference than CNNs. This limits batch sizes on consumer GPUs and can lengthen iteration cycles for developers tuning custom datasets.
 
-[Learn more about RTDETRv2](https://github.com/lyuwenyu/RT-DETR/tree/main/rtdetrv2_pytorch){ .md-button }
-
 ## YOLOv7: A CNN Baseline for Speed
 
 Released two years before RTDETRv2, YOLOv7 introduced several structural optimizations to the classic YOLO framework, setting a strong benchmark for CNN-based real-time detectors at the time of its publication.

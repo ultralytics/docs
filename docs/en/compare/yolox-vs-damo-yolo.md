@@ -27,8 +27,6 @@ YOLOX introduced several core structural changes that improved on its predecesso
 
     YOLOX's decoupled head design heavily influenced subsequent generations of object detectors, becoming a standard feature in many modern models.
 
-[Learn more about YOLOX](https://github.com/Megvii-BaseDetection/YOLOX/tree/main/docs){ .md-button }
-
 ## DAMO-YOLO: Automated Architecture Search at Scale
 
 Developed by Xianzhe Xu and a team of researchers at the [Alibaba Group](https://www.alibabagroup.com/en-US), DAMO-YOLO was introduced on November 23, 2022. As detailed in their [arXiv publication](https://arxiv.org/abs/2211.15444v2), the model relied heavily on Neural Architecture Search (NAS) to improve the trade-off between speed and accuracy.
@@ -41,8 +39,6 @@ DAMO-YOLO's strategy was built on automating the design of efficient structures:
 - **Efficient RepGFPN:** A heavy-neck design that improves feature fusion across different spatial resolutions, which benefits [aerial imagery analysis](https://www.ultralytics.com/blog/12-aerial-imagery-use-cases-powered-by-computer-vision) and detecting objects at varying scales.
 - **ZeroHead:** A simplified prediction head that trims computational redundancy without sacrificing the model's overall mean Average Precision (mAP).
 - **AlignedOTA and Distillation:** Incorporates advanced label assignment and teacher-student knowledge distillation to improve the performance of smaller student models.
-
-[Learn more about DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO/blob/master/README.md){ .md-button }
 
 ## Performance and Metrics Comparison
 
@@ -68,17 +64,13 @@ DAMO-YOLO is more accurate than YOLOX at comparable latency; for example, DAMO-Y
 
 Choosing between YOLOX and DAMO-YOLO depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose YOLOX
-
-YOLOX is a strong choice for:
+### YOLOX Use Cases
 
 - **Anchor-Free Detection Research:** Academic research using YOLOX's clean, anchor-free architecture as a baseline for experimenting with new detection heads or loss functions.
 - **Ultra-Lightweight Edge Devices:** Deploying on microcontrollers or legacy mobile hardware where the YOLOX-Nano variant's extremely small footprint (0.91M parameters) is critical.
 - **SimOTA Label Assignment Studies:** Research projects investigating optimal transport-based label assignment strategies and their impact on training convergence.
 
-### When to Choose DAMO-YOLO
-
-DAMO-YOLO is recommended for:
+### DAMO-YOLO Use Cases
 
 - **High-Throughput Video Analytics:** Processing high-FPS video streams on fixed NVIDIA GPU infrastructure where batch-1 throughput is the primary metric.
 - **Industrial Manufacturing Lines:** Scenarios with strict GPU latency constraints on dedicated hardware, such as real-time quality inspection on assembly lines.

@@ -52,7 +52,7 @@ Introduced in early 2024, YOLOv9 brought theoretical advancements to the way neu
 
 ### Architecture and Strengths
 
-YOLOv9 is built around the concept of Programmable Gradient Information (PGI) and the Generalized Efficient Layer Aggregation Network (GELAN). These concepts address the information bottleneck problem often observed in deep neural networks. By preserving essential information through the feed-forward process, GELAN ensures that gradients used for weight updates remain reliable. This architecture delivers high accuracy and makes YOLOv9 a strong candidate for academic research into neural network theory and gradient path optimization using the [PyTorch](https://pytorch.org/) framework.
+YOLOv9 combines Programmable Gradient Information (PGI) with the Generalized Efficient Layer Aggregation Network (GELAN). PGI addresses information loss during training, while GELAN defines how the network aggregates features. Both can be studied in the [PyTorch](https://pytorch.org/) implementation.
 
 ### Limitations
 
@@ -94,9 +94,7 @@ YOLO26 is a strong choice for:
 - **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26n's up to 43% faster CPU inference than YOLO11n provides a decisive advantage.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL significantly boost accuracy on tiny objects.
 
-### When to Choose YOLOv9
-
-YOLOv9 is recommended for:
+### YOLOv9 Use Cases
 
 - **Information Bottleneck Research:** Academic projects studying Programmable Gradient Information (PGI) and Generalized Efficient Layer Aggregation Network (GELAN) architectures.
 - **Gradient Flow Optimization Studies:** Research focused on understanding and mitigating information loss in deep network layers during training.

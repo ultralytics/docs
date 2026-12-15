@@ -31,8 +31,6 @@ EfficientDet uses the EfficientNet classification model as its backbone, with a 
 
 While highly accurate, EfficientDet relies heavily on the [TensorFlow](https://www.tensorflow.org/) ecosystem and specific AutoML libraries. This dependency can sometimes make it cumbersome to integrate into custom, lightweight deployment pipelines or environments that favor dynamic computational graphs.
 
-[Learn more about EfficientDet](https://github.com/google/automl/tree/master/efficientdet#readme){ .md-button }
-
 ## Ultralytics YOLOv5: Democratizing Real-Time AI
 
 Released in mid-2020, [Ultralytics YOLOv5](https://platform.ultralytics.com/ultralytics/yolov5) made YOLO far more accessible with a native PyTorch implementation of the architecture. It set a new standard for developer experience, training efficiency, and real-time deployment flexibility.
@@ -113,7 +111,7 @@ EfficientDet is strictly an object detection framework, which limits its utility
 
 ### Ideal Use Cases
 
-- **EfficientDet:** Best suited for offline processing, academic research, and cloud-based analytics where maximum accuracy is prioritized over latency, and where server-grade TPUs or high-memory GPUs are available.
+- **EfficientDet:** For offline processing and cloud analytics, compare accuracy and batch throughput on the available GPU or TPU.
 - **YOLOv5:** A strong choice for [edge AI deployments](https://www.ultralytics.com/glossary/edge-ai). Its combination of low latency, small parameter footprint, and high accuracy makes it well suited to drone analytics, real-time retail automation, and mobile applications via [CoreML](https://developer.apple.com/documentation/coreml) or [LiteRT](https://docs.ultralytics.com/integrations/litert).
 
 ## The Next Generation: Upgrading to YOLO26

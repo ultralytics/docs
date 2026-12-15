@@ -112,9 +112,7 @@ YOLO11 is a strong choice for:
 - **Multi-Task Vision Applications:** Projects requiring detection, segmentation, classification, pose estimation, and OBB within a single unified framework.
 - **Rapid Prototyping and Deployment:** Teams that need to move quickly from data collection to production using the Ultralytics Python API.
 
-### When to Choose YOLOv10
-
-YOLOv10 is recommended for:
+### YOLOv10 Use Cases
 
 - **NMS-Free Real-Time Detection:** Applications that benefit from end-to-end detection without Non-Maximum Suppression, reducing deployment complexity.
 - **Balanced Speed-Accuracy Tradeoffs:** Projects requiring a strong balance between inference speed and detection accuracy across various model scales.

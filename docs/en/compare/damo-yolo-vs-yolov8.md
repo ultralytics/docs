@@ -25,8 +25,6 @@ Understanding the origins of these deep learning models provides valuable contex
 - **arXiv:** [https://arxiv.org/abs/2211.15444v2](https://arxiv.org/abs/2211.15444v2)
 - **GitHub:** [tinyvision/DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO)
 
-[Learn more about DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO/blob/master/README.md){ .md-button }
-
 ### Ultralytics YOLOv8 Details
 
 - **Authors:** Glenn Jocher, Ayush Chaurasia, and Jing Qiu
@@ -105,7 +103,7 @@ Choosing between these architectures often comes down to the operational constra
 
 ### Where DAMO-YOLO Fits
 
-DAMO-YOLO is a good choice for academic environments studying Neural Architecture Search or researchers trying to replicate complex re-parameterization strategies. It can also perform well in highly controlled industrial applications, such as high-speed defect detection on manufacturing lines, provided the team has the compute resources to handle its multi-stage training.
+DAMO-YOLO combines neural architecture search and re-parameterization. For industrial defect detection, factor the compute required by its multi-stage training into the cost of each retraining cycle.
 
 ### Why Ultralytics Leads in Production
 

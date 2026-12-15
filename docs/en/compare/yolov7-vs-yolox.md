@@ -39,8 +39,6 @@ YOLOX took a different path by returning to anchor-free detection, simplifying t
 - **GitHub:** [https://github.com/Megvii-BaseDetection/YOLOX](https://github.com/Megvii-BaseDetection/YOLOX)
 - **Docs:** [YOLOX Official Docs](https://github.com/Megvii-BaseDetection/YOLOX/tree/main/docs)
 
-[Learn more about YOLOX](https://github.com/Megvii-BaseDetection/YOLOX){ .md-button }
-
 ## Architectural Differences and Innovations
 
 The core differences between YOLOv7 and YOLOX lie in their approach to feature extraction, bounding box prediction, and label assignment.

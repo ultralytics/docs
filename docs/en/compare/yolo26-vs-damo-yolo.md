@@ -36,8 +36,6 @@ Key architectural features of DAMO-YOLO include:
 - **Efficient RepGFPN:** A heavy-neck design that improves feature fusion across scales to handle complex visual scenes.
 - **ZeroHead:** A lightweight detection head designed to minimize computational overhead in the final prediction layers.
 
-[Learn more about DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO/blob/master/README.md){ .md-button }
-
 !!! tip "Choosing the Right Architecture"
 
     DAMO-YOLO's NAS-driven architecture suits specific, predefined hardware constraints, while the optional **NMS-free design** and **DFL removal** of YOLO26 make it a more portable and predictable choice across edge and cloud environments.
@@ -131,9 +129,7 @@ YOLO26 is a strong choice for:
 - **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26's up to 43% faster CPU inference (YOLO26n vs YOLO11n) provides a decisive advantage.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on small objects.
 
-### When to Choose DAMO-YOLO
-
-DAMO-YOLO is recommended for:
+### DAMO-YOLO Use Cases
 
 - **High-Throughput Video Analytics:** Processing high-FPS video streams on fixed NVIDIA GPU infrastructure where batch-1 throughput is the primary metric.
 - **Industrial Manufacturing Lines:** Scenarios with strict GPU latency constraints on dedicated hardware, such as real-time quality inspection on assembly lines.

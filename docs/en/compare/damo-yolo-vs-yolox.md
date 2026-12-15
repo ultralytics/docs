@@ -26,8 +26,6 @@ Developed by a team of researchers at the Alibaba Group, DAMO-YOLO was introduce
 - **GitHub:** [https://github.com/tinyvision/DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO)
 - **Docs:** [DAMO-YOLO Documentation](https://github.com/tinyvision/DAMO-YOLO/blob/master/README.md)
 
-[Learn more about DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO){ .md-button }
-
 ### YOLOX Details
 
 Created by researchers at Megvii, YOLOX aimed to bridge the gap between research and industrial communities by switching the YOLO series to an anchor-free design, simplifying the architecture while achieving better performance at the time.
@@ -38,8 +36,6 @@ Created by researchers at Megvii, YOLOX aimed to bridge the gap between research
 - **arXiv:** [https://arxiv.org/abs/2107.08430](https://arxiv.org/abs/2107.08430)
 - **GitHub:** [https://github.com/Megvii-BaseDetection/YOLOX](https://github.com/Megvii-BaseDetection/YOLOX)
 - **Docs:** [YOLOX Documentation](https://github.com/Megvii-BaseDetection/YOLOX/tree/main/docs)
-
-[Learn more about YOLOX](https://github.com/Megvii-BaseDetection/YOLOX){ .md-button }
 
 ## Architectural Analysis
 
@@ -95,8 +91,8 @@ YOLOX relies on strong data augmentation strategies like MixUp and Mosaic. Howev
 
 ## Ideal Use Cases
 
-- **DAMO-YOLO:** Best suited for high-stakes industrial deployments where server-side distillation pipelines can be supported, and where the target hardware (like specific NVIDIA GPUs) directly benefits from its heavy-neck NAS architecture.
-- **YOLOX:** A good fit for developers seeking a pure anchor-free approach. The lightweight `YOLOXnano` makes it viable for legacy Android devices, [edge computing](https://www.ultralytics.com/glossary/edge-computing), and very constrained IoT sensors where parameter count is the absolute bottleneck.
+- **DAMO-YOLO:** The training pipeline uses distillation. Measure the latency of the resulting neck architecture on the GPU used for deployment.
+- **YOLOX:** The anchor-free family includes YOLOX-Nano. For [edge computing](https://www.ultralytics.com/glossary/edge-computing), check memory use and inference time on the target device.
 
 ## The Ultralytics Advantage: Enter YOLO26
 

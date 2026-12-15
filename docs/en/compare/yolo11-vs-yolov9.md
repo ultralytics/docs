@@ -103,9 +103,9 @@ With just three lines of Python, developers can load a model, initiate training 
 
 ## Real-World Applications
 
-### When to Choose YOLOv9
+### YOLOv9 Use Cases
 
-YOLOv9 is a good choice for researchers exploring deep learning architectures and gradient-information techniques. Its largest variant, YOLOv9e, suits accuracy-critical analytics on dense scenes where deployment complexity is secondary to algorithmic performance.
+YOLOv9 uses programmable gradient information during training. For dense scenes, compare YOLOv9e and YOLO11 on the same images and measure the memory needed for inference.
 
 ### When to Choose YOLO11
 

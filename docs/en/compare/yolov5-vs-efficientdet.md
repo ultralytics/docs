@@ -53,8 +53,6 @@ EfficientDet's core proposition lies in its systematic approach to scaling and f
 - **BiFPN (Bi-directional Feature Pyramid Network):** Unlike traditional FPNs that only pass information top-down, BiFPN enables fast and easy multi-scale feature fusion by introducing learnable weights to learn the importance of different input features.
 - **Compound Scaling:** EfficientDet jointly scales up the resolution, depth, and width for all backbone, feature network, and box/class prediction networks, resulting in models ranging from the lightweight D0 to the largest D7.
 
-[Learn more about EfficientDet](https://github.com/google/automl/tree/master/efficientdet){ .md-button }
-
 !!! note "Framework Differences"
 
     While EfficientDet relies heavily on the [TensorFlow](https://www.tensorflow.org/) ecosystem and [AutoML](https://www.ultralytics.com/glossary/automated-machine-learning-automl) libraries, YOLOv5 operates natively within PyTorch, offering what many developers find to be a more intuitive, pythonic, and debuggable workflow.
@@ -97,7 +95,7 @@ Furthermore, YOLOv5's versatility extends beyond bounding boxes. Through later r
 ## Ideal Use Cases
 
 - **Choose YOLOv5 when:** You need rapid prototyping, a simple training experience, and optimized edge deployment. It is ideal for drones, [retail analytics](https://www.ultralytics.com/solutions/computer-vision-in-retail), and mobile applications where low latency is critical.
-- **Choose EfficientDet when:** You are operating strictly within a Google Cloud/TensorFlow AutoML environment and require maximum accuracy per parameter without strict real-time latency constraints.
+- **EfficientDet** uses compound scaling. In a TensorFlow pipeline, compare accuracy per parameter alongside measured inference time.
 
 ## The Next Generation: Embracing YOLO26
 

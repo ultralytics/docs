@@ -79,7 +79,7 @@ YOLOv10's architecture emphasizes reducing computational redundancy. By optimizi
 
 A critical factor for enterprise adoption is the **Well-Maintained Ecosystem**. Research repositories often become less active after the initial paper publication. The Ultralytics ecosystem behind YOLO11 provides an actively maintained, end-to-end developer experience.
 
-Integrating with tools like [Weights & Biases](https://docs.ultralytics.com/integrations/weights-biases) for experiment tracking and [Roboflow](https://docs.ultralytics.com/integrations/roboflow) for dataset management, YOLO11 accelerates the transition from prototype to production. The **Ease of Use** shows in the simple API, allowing developers to train and export models with just a few lines of code.
+In [Ultralytics Platform](https://platform.ultralytics.com), you can manage a dataset, train YOLO11, and compare results across runs. The Ultralytics Python API also lets you train and export models in a few lines of code.
 
 ```python
 from ultralytics import YOLO
@@ -98,9 +98,7 @@ model.export(format="onnx")
 
 Choosing between YOLOv10 and YOLO11 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose YOLOv10
-
-YOLOv10 is a strong choice for:
+### YOLOv10 Use Cases
 
 - **NMS-Free Real-Time Detection:** Applications that benefit from end-to-end detection without Non-Maximum Suppression, reducing deployment complexity.
 - **Balanced Speed-Accuracy Tradeoffs:** Projects requiring a strong balance between inference speed and detection accuracy across various model scales.
@@ -124,7 +122,7 @@ For most new projects, [Ultralytics YOLO26](https://platform.ultralytics.com/ult
 
 ## Exploring Other Architectures
 
-While YOLOv10 and YOLO11 are excellent choices, your specific use case might benefit from other architectures available in the documentation. For attention-based detection, transformer models like [RT-DETR](https://docs.ultralytics.com/models/rtdetr) provide high accuracy, though they typically demand higher memory requirements. If you need [zero-shot](https://www.ultralytics.com/glossary/zero-shot-learning) capabilities for identifying novel classes without retraining, [YOLO-World](https://docs.ultralytics.com/models/yolo-world) offers an open-vocabulary approach driven by natural language prompts.
+For attention-based detection, transformer models like [RT-DETR](https://docs.ultralytics.com/models/rtdetr) provide high accuracy, though they typically demand higher memory requirements. If you need [zero-shot](https://www.ultralytics.com/glossary/zero-shot-learning) capabilities for identifying novel classes without retraining, [YOLO-World](https://docs.ultralytics.com/models/yolo-world) offers an open-vocabulary approach driven by natural language prompts.
 
 ## The Next Generation: YOLO26
 

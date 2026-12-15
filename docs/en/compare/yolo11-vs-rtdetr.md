@@ -42,8 +42,6 @@ RTDETRv2 (Real-Time Detection Transformer version 2) represents Baidu's effort t
 - **GitHub:** [RTDETRv2 Repository](https://github.com/lyuwenyu/RT-DETR/tree/main/rtdetrv2_pytorch)
 - **Docs:** [RTDETRv2 README](https://github.com/lyuwenyu/RT-DETR/tree/main/rtdetrv2_pytorch#readme)
 
-[Learn more about RTDETRv2](https://github.com/lyuwenyu/RT-DETR/tree/main/rtdetrv2_pytorch){ .md-button }
-
 ### Architecture and Strengths
 
 Unlike traditional CNNs, RTDETRv2 uses an encoder-decoder architecture with [self-attention](https://www.ultralytics.com/glossary/self-attention) mechanisms, allowing it to capture global context across an image. This helps in crowded scenes where occlusions are frequent. RTDETRv2 removes the need for [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) in post-processing, relying instead on Hungarian matching during training for one-to-one bipartite matching.
@@ -121,9 +119,7 @@ YOLO11 is a strong choice for:
 - **Multi-Task Vision Applications:** Projects requiring detection, segmentation, classification, pose estimation, and OBB within a single unified framework.
 - **Rapid Prototyping and Deployment:** Teams that need to move quickly from data collection to production using the streamlined [Ultralytics Python API](https://docs.ultralytics.com/usage/python).
 
-### When to Choose RT-DETR
-
-RT-DETR is recommended for:
+### RT-DETR Use Cases
 
 - **Transformer-Based Detection Research:** Projects exploring attention mechanisms and transformer architectures for end-to-end object detection without NMS.
 - **High-Accuracy Scenarios with Flexible Latency:** Applications where detection accuracy is the top priority and slightly higher inference latency is acceptable.

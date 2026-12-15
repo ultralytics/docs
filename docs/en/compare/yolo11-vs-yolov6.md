@@ -106,8 +106,8 @@ model.export(format="onnx")
 
 Understanding where each model excels ensures you select the right tool for the job.
 
-**When to choose YOLOv6-3.0:**
-If you maintain a legacy industrial system built explicitly around specific TensorRT 7.x/8.x pipelines and your hardware consists entirely of dedicated NVIDIA T4 or A100 GPUs for high-speed [manufacturing automation](https://www.ultralytics.com/blog/manufacturing-automation), YOLOv6 remains a capable option.
+**YOLOv6-3.0 use cases**
+For YOLOv6 pipelines that use TensorRT 7.x or 8.x for [manufacturing automation](https://www.ultralytics.com/blog/manufacturing-automation), check runtime compatibility on the installed GPUs.
 
 **When to choose YOLO11:**
 For most modern applications, YOLO11 is the better choice. Whether you are building [smart manufacturing](https://www.ultralytics.com/blog/smart-manufacturing) solutions, deploying [edge AI](https://www.ultralytics.com/glossary/edge-ai) on Raspberry Pi devices, or performing multi-task operations like detecting and segmenting medical imagery, YOLO11 provides a strong balance of speed, accuracy, and deployment flexibility.

@@ -31,8 +31,6 @@ Authored by Mingxing Tan, Ruoming Pang, and Quoc V. Le at Google and released in
 
 The defining characteristic of EfficientDet is its **Bi-directional Feature Pyramid Network (BiFPN)**, which enables easy and fast multi-scale feature fusion. Combined with an EfficientNet backbone, the architecture uses a compound scaling method that uniformly scales the resolution, depth, and width for all backbone, feature network, and box/class prediction networks at the same time. While this results in excellent parameter efficiency, the complex network topology tends to run slower on GPUs than its low FLOP count suggests.
 
-[Learn more about EfficientDet](https://github.com/google/automl/tree/master/efficientdet){ .md-button }
-
 ## Performance and Metrics Comparison
 
 When comparing object detectors, [mean Average Precision (mAP)](https://docs.ultralytics.com/guides/yolo-performance-metrics) and inference latency are the primary benchmarks. The table below illustrates how the YOLOv8 variants and the EfficientDet (d0-d7) family compare across standard metrics on the [COCO](https://cocodataset.org/) dataset.
@@ -106,7 +104,7 @@ YOLO26 also includes several training and architecture improvements:
 Selecting between these architectures ultimately depends on your deployment constraints and legacy requirements.
 
 - **Choose Ultralytics YOLOv8 if:** You are building versatile computer vision applications that demand high accuracy, real-time GPU inference, and a straightforward developer experience. Its strong performance across [detection, segmentation, and classification tasks](https://docs.ultralytics.com/tasks) makes it a versatile option for retail analytics, robotics, and security systems.
-- **Choose EfficientDet if:** You are locked into legacy TensorFlow workflows and your primary concern is minimizing parameter counts and theoretical FLOPs, perhaps for research purposes rather than strict real-time industrial deployment.
+- **EfficientDet** uses compound scaling across the backbone, feature network, and prediction heads. Compare measured latency with the parameter counts and FLOPs in the table.
 - **Choose Ultralytics YOLO26 if:** You are starting a new project. YOLO26 is the current recommended Ultralytics model, and its native end-to-end NMS-free architecture suits both fast edge deployments and large-scale cloud processing.
 
 If you are exploring other models in the Ultralytics ecosystem, you may also consider [Ultralytics YOLO11](https://platform.ultralytics.com/ultralytics/yolo11) for a well-tested balance of speed and accuracy or [RT-DETR](https://docs.ultralytics.com/models/rtdetr) for a transformer-based approach to real-time detection.

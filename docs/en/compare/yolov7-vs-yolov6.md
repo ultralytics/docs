@@ -98,14 +98,14 @@ predictions[0].show()
 
 ## Ideal Use Cases
 
-### When to Choose YOLOv7
+### YOLOv7 Use Cases
 
 YOLOv7 excels in scenarios requiring high accuracy and dense feature extraction.
 
 - **Complex Surveillance:** Its ability to retain fine-grained details makes it suitable for monitoring crowded scenes or detecting small anomalies in [smart city infrastructure](https://www.ultralytics.com/blog/computer-vision-ai-in-smart-cities).
 - **Academic Benchmarking:** Often used as a strong baseline in research due to its comprehensive "bag-of-freebies" design philosophy.
 
-### When to Choose YOLOv6-3.0
+### YOLOv6-3.0 Use Cases
 
 YOLOv6-3.0 is the workhorse for high-volume, GPU-accelerated pipelines.
 

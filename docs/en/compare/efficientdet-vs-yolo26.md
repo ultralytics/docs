@@ -21,8 +21,6 @@ Understanding the origins of these architectures provides valuable context regar
 - **arXiv:** [1911.09070](https://arxiv.org/abs/1911.09070)
 - **GitHub:** [google/automl/efficientdet](https://github.com/google/automl/tree/master/efficientdet)
 
-[Learn more about EfficientDet](https://github.com/google/automl/tree/master/efficientdet#readme){ .md-button }
-
 **YOLO26**
 
 - **Authors:** Glenn Jocher and Jing Qiu
@@ -98,9 +96,7 @@ EfficientDet is strictly an [object detection](https://docs.ultralytics.com/task
 
 Choosing between EfficientDet and YOLO26 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose EfficientDet
-
-EfficientDet is a strong choice for:
+### EfficientDet Use Cases
 
 - **Google Cloud and TPU Pipelines:** TensorFlow-based systems on Google Cloud TPU infrastructure, where EfficientDet's reference implementation supports TPU training.
 - **Compound Scaling Research:** Academic benchmarking focused on studying the effects of balanced network depth, width, and resolution scaling.

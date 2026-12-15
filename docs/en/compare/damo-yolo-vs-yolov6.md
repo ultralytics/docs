@@ -27,8 +27,6 @@ DAMO-YOLO uses a NAS-optimized backbone named MAE-NAS, which automatically searc
 
 The model also introduces a "ZeroHead" design. By removing complex multi-branch structures in the detection head, it preserves spatial information more effectively while reducing computational overhead. Training also uses AlignedOTA (Aligned Optimal Transport Assignment) and knowledge distillation, allowing smaller student models to learn from heavier teacher networks.
 
-[Learn more about DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO){ .md-button }
-
 !!! note "Distillation Complexity"
 
     While knowledge distillation helps DAMO-YOLO achieve high accuracy, it requires a multi-stage training pipeline. This substantially increases the [GPU compute](https://www.ultralytics.com/glossary/gpu-graphics-processing-unit) required compared to training standard, single-stage models.
@@ -77,17 +75,13 @@ While DAMO-YOLO exhibits a slight edge in the small tier (46.0 mAP vs 45.0 mAP),
 
 Choosing between DAMO-YOLO and YOLOv6 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose DAMO-YOLO
-
-DAMO-YOLO is a strong choice for:
+### DAMO-YOLO Use Cases
 
 - **High-Throughput Video Analytics:** Processing high-FPS video streams on fixed NVIDIA GPU infrastructure where batch-1 throughput is the primary metric.
 - **Industrial Manufacturing Lines:** Scenarios with strict GPU latency constraints on dedicated hardware, such as real-time quality inspection on assembly lines.
 - **Neural Architecture Search Research:** Studying the effects of automated architecture search (MAE-NAS) and efficient reparameterized backbones on detection performance.
 
-### When to Choose YOLOv6
-
-YOLOv6 is recommended for:
+### YOLOv6 Use Cases
 
 - **Industrial Hardware-Aware Deployment:** Scenarios where the model's hardware-aware design and efficient reparameterization provide optimized performance on specific target hardware.
 - **Fast Single-Stage Detection:** Applications prioritizing raw inference speed on GPU for real-time video processing in controlled environments.

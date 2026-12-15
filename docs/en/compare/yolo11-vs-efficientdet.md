@@ -34,8 +34,6 @@ Both models have shaped object detection research in [deep learning](https://www
 - **GitHub:** [https://github.com/google/automl/tree/master/efficientdet](https://github.com/google/automl/tree/master/efficientdet)
 - **Docs:** [https://github.com/google/automl/tree/master/efficientdet#readme](https://github.com/google/automl/tree/master/efficientdet#readme)
 
-[Learn more about EfficientDet](https://github.com/google/automl/tree/master/efficientdet){ .md-button }
-
 !!! tip "Ecosystem Advantage"
 
     The surrounding ecosystem matters as much as the model itself. The [Ultralytics ecosystem](https://docs.ultralytics.com/integrations) offers extensive documentation, active community support, and one-line export to formats like [ONNX](https://onnx.ai/) and [TensorRT](https://developer.nvidia.com/tensorrt).
@@ -132,9 +130,7 @@ YOLO11 is a strong choice for:
 - **Multi-Task Vision Applications:** Projects requiring detection, segmentation, pose estimation, and OBB within a single unified framework.
 - **Rapid Prototyping and Deployment:** Teams that need to move quickly from data collection to production using the [Ultralytics Python API](https://docs.ultralytics.com/usage/python).
 
-### When to Choose EfficientDet
-
-EfficientDet is recommended for:
+### EfficientDet Use Cases
 
 - **Google Cloud and TPU Pipelines:** TensorFlow-based systems on Google Cloud TPU infrastructure, where EfficientDet's reference implementation supports TPU training.
 - **Compound Scaling Research:** Academic benchmarking focused on studying the effects of balanced network depth, width, and resolution scaling.

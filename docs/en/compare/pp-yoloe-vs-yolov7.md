@@ -26,8 +26,6 @@ Developed by the PaddlePaddle Authors at Baidu, PP-YOLOE+ builds on PP-YOLOE and
 - **GitHub:** [PaddleDetection Repository](https://github.com/PaddlePaddle/PaddleDetection/)
 - **Docs:** [PP-YOLOE+ Documentation](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md)
 
-[Learn more about PP-YOLOE+](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md){ .md-button }
-
 ### YOLOv7
 
 Developed by Chien-Yao Wang, Alexey Bochkovskiy, and Hong-Yuan Mark Liao, YOLOv7 introduced "trainable bag-of-freebies" to set new state-of-the-art benchmarks for real-time object detectors at the time of its release.
@@ -113,13 +111,13 @@ While PP-YOLOE+ and YOLOv7 are milestones in object detection, the landscape of 
 
 ## Ideal Use Cases and Deployment Scenarios
 
-### When to use PP-YOLOE+
+### PP-YOLOE+ Use Cases
 
 PP-YOLOE+ is the natural fit when you are deeply invested in the Baidu and PaddlePaddle ecosystem. If your deployment target uses specialized hardware tailored for Paddle models, PP-YOLOE+ provides high accuracy and tight integration. It is highly effective for [industrial manufacturing automation](https://www.ultralytics.com/blog/manufacturing-automation).
 
-### When to use YOLOv7
+### YOLOv7 Use Cases
 
-YOLOv7 remains a good choice for general high-performance inference, particularly when deploying on NVIDIA hardware utilizing TensorRT. Its integration into the PyTorch ecosystem makes it highly versatile for academic research and custom commercial pipelines, such as [real-time crowd management](https://www.ultralytics.com/blog/vision-ai-in-crowd-management) or [pose estimation](https://docs.ultralytics.com/tasks/pose) tasks.
+For [real-time crowd management](https://www.ultralytics.com/blog/vision-ai-in-crowd-management), measure how YOLOv7 handles overlapping people and check TensorRT latency on the target NVIDIA GPU. If you also need keypoints, see the Ultralytics guide to [pose estimation](https://docs.ultralytics.com/tasks/pose).
 
 ### Other Models to Consider
 

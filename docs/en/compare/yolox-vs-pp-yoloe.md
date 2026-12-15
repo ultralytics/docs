@@ -21,15 +21,11 @@ Developed by Zheng Ge, Songtao Liu, Feng Wang, Zeming Li, and Jian Sun at [Megvi
 
 YOLOX integrates a decoupled head, separating classification and regression tasks, which significantly improves convergence speed during training. Additionally, it introduced advanced label assignment strategies like SimOTA to dynamically assign positive samples. This makes the model efficient, and its smallest variants suit [edge AI](https://www.ultralytics.com/glossary/edge-ai) environments where computational resources are strictly limited.
 
-[Learn more about YOLOX](https://github.com/Megvii-BaseDetection/YOLOX/tree/main/docs){ .md-button }
-
 ### PP-YOLOE+: High-Performance Industrial Detection
 
 Introduced by the PaddlePaddle Authors at [Baidu](https://www.baidu.com/) on April 2, 2022, PP-YOLOE+ is an optimized evolution of the PP-YOLO series. Detailed in their [arXiv publication](https://arxiv.org/abs/2203.16250), PP-YOLOE+ is deeply integrated into the Baidu ecosystem and requires the PaddlePaddle framework. The model's configurations can be found in the [PaddleDetection GitHub repository](https://github.com/PaddlePaddle/PaddleDetection/).
 
 PP-YOLOE+ relies on a CSPRepResNet backbone and uses an Efficient Task-aligned head (ET-head) alongside Task Alignment Learning (TAL). This architecture achieves strong [mean Average Precision (mAP)](https://www.ultralytics.com/glossary/mean-average-precision-map) on the [COCO dataset](https://docs.ultralytics.com/datasets/detect/coco), making it a solid choice for industrial defect detection and heavy server-side processing where accuracy is prioritized over minimal dependencies.
-
-[Learn more about PP-YOLOE+](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md){ .md-button }
 
 ## Performance Benchmarks
 
@@ -58,17 +54,13 @@ Understanding how these models perform across different scales is essential for 
 
 Choosing between YOLOX and PP-YOLOE+ depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose YOLOX
-
-YOLOX is a strong choice for:
+### YOLOX Use Cases
 
 - **Anchor-Free Detection Research:** Academic research using YOLOX's clean, anchor-free architecture as a baseline for experimenting with new detection heads or loss functions.
 - **Ultra-Lightweight Edge Devices:** Deploying on microcontrollers or legacy mobile hardware where the YOLOX-Nano variant's extremely small footprint (0.91M parameters) is critical.
 - **SimOTA Label Assignment Studies:** Research projects investigating optimal transport-based label assignment strategies and their impact on training convergence.
 
-### When to Choose PP-YOLOE+
-
-PP-YOLOE+ is recommended for:
+### PP-YOLOE+ Use Cases
 
 - **PaddlePaddle Ecosystem Integration:** Organizations with existing infrastructure built on [Baidu's PaddlePaddle](https://www.paddlepaddle.org.cn/) framework and tooling.
 - **Paddle Lite Edge Deployment:** Deploying to hardware with highly optimized inference kernels specifically for the Paddle Lite or Paddle inference engine.

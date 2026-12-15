@@ -41,8 +41,6 @@ Released by Baidu in 2022, PP-YOLOE+ is an iterative improvement over PP-YOLOv2.
 - **GitHub:** [PaddleDetection](https://github.com/PaddlePaddle/PaddleDetection/)
 - **Docs:** [PP-YOLOE+ Configuration](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md)
 
-[Learn more about PP-YOLOE+](https://github.com/PaddlePaddle/PaddleDetection/){ .md-button }
-
 ## Architectural Comparison
 
 ### Programmable Gradient Information vs. CSPRepResStage
@@ -122,6 +120,6 @@ Conversely, the Ultralytics framework supports multiple tasks. With a unified AP
 
 - **Smart City Analytics & Traffic Management:** The high parameter efficiency and low latency of **YOLOv9** (and the subsequent YOLO26) make them well suited to deployment on constrained edge hardware (like NVIDIA Jetson devices) to monitor [traffic flow](https://www.ultralytics.com/blog/optimizingtraffic-management-with-ultralytics-yolo11) and urban security.
 - **Retail Inventory Systems:** For detecting dense configurations of small items on shelves, YOLOv9's PGI helps maintain fine-grained spatial details, which benefits small-object detection.
-- **Legacy Deployments:** **PP-YOLOE+** remains a practical option for teams that must use the Baidu/PaddlePaddle software stack in existing infrastructure.
+- **Legacy Deployments:** PP-YOLOE+ uses the PaddlePaddle software stack.
 
 For researchers exploring transformer-based architectures, Ultralytics also natively supports **[RT-DETR](https://docs.ultralytics.com/models/rtdetr)** within the same API, so you can choose the model that best fits your deployment requirements.

@@ -27,8 +27,6 @@ Developed by researchers at Google, EfficientDet was introduced as a highly scal
 - **arXiv:** [1911.09070](https://arxiv.org/abs/1911.09070)
 - **GitHub:** [google/automl](https://github.com/google/automl/tree/master/efficientdet)
 
-[Learn more about EfficientDet](https://github.com/google/automl/tree/master/efficientdet#readme){ .md-button }
-
 EfficientDet relies on the [EfficientNet](https://www.ultralytics.com/blog/what-is-efficientnet-a-quick-overview) backbone and introduces a **Bi-directional [Feature Pyramid Network](https://www.ultralytics.com/glossary/feature-pyramid-network-fpn) (BiFPN)**. This enables fast multi-scale feature fusion. It also uses a compound scaling method that uniformly scales the resolution, depth, and width for all backbone, feature network, and box/class prediction networks simultaneously. While effective, its heavy reliance on the [TensorFlow](https://www.tensorflow.org/) ecosystem can sometimes complicate deployment in PyTorch-centric environments.
 
 ### Ultralytics YOLOv8: The Versatile Standard
@@ -109,9 +107,7 @@ This streamlined approach automatically handles dataset downloading, [data augme
 
 Choosing between EfficientDet and YOLOv8 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose EfficientDet
-
-EfficientDet is a strong choice for:
+### EfficientDet Use Cases
 
 - **Google Cloud and TPU Pipelines:** TensorFlow-based systems on Google Cloud TPU infrastructure, where EfficientDet's reference implementation supports TPU training.
 - **Compound Scaling Research:** Academic benchmarking focused on studying the effects of balanced network depth, width, and resolution scaling.

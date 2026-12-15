@@ -28,8 +28,6 @@ Developed by the researchers at Baidu, PP-YOLOE+ is an iteration of the earlier 
 - **GitHub:** [PaddleDetection Repository](https://github.com/PaddlePaddle/PaddleDetection/)
 - **Docs:** [PP-YOLOE+ Documentation](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md)
 
-[Learn more about PP-YOLOE+](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md){ .md-button }
-
 ### YOLO11 Overview
 
 YOLO11, created by Ultralytics, is a significant step forward in usability and accuracy. It builds on a line of successful architectures, optimizing for a smooth developer experience and multi-task versatility.
@@ -80,9 +78,7 @@ The following table highlights the performance differences across various model 
 
 Choosing between PP-YOLOE+ and YOLO11 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose PP-YOLOE+
-
-PP-YOLOE+ is a strong choice for:
+### PP-YOLOE+ Use Cases
 
 - **PaddlePaddle Ecosystem Integration:** Organizations with existing infrastructure built on [Baidu's PaddlePaddle](https://www.paddlepaddle.org.cn/) framework and tooling.
 - **Paddle Lite Edge Deployment:** Deploying to hardware with highly optimized inference kernels specifically for the Paddle Lite or Paddle inference engine.

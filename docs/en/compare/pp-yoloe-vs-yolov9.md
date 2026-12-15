@@ -29,8 +29,6 @@ Developed by the PaddlePaddle Authors at Baidu, PP-YOLOE+ was introduced on Apri
 
 PP-YOLOE+ introduces a robust anchor-free architecture, heavily optimized for deployment within the PaddlePaddle ecosystem. It utilizes a modified CSPRepResNet backbone and an ET-head to improve feature extraction and bounding box regression. While it achieves high [mean Average Precision (mAP)](https://www.ultralytics.com/glossary/mean-average-precision-map), its reliance on the PaddlePaddle framework can sometimes introduce integration friction for developers accustomed to PyTorch or TensorFlow.
 
-[Learn more about PP-YOLOE+](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md){ .md-button }
-
 ### YOLOv9 Overview
 
 Introduced by Chien-Yao Wang and Hong-Yuan Mark Liao from the Institute of Information Science, Academia Sinica, Taiwan, YOLOv9 is a significant step forward in handling information bottlenecks in deep networks.
@@ -67,7 +65,7 @@ When analyzing raw performance, YOLOv9 demonstrates strong parameter efficiency.
 | YOLOv9c    | 640                         | 53.0                              | -                                    | 7.16                                      | 25.5                     | 102.8                   |
 | YOLOv9e    | 640                         | **55.6**                          | -                                    | 16.77                                     | 58.1                     | 192.5                   |
 
-As seen in the table, YOLOv9c achieves a strong 53.0 mAP with significantly fewer parameters (25.5M) than the comparable PP-YOLOE+l (52.2M). This lower memory usage makes YOLOv9 a better choice for developers working with constrained GPU resources.
+As seen in the table, YOLOv9c achieves a strong 53.0 mAP with significantly fewer parameters (25.5M) than the comparable PP-YOLOE+l (52.2M).
 
 ## Ecosystem, Versatility, and Ease of Use
 
@@ -101,17 +99,13 @@ The Ultralytics ecosystem also provides broad versatility. Beyond bounding box d
 
 Choosing between PP-YOLOE+ and YOLOv9 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose PP-YOLOE+
-
-PP-YOLOE+ is a strong choice for:
+### PP-YOLOE+ Use Cases
 
 - **PaddlePaddle Ecosystem Integration:** Organizations with existing infrastructure built on [Baidu's PaddlePaddle](https://www.paddlepaddle.org.cn/) framework and tooling.
 - **Paddle Lite Edge Deployment:** Deploying to hardware with highly optimized inference kernels specifically for the Paddle Lite or Paddle inference engine.
 - **High-Accuracy Server-Side Detection:** Scenarios prioritizing maximum detection accuracy on powerful GPU servers where framework dependency is not a concern.
 
-### When to Choose YOLOv9
-
-YOLOv9 is recommended for:
+### YOLOv9 Use Cases
 
 - **Information Bottleneck Research:** Academic projects studying Programmable Gradient Information (PGI) and Generalized Efficient Layer Aggregation Network (GELAN) architectures.
 - **Gradient Flow Optimization Studies:** Research focused on understanding and mitigating information loss in deep network layers during training.

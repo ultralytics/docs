@@ -46,8 +46,6 @@ Developed by researchers at Megvii, YOLOX took a different path by introducing a
 
 YOLOX also incorporates a decoupled head—separating the classification and regression tasks into different network branches—and utilizes the SimOTA label assignment strategy. These innovations bridge the gap between academic research and industrial applications, making YOLOX particularly effective in environments with highly varied object scales.
 
-[Learn more about YOLOX](https://github.com/Megvii-BaseDetection/YOLOX){ .md-button }
-
 ## Performance and Metrics
 
 When evaluating computer vision models, the trade-off between mean Average Precision (mAP) and inference speed is critical. Both models offer a range of sizes (from Nano to Extra-Large) to suit different hardware constraints.
@@ -120,9 +118,7 @@ YOLOv5 is a strong choice for:
 - **Resource-Constrained Training:** Environments with limited GPU resources where YOLOv5's efficient training pipeline and lower memory requirements are advantageous.
 - **Extensive Export Format Support:** Projects requiring deployment across many formats including [ONNX](https://docs.ultralytics.com/integrations/onnx), [TensorRT](https://docs.ultralytics.com/integrations/tensorrt), [CoreML](https://docs.ultralytics.com/integrations/coreml), and [LiteRT](https://docs.ultralytics.com/integrations/litert).
 
-### When to Choose YOLOX
-
-YOLOX is recommended for:
+### YOLOX Use Cases
 
 - **Anchor-Free Detection Research:** Academic research using YOLOX's clean, anchor-free architecture as a baseline for experimenting with new detection heads or loss functions.
 - **Ultra-Lightweight Edge Devices:** Deploying on microcontrollers or legacy mobile hardware where the YOLOX-Nano variant's extremely small footprint (0.91M parameters) is critical.

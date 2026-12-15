@@ -98,7 +98,7 @@ model.export(format="onnx")
 
 Choosing between these architectures often depends on your specific infrastructure constraints:
 
-- **When to deploy YOLOv6-3.0:** Ideal for automated manufacturing lines and high-throughput server analytics where dedicated NVIDIA GPUs are available and latency must be minimal. Its architecture thrives in environments where TensorRT optimizations can be fully utilized.
+- **YOLOv6-3.0:** For automated manufacturing lines, measure throughput and latency on the production GPU at the expected batch size.
 - **When to deploy YOLOv5:** A strong choice for rapid prototyping, cross-platform deployment, and teams looking for a unified pipeline. Its diverse export capabilities make it well suited to retail analytics on edge devices and agricultural drone monitoring.
 
 ## The Future of Object Detection: Enter YOLO26

@@ -22,8 +22,6 @@ Released by the Alibaba Group, DAMO-YOLO introduced several novel techniques aim
 - **GitHub:** [tinyvision/DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO)
 - **Docs:** [README.md](https://github.com/tinyvision/DAMO-YOLO/blob/master/README.md)
 
-[Learn more about DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO){ .md-button }
-
 ### Architectural Innovations
 
 DAMO-YOLO is built on Neural Architecture Search (NAS). The authors used MAE-NAS to automatically design backbones that balance latency and accuracy. The model introduces an efficient RepGFPN (Reparameterized Generalized Feature Pyramid Network) which improves feature fusion across different scales. DAMO-YOLO also incorporates a "ZeroHead" design, stripping away complex multi-branch prediction heads in favor of a simpler, more efficient structure that relies heavily on re-parameterization during inference.
@@ -93,9 +91,7 @@ For instance, newer iterations in the Ultralytics family also natively support [
 
 Choosing between DAMO-YOLO and YOLOv5 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose DAMO-YOLO
-
-DAMO-YOLO is a strong choice for:
+### DAMO-YOLO Use Cases
 
 - **High-Throughput Video Analytics:** Processing high-FPS video streams on fixed NVIDIA GPU infrastructure where batch-1 throughput is the primary metric.
 - **Industrial Manufacturing Lines:** Scenarios with strict GPU latency constraints on dedicated hardware, such as real-time quality inspection on assembly lines.

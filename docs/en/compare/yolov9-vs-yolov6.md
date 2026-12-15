@@ -111,8 +111,8 @@ Building on the successes of [YOLO11](https://platform.ultralytics.com/ultralyti
 
 Choosing the right architecture ultimately comes down to your production constraints.
 
-Choose **YOLOv6-3.0** if you have an established pipeline in industrial manufacturing, rely heavily on quantization, and utilize specialized inference accelerators where you need the lowest hardware latency.
+For **YOLOv6-3.0** in industrial inspection, measure how quantization affects accuracy and latency on your accelerator.
 
-Choose **YOLOv9** if you are tackling complex [healthcare diagnostics](https://www.ultralytics.com/blog/vision-ai-tools-for-healthcare-diagnostics) or long-range surveillance where missing subtle, pixel-level features is not an option.
+For **YOLOv9** in [healthcare diagnostics](https://www.ultralytics.com/blog/vision-ai-tools-for-healthcare-diagnostics) or long-range imaging, check how recall changes as objects occupy fewer pixels.
 
 For a balanced approach that combines high accuracy with simplified, NMS-free deployment, however, **Ultralytics YOLO26** is the recommended choice for modern computer vision engineering, backed by active development, comprehensive documentation, and community support.

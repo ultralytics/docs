@@ -28,8 +28,6 @@ Developed as an extension of the PaddleDetection suite, PP-YOLOE+ builds upon pr
 
 PP-YOLOE+ utilizes a CSPRepResNet backbone and an Efficient Task-aligned head (ET-head), which dynamically aligns classification and localization tasks. While it achieves strong [Mean Average Precision (mAP)](https://www.ultralytics.com/glossary/mean-average-precision-map) on standardized benchmarks, its heavy reliance on the PaddlePaddle ecosystem can create friction for developers accustomed to more widely adopted frameworks.
 
-[Learn more about PP-YOLOE+](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md){ .md-button }
-
 ### Ultralytics YOLOv8
 
 Released by Ultralytics in January 2023, YOLOv8 set a new state of the art for [object detection](https://docs.ultralytics.com/tasks/detect) at the time, bringing ease of use, broad versatility, and high-speed execution to the PyTorch developer community.
@@ -98,9 +96,7 @@ model.export(format="engine", dynamic=True)  # Exports to TensorRT
 
 Choosing between PP-YOLOE+ and YOLOv8 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose PP-YOLOE+
-
-PP-YOLOE+ is a strong choice for:
+### PP-YOLOE+ Use Cases
 
 - **PaddlePaddle Ecosystem Integration:** Organizations with existing infrastructure built on [Baidu's PaddlePaddle](https://www.paddlepaddle.org.cn/) framework and tooling.
 - **Paddle Lite Edge Deployment:** Deploying to hardware with highly optimized inference kernels specifically for the Paddle Lite or Paddle inference engine.

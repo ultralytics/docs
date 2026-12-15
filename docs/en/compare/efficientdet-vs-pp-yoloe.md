@@ -28,8 +28,6 @@ Developed by Google Research, EfficientDet changed how detectors are scaled, rep
 - **GitHub:** [google/automl](https://github.com/google/automl/tree/master/efficientdet)
 - **Docs:** [EfficientDet Documentation](https://github.com/google/automl/tree/master/efficientdet#readme)
 
-[Learn more about EfficientDet](https://github.com/google/automl/tree/master/efficientdet){ .md-button }
-
 The core innovation of EfficientDet lies in its **Bi-directional Feature Pyramid Network (BiFPN)**. Unlike traditional FPNs that only sum features top-down, BiFPN introduces learnable weights to conduct cross-scale feature fusion both top-down and bottom-up. This allows the network to learn the importance of different input features. Coupled with the [EfficientNet backbone](https://www.ultralytics.com/blog/what-is-efficientnet-a-quick-overview), EfficientDet scales resolution, depth, and width simultaneously, creating a family of models (d0 to d7) that cater to varying computational budgets.
 
 !!! tip "Scaling EfficientDet"
@@ -46,8 +44,6 @@ Building on the successes of its predecessors, PP-YOLOE+ was engineered by the P
 - **arXiv:** [2203.16250](https://arxiv.org/abs/2203.16250)
 - **GitHub:** [PaddlePaddle/PaddleDetection](https://github.com/PaddlePaddle/PaddleDetection/)
 - **Docs:** [PP-YOLOE+ Configuration](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md)
-
-[Learn more about PP-YOLOE+](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md){ .md-button }
 
 PP-YOLOE+ features a **CSPRepResNet backbone**, which leverages Cross Stage Partial networks combined with re-parameterization techniques to enhance feature extraction without bloating inference latency. Its **ET-head (Efficient Task-aligned head)** significantly improves the alignment between classification and localization tasks. It also employs an anchor-free design combined with dynamic label assignment (TAL), which streamlines the training process and improves generalization across diverse datasets.
 
@@ -78,12 +74,12 @@ As observed, PP-YOLOE+ generally achieves higher accuracy peaks at equivalent pa
 
 Choosing between these architectures often depends on your existing tech stack and deployment hardware.
 
-**When to choose EfficientDet:**
+**EfficientDet use cases**
 
 - **AutoML Workflows:** If you are heavily invested in Google's ecosystem and rely on automated architecture search capabilities.
 - **Resource-Constrained Edge:** The lower-tier models (d0, d1) have small parameter counts (3.9M and 6.6M), which suits devices where model size is a strict constraint.
 
-**When to choose PP-YOLOE+:**
+**PP-YOLOE+ use cases**
 
 - **High-End GPU Servers:** Scenarios requiring maximum throughput on NVIDIA hardware, such as processing hundreds of concurrent video streams for [smart city surveillance](https://www.ultralytics.com/blog/computer-vision-ai-in-smart-cities).
 - **PaddlePaddle Ecosystem:** If your development team already uses Baidu's deep learning framework, integrating PP-YOLOE+ is straightforward.

@@ -32,8 +32,6 @@ RTDETRv2's primary innovation is its end-to-end NMS-free architecture. By removi
 
 However, because it relies on transformers, RTDETRv2 typically has higher memory requirements during training. Transformers are generally slower to converge and require more CUDA memory than traditional CNNs, making them less accessible for researchers operating on consumer-grade hardware or deploying to constrained [edge AI](https://www.ultralytics.com/glossary/edge-ai) environments.
 
-[Learn more about RTDETRv2](https://github.com/lyuwenyu/RT-DETR/tree/main/rtdetrv2_pytorch){ .md-button }
-
 ## Ultralytics YOLO11: CNN Efficiency
 
 Building on earlier YOLO research, Ultralytics YOLO11 refines the CNN architecture for a better speed-accuracy trade-off while keeping the flexible, developer-friendly Ultralytics ecosystem.
@@ -112,9 +110,7 @@ YOLO11 is well suited to practical, real-world deployment. Its small memory foot
 
 Choosing between RT-DETR and YOLO11 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose RT-DETR
-
-RT-DETR is a strong choice for:
+### RT-DETR Use Cases
 
 - **Transformer-Based Detection Research:** Projects exploring attention mechanisms and transformer architectures for end-to-end object detection without NMS.
 - **High-Accuracy Scenarios with Flexible Latency:** Applications where detection accuracy is the top priority and slightly higher inference latency is acceptable.

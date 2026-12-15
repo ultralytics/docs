@@ -34,8 +34,6 @@ RTDETRv2 relies on the self-attention mechanisms of transformers to capture glob
 
 RTDETRv2's main strength is its native end-to-end design. By skipping NMS, it avoids the latency spikes associated with dense, overlapping predictions. However, its transformer blocks have a large computational footprint and demand substantial GPU resources for both training and deployment, which makes it a weaker fit for resource-constrained edge devices or older mobile hardware.
 
-[Learn more about RTDETRv2](https://github.com/lyuwenyu/RT-DETR/tree/main/rtdetrv2_pytorch){ .md-button }
-
 ## YOLOX: Advancing Anchor-Free CNNs
 
 Developed to bridge the gap between academic research and industrial application, YOLOX introduced a decoupled head and an anchor-free design to the popular YOLO family of models.
@@ -52,8 +50,6 @@ YOLOX departs from traditional anchor-based detectors by predicting object locat
 ### Strengths and Weaknesses
 
 Its anchor-free design makes YOLOX adaptable to various computer vision tasks and simpler to train on custom datasets. Its lightest variants, such as YOLOX-Nano, suit mobile and low-power IoT devices. However, YOLOX predates NMS-free detectors and still relies on NMS post-processing, which adds deployment complexity and latency in dense scenes.
-
-[Learn more about YOLOX](https://github.com/Megvii-BaseDetection/YOLOX){ .md-button }
 
 ## Performance and Metrics Comparison
 

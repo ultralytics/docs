@@ -30,8 +30,6 @@ To handle feature fusion across scales, the model employs an efficient RepGFPN (
 
     DAMO-YOLO often uses a multi-stage knowledge distillation process. It requires training a heavier "teacher" model to guide the smaller "student" model, which extracts higher [mAP (mean Average Precision)](https://www.ultralytics.com/glossary/mean-average-precision-map) but significantly increases the required [GPU compute](https://www.ultralytics.com/glossary/gpu-graphics-processing-unit) time.
 
-[Learn more about DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO/blob/master/README.md){ .md-button }
-
 ## YOLOv10: NMS-Free Real-Time Detection
 
 Released a year and a half later, YOLOv10 removed the need for Non-Maximum Suppression (NMS) during inference.
@@ -98,23 +96,19 @@ prediction[0].show()
 
 - **Smart Retail (DAMO-YOLO):** DAMO-YOLO's accuracy is well-suited for high-density server environments analyzing [customer behavior](https://www.ultralytics.com/blog/ai-in-retail-enhancing-customer-experience-using-computer-vision) where GPUs are abundant and real-time NMS bottlenecks are manageable.
 - **Autonomous Vehicles (YOLOv10):** The NMS-free architecture provides predictable latency, which is critical for safety systems in [autonomous driving](https://www.ultralytics.com/blog/ai-in-self-driving-cars).
-- **Industrial Automation (YOLOv10):** Detecting defects on fast-moving assembly lines requires models that maximize [real-time inference](https://www.ultralytics.com/glossary/real-time-inference) speed without consuming large amounts of VRAM, making YOLOv10 a strong candidate for edge deployment.
+- **Industrial Automation (YOLOv10):** For a moving assembly line, measure [real-time inference](https://www.ultralytics.com/glossary/real-time-inference) speed and peak device memory at the camera's native frame rate.
 
 ## Use Cases and Recommendations
 
 Choosing between DAMO-YOLO and YOLOv10 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose DAMO-YOLO
-
-DAMO-YOLO is a strong choice for:
+### DAMO-YOLO Use Cases
 
 - **High-Throughput Video Analytics:** Processing high-FPS video streams on fixed NVIDIA GPU infrastructure where batch-1 throughput is the primary metric.
 - **Industrial Manufacturing Lines:** Scenarios with strict GPU latency constraints on dedicated hardware, such as real-time quality inspection on assembly lines.
 - **Neural Architecture Search Research:** Studying the effects of automated architecture search (MAE-NAS) and efficient reparameterized backbones on detection performance.
 
-### When to Choose YOLOv10
-
-YOLOv10 is recommended for:
+### YOLOv10 Use Cases
 
 - **NMS-Free Real-Time Detection:** Applications that benefit from end-to-end detection without Non-Maximum Suppression, reducing deployment complexity.
 - **Balanced Speed-Accuracy Tradeoffs:** Projects requiring a strong balance between inference speed and detection accuracy across various model scales.

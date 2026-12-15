@@ -29,8 +29,6 @@ YOLOX integrated an anchor-free design into the YOLO family. By eliminating pred
 
 Furthermore, YOLOX introduced a decoupled head architecture. By separating the classification and regression tasks into different branches, the model reduces the conflict between identifying _what_ an object is and _where_ it is located. Paired with the SimOTA label assignment strategy, YOLOX achieves faster convergence and improved [mean average precision (mAP)](https://www.ultralytics.com/glossary/mean-average-precision-map).
 
-[Learn more about YOLOX](https://github.com/Megvii-BaseDetection/YOLOX){ .md-button }
-
 !!! tip "Anchor-Free Advantage"
 
     Anchor-free detectors like YOLOX often perform better on custom datasets with unusual object aspect ratios because they do not rely on fixed bounding box priors that might not match the new data.
@@ -49,7 +47,7 @@ Developed by the Vision AI Department at [Meituan](https://www.meituan.com/), YO
 
 YOLOv6-3.0 focuses on maximizing [GPU](https://www.ultralytics.com/glossary/gpu-graphics-processing-unit) utilization. It introduces a Bi-directional Concatenation (BiC) module in the neck to enhance feature fusion while maintaining high inference speeds. While the inference phase is completely anchor-free, YOLOv6-3.0 uses an Anchor-Aided Training (AAT) strategy to benefit from anchor-based stability during the training phase.
 
-The smaller models use the hardware-friendly EfficientRep backbone (larger ones use CSPStackRep), designed to minimize memory access costs and maximize computational density on modern accelerators. This makes YOLOv6 a strong candidate for server-side video analytics.
+The smaller YOLOv6 models use the EfficientRep backbone, while larger ones use CSPStackRep. Both designs target memory access costs and computation on accelerators.
 
 [Learn more about YOLOv6](https://docs.ultralytics.com/models/yolov6){ .md-button }
 
@@ -77,17 +75,13 @@ YOLOv6-3.0 achieves higher mAP than YOLOX at each comparable size with similar o
 
 Choosing between YOLOX and YOLOv6 depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose YOLOX
-
-YOLOX is a strong choice for:
+### YOLOX Use Cases
 
 - **Anchor-Free Detection Research:** Academic research using YOLOX's clean, anchor-free architecture as a baseline for experimenting with new detection heads or loss functions.
 - **Ultra-Lightweight Edge Devices:** Deploying on microcontrollers or legacy mobile hardware where the YOLOX-Nano variant's extremely small footprint (0.91M parameters) is critical.
 - **SimOTA Label Assignment Studies:** Research projects investigating optimal transport-based label assignment strategies and their impact on training convergence.
 
-### When to Choose YOLOv6
-
-YOLOv6 is recommended for:
+### YOLOv6 Use Cases
 
 - **Industrial Hardware-Aware Deployment:** Scenarios where the model's hardware-aware design and efficient reparameterization provide optimized performance on specific target hardware.
 - **Fast Single-Stage Detection:** Applications prioritizing raw inference speed on GPU for real-time video processing in controlled environments.
@@ -150,6 +144,6 @@ model.export(format="onnx")
 
 When deciding between these architectures, consider your specific hardware constraints and project requirements:
 
-- **Choose YOLOX** if you are conducting academic research on label assignment strategies or require a pure, easy-to-understand anchor-free baseline for custom architectural modifications.
-- **Choose YOLOv6-3.0** if you are deploying to an industrial server rack populated with high-end NVIDIA GPUs (like the A100 or T4) where you can utilize large batch sizes and TensorRT optimizations to process hundreds of video streams simultaneously.
+- **YOLOX** pairs an anchor-free head with SimOTA label assignment.
+- **YOLOv6-3.0** targets industrial deployments. For video analytics, measure TensorRT throughput and per-stream latency at the expected batch size.
 - **Choose YOLO26** for the vast majority of modern applications. If you are building [Edge AI](https://www.ultralytics.com/glossary/edge-ai) applications for IoT devices, drones, or mobile phones, YOLO26's native NMS-free design, CPU optimizations, and comprehensive ecosystem support make it the recommended choice for bridging the gap between training and production.

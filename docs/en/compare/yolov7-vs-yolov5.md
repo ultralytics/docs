@@ -93,7 +93,7 @@ success = model.export(format="onnx")
 
 ## Ideal Use Cases
 
-### When to Choose YOLOv7
+### YOLOv7 Use Cases
 
 - **Academic Benchmarking:** Useful for researchers needing to compare novel techniques against a well-documented 2022 baseline.
 - **High-End GPU Cloud Processing:** When deploying on powerful server hardware where achieving the highest mAP on dense scenes outweighs export simplicity.
@@ -124,6 +124,6 @@ YOLO26 introduces several key features:
 
 ## Conclusion
 
-Both YOLOv5 and YOLOv7 offer robust solutions for real-time object detection. YOLOv7 remains a strong choice for raw accuracy on high-compute hardware, while YOLOv5 stands out as a developer-friendly tool with a strong balance of speed and efficiency and a mature ecosystem.
+YOLOv7 and YOLOv5 both support real-time object detection. Compare accuracy at the same input size and check how each model fits your deployment pipeline. Ultralytics YOLOv5 includes training, validation, and export tools.
 
 However, for developers looking to future-proof their pipelines with the best combination of speed, simplicity, and accuracy, the recommended path is migrating to [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26). It keeps the ease of use of the Ultralytics ecosystem while adding the architectural improvements described above.

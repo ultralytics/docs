@@ -27,8 +27,6 @@ Developed by researchers at Alibaba Group, DAMO-YOLO was introduced to optimize 
 - **arXiv:** [2211.15444v2](https://arxiv.org/abs/2211.15444v2)
 - **GitHub:** [tinyvision/DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO)
 
-[Learn more about DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO){ .md-button }
-
 ### YOLOv7
 
 Released in mid-2022 as the state of the art for real-time detectors, YOLOv7 pushed [real-time inference](https://www.ultralytics.com/glossary/real-time-inference) further by introducing trainable "bag-of-freebies" without increasing deployment costs.
@@ -124,12 +122,12 @@ YOLO26 improves both performance and usability:
 
 Choosing the right architecture depends on your target deployment environment and project constraints.
 
-**When to choose DAMO-YOLO:**
+**DAMO-YOLO use cases**
 
 - You are deploying on dedicated GPU hardware with tight latency budgets, where DAMO-YOLO's small, NAS-searched variants keep parameter counts low.
 - You are researching neural architecture search or knowledge distillation.
 
-**When to choose YOLOv7:**
+**YOLOv7 use cases**
 
 - You have legacy GPU pipelines already optimized for anchor-based, high-accuracy inference.
 - You are operating in environments where real-time accuracy is paramount, such as high-speed [autonomous vehicles](https://www.ultralytics.com/glossary/autonomous-vehicles) or advanced [robotics](https://www.ultralytics.com/solutions/computer-vision-in-robotics).

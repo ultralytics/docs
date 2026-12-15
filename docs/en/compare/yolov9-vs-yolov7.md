@@ -117,7 +117,7 @@ Choosing between these architectures often comes down to the specific constraint
 YOLOv9 excels in environments where retaining fine detail is necessary. Its robust feature extraction makes it well suited to [retail analytics](https://www.ultralytics.com/solutions/computer-vision-in-retail) to count densely packed products on shelves or for agricultural applications where identifying early-stage crop disease on small leaves is critical.
 
 **When to use YOLOv7:**
-YOLOv7 remains a strong candidate for legacy deployment pipelines. If you are integrating into older hardware systems (like certain generations of the [Google Coral Edge TPU](https://developers.google.com/coral)), the straightforward CNN architecture of YOLOv7 may be easier to compile than newer models.
+If your YOLOv7 deployment uses a specialized accelerator such as the [Google Coral Edge TPU](https://developers.google.com/coral), verify that the compiler supports the model's operators before comparing inference speed.
 
 **When to use YOLO26 (Recommended):**
 For any modern deployment—from autonomous drones to smart city [traffic management](https://www.ultralytics.com/blog/optimizingtraffic-management-with-ultralytics-yolo11)—YOLO26 is the stronger choice. Its NMS-free architecture provides more predictable inference times, which matters for safety-critical robotics, and its accuracy exceeds both YOLOv9 and YOLOv7 at comparable sizes.

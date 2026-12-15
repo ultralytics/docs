@@ -32,8 +32,6 @@ This model performs best in server-side deployments where GPU memory is abundant
 
 While powerful, transformer architectures inherently require more CUDA memory during training compared to standard CNNs. Fine-tuning RTDETRv2 can also take longer to converge on new [training data](https://www.ultralytics.com/glossary/training-data), making rapid prototyping more resource-intensive.
 
-[Learn more about RTDETRv2](https://github.com/lyuwenyu/RT-DETR/tree/main/rtdetrv2_pytorch){ .md-button }
-
 ## EfficientDet: Scalable and Efficient CNNs
 
 EfficientDet introduced a family of object detection models optimized for both accuracy and efficiency across a wide spectrum of resource constraints. It remains a classic example of scalable [machine vision](https://www.ultralytics.com/glossary/machine-vision) design.
@@ -54,8 +52,6 @@ EfficientDet models range from the lightweight D0 to the much larger D7. This ma
 ### Limitations
 
 EfficientDet is an older architecture that relies heavily on anchor boxes and the traditional NMS post-processing pipeline. The anchor generation process requires careful [hyperparameter tuning](https://docs.ultralytics.com/guides/hyperparameter-tuning), and the NMS step can bottleneck deployment on embedded hardware like a [Raspberry Pi](https://docs.ultralytics.com/guides/raspberry-pi). It also lacks native support for modern tasks like [pose estimation](https://docs.ultralytics.com/tasks/pose) or [oriented bounding boxes (OBB)](https://docs.ultralytics.com/tasks/obb).
-
-[Learn more about EfficientDet](https://github.com/google/automl/tree/master/efficientdet){ .md-button }
 
 ## Performance and Metrics Comparison
 
@@ -83,17 +79,13 @@ As seen above, RTDETRv2 matches or exceeds the [mean Average Precision (mAP)](ht
 
 Choosing between RT-DETR and EfficientDet depends on your specific project requirements, deployment constraints, and ecosystem preferences.
 
-### When to Choose RT-DETR
-
-RT-DETR is a strong choice for:
+### RT-DETR Use Cases
 
 - **Transformer-Based Detection Research:** Projects exploring attention mechanisms and transformer architectures for end-to-end object detection without NMS.
 - **High-Accuracy Scenarios with Flexible Latency:** Applications where detection accuracy is the top priority and slightly higher inference latency is acceptable.
 - **Large Object Detection:** Scenes with primarily medium-to-large objects where the global attention mechanism of transformers provides a natural advantage.
 
-### When to Choose EfficientDet
-
-EfficientDet is recommended for:
+### EfficientDet Use Cases
 
 - **Google Cloud and TPU Pipelines:** TensorFlow-based systems on Google Cloud TPU infrastructure, where EfficientDet's reference implementation supports TPU training.
 - **Compound Scaling Research:** Academic benchmarking focused on studying the effects of balanced network depth, width, and resolution scaling.
