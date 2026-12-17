@@ -49,18 +49,18 @@ DAMO-YOLO relies on a MAE-NAS (Maximum Entropy Neural Architecture Search) backb
 
 When selecting an [object detection](https://docs.ultralytics.com/tasks/detect) model, balancing accuracy, speed, and computational footprint is critical.
 
-| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
-| YOLOv9t    | 640                         | 38.3                              | **11.19**                                    | 0.767                                               | **2.0**                  | **7.7**                 |
-| YOLOv9s    | 640                         | 46.8                              | 23.50                                        | 0.890                                               | 7.2                      | 26.7                    |
-| YOLOv9m    | 640                         | 51.4                              | 60.96                                        | 1.107                                               | 20.1                     | 76.8                    |
-| YOLOv9c    | 640                         | 53.0                              | 73.07                                        | 1.188                                               | 25.5                     | 102.8                   |
-| YOLOv9e    | 640                         | **55.6**                          | 174.56                                       | 2.459                                               | 58.1                     | 192.5                   |
-|            |                             |                                   |                                              |                                                     |                          |                         |
-| DAMO-YOLOt | 640                         | 42.0                              | 15.84                                        | **0.452**                                           | 8.5                      | 18.1                    |
-| DAMO-YOLOs | 640                         | 46.0                              | 27.06                                        | 0.616                                               | 16.3                     | 37.8                    |
-| DAMO-YOLOm | 640                         | 49.2                              | 39.82                                        | 0.937                                               | 28.2                     | 61.8                    |
-| DAMO-YOLOl | 640                         | 50.8                              | 59.50                                        | 1.301                                               | 42.1                     | 97.3                    |
+| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| YOLOv9t    | 640                         | 38.3                              | **11.19**                      | 0.767                          | **2.0**                  | **7.7**                 |
+| YOLOv9s    | 640                         | 46.8                              | 23.50                          | 0.890                          | 7.2                      | 26.7                    |
+| YOLOv9m    | 640                         | 51.4                              | 60.96                          | 1.107                          | 20.1                     | 76.8                    |
+| YOLOv9c    | 640                         | 53.0                              | 73.07                          | 1.188                          | 25.5                     | 102.8                   |
+| YOLOv9e    | 640                         | **55.6**                          | 174.56                         | 2.459                          | 58.1                     | 192.5                   |
+|            |                             |                                   |                                |                                |                          |                         |
+| DAMO-YOLOt | 640                         | 42.0                              | 15.84                          | **0.452**                      | 8.5                      | 18.1                    |
+| DAMO-YOLOs | 640                         | 46.0                              | 27.06                          | 0.616                          | 16.3                     | 37.8                    |
+| DAMO-YOLOm | 640                         | 49.2                              | 39.82                          | 0.937                          | 28.2                     | 61.8                    |
+| DAMO-YOLOl | 640                         | 50.8                              | 59.50                          | 1.301                          | 42.1                     | 97.3                    |
 
 Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 

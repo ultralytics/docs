@@ -55,18 +55,18 @@ However, because YOLOv6-3.0 is highly optimized for server-grade GPUs, its laten
 
 The following table highlights key performance metrics, directly comparing the different scale variants of both architectures.
 
-| Model       | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ----------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
-| PP-YOLOE+t  | 640                         | 39.9                              | 20.03                                        | 0.584                                               | 4.85                     | 19.15                   |
-| PP-YOLOE+s  | 640                         | 43.7                              | 17.00                                        | 0.537                                               | 7.93                     | 17.36                   |
-| PP-YOLOE+m  | 640                         | 49.8                              | 40.97                                        | 1.021                                               | 23.43                    | 49.91                   |
-| PP-YOLOE+l  | 640                         | 52.9                              | 68.45                                        | 1.470                                               | 52.2                     | 110.07                  |
-| PP-YOLOE+x  | 640                         | **54.7**                          | 132.92                                       | 2.183                                               | 98.42                    | 206.59                  |
-|             |                             |                                   |                                              |                                                     |                          |                         |
-| YOLOv6-3.0n | 640                         | 37.5                              | **6.94**                                     | **0.285**                                           | **4.7**                  | **11.4**                |
-| YOLOv6-3.0s | 640                         | 45.0                              | 24.38                                        | 0.466                                               | 18.5                     | 45.3                    |
-| YOLOv6-3.0m | 640                         | 50.0                              | 50.50                                        | 0.844                                               | 34.9                     | 85.8                    |
-| YOLOv6-3.0l | 640                         | 52.8                              | 88.72                                        | 1.565                                               | 59.6                     | 150.7                   |
+| Model       | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ----------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| PP-YOLOE+t  | 640                         | 39.9                              | 20.03                          | 0.584                          | 4.85                     | 19.15                   |
+| PP-YOLOE+s  | 640                         | 43.7                              | 17.00                          | 0.537                          | 7.93                     | 17.36                   |
+| PP-YOLOE+m  | 640                         | 49.8                              | 40.97                          | 1.021                          | 23.43                    | 49.91                   |
+| PP-YOLOE+l  | 640                         | 52.9                              | 68.45                          | 1.470                          | 52.2                     | 110.07                  |
+| PP-YOLOE+x  | 640                         | **54.7**                          | 132.92                         | 2.183                          | 98.42                    | 206.59                  |
+|             |                             |                                   |                                |                                |                          |                         |
+| YOLOv6-3.0n | 640                         | 37.5                              | **6.94**                       | **0.285**                      | **4.7**                  | **11.4**                |
+| YOLOv6-3.0s | 640                         | 45.0                              | 24.38                          | 0.466                          | 18.5                     | 45.3                    |
+| YOLOv6-3.0m | 640                         | 50.0                              | 50.50                          | 0.844                          | 34.9                     | 85.8                    |
+| YOLOv6-3.0l | 640                         | 52.8                              | 88.72                          | 1.565                          | 59.6                     | 150.7                   |
 
 Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 

@@ -12,7 +12,7 @@ For [edge AI](https://www.ultralytics.com/glossary/edge-ai), start with your dev
 
 ## Interactive Performance Benchmarks
 
-Each point represents one model size. Higher points have better [COCO](https://docs.ultralytics.com/datasets/detect/coco) mAP50–95. Points farther left take less time per image on an NVIDIA RTX PRO 6000 with TensorRT 11.5 FP16. Select model names in the legend to show or hide families. The chart adjusts to the visible models.
+Each point represents one model size. Higher points have better [COCO](https://docs.ultralytics.com/datasets/detect/coco) mAP50–95. Points farther left have lower GPU latency. The chart shows batch-one TensorRT 11.5 FP16 inference on an NVIDIA RTX PRO 6000 at each model’s listed resolution. The tables also report ONNX Runtime 1.32 FP32 latency on eight AMD EPYC 9655 CPU cores. Both timings exclude preprocessing and external NMS. Select model names in the legend to show or hide families. The chart adjusts to the visible models.
 
 <canvas id="modelComparisonChart" width="1024" height="400"></canvas>
 

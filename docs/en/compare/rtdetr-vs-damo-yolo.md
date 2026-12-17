@@ -33,17 +33,17 @@ DAMO-YOLO, on the other hand, remains rooted in the CNN-based YOLO lineage but i
 
 When evaluating models for deployment, [performance metrics](https://docs.ultralytics.com/guides/yolo-performance-metrics) such as mean Average Precision (mAP), inference speed, and parameter count are paramount. The table below compares the two model families.
 
-| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
-| RTDETRv2-s | 640                         | 48.1                              | 45.25                                        | 0.770                                               | 20                       | 60                      |
-| RTDETRv2-m | 640                         | 51.9                              | 69.75                                        | 1.065                                               | 36                       | 100                     |
-| RTDETRv2-l | 640                         | 53.4                              | 97.84                                        | 1.416                                               | 42                       | 136                     |
-| RTDETRv2-x | 640                         | **54.3**                          | 156.33                                       | 1.999                                               | 76                       | 259                     |
-|            |                             |                                   |                                              |                                                     |                          |                         |
-| DAMO-YOLOt | 640                         | 42.0                              | **15.84**                                    | **0.452**                                           | **8.5**                  | **18.1**                |
-| DAMO-YOLOs | 640                         | 46.0                              | 27.06                                        | 0.616                                               | 16.3                     | 37.8                    |
-| DAMO-YOLOm | 640                         | 49.2                              | 39.82                                        | 0.937                                               | 28.2                     | 61.8                    |
-| DAMO-YOLOl | 640                         | 50.8                              | 59.50                                        | 1.301                                               | 42.1                     | 97.3                    |
+| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| RTDETRv2-s | 640                         | 48.1                              | 45.25                          | 0.770                          | 20                       | 60                      |
+| RTDETRv2-m | 640                         | 51.9                              | 69.75                          | 1.065                          | 36                       | 100                     |
+| RTDETRv2-l | 640                         | 53.4                              | 97.84                          | 1.416                          | 42                       | 136                     |
+| RTDETRv2-x | 640                         | **54.3**                          | 156.33                         | 1.999                          | 76                       | 259                     |
+|            |                             |                                   |                                |                                |                          |                         |
+| DAMO-YOLOt | 640                         | 42.0                              | **15.84**                      | **0.452**                      | **8.5**                  | **18.1**                |
+| DAMO-YOLOs | 640                         | 46.0                              | 27.06                          | 0.616                          | 16.3                     | 37.8                    |
+| DAMO-YOLOm | 640                         | 49.2                              | 39.82                          | 0.937                          | 28.2                     | 61.8                    |
+| DAMO-YOLOl | 640                         | 50.8                              | 59.50                          | 1.301                          | 42.1                     | 97.3                    |
 
 Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 

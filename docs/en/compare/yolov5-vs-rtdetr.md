@@ -63,18 +63,18 @@ Despite its real-time capabilities, RTDETRv2 has notably higher **memory require
 
 The table below compares the performance metrics of both architectures. Values highlighted in **bold** represent the most efficient or highest performing metrics across the tested scales.
 
-| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
-| YOLOv5n    | 640                         | 28.0                              | **4.53**                                     | **0.266**                                           | **1.9**                  | **4.5**                 |
-| YOLOv5s    | 640                         | 37.4                              | 11.02                                        | 0.367                                               | 7.2                      | 16.5                    |
-| YOLOv5m    | 640                         | 45.4                              | 30.16                                        | 0.674                                               | 21.2                     | 49.0                    |
-| YOLOv5l    | 640                         | 49.0                              | 63.42                                        | 1.104                                               | 46.5                     | 109.1                   |
-| YOLOv5x    | 640                         | 50.7                              | 123.80                                       | 1.688                                               | 86.7                     | 205.7                   |
-|            |                             |                                   |                                              |                                                     |                          |                         |
-| RTDETRv2-s | 640                         | 48.1                              | 45.25                                        | 0.770                                               | 20                       | 60                      |
-| RTDETRv2-m | 640                         | 51.9                              | 69.75                                        | 1.065                                               | 36                       | 100                     |
-| RTDETRv2-l | 640                         | 53.4                              | 97.84                                        | 1.416                                               | 42                       | 136                     |
-| RTDETRv2-x | 640                         | **54.3**                          | 156.33                                       | 1.999                                               | 76                       | 259                     |
+| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| YOLOv5n    | 640                         | 28.0                              | **4.53**                       | **0.266**                      | **1.9**                  | **4.5**                 |
+| YOLOv5s    | 640                         | 37.4                              | 11.02                          | 0.367                          | 7.2                      | 16.5                    |
+| YOLOv5m    | 640                         | 45.4                              | 30.16                          | 0.674                          | 21.2                     | 49.0                    |
+| YOLOv5l    | 640                         | 49.0                              | 63.42                          | 1.104                          | 46.5                     | 109.1                   |
+| YOLOv5x    | 640                         | 50.7                              | 123.80                         | 1.688                          | 86.7                     | 205.7                   |
+|            |                             |                                   |                                |                                |                          |                         |
+| RTDETRv2-s | 640                         | 48.1                              | 45.25                          | 0.770                          | 20                       | 60                      |
+| RTDETRv2-m | 640                         | 51.9                              | 69.75                          | 1.065                          | 36                       | 100                     |
+| RTDETRv2-l | 640                         | 53.4                              | 97.84                          | 1.416                          | 42                       | 136                     |
+| RTDETRv2-x | 640                         | **54.3**                          | 156.33                         | 1.999                          | 76                       | 259                     |
 
 Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 

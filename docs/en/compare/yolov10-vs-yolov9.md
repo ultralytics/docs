@@ -63,20 +63,20 @@ Despite its high accuracy, YOLOv9 still relies on standard NMS post-processing. 
 
 The table below illustrates the core metrics for both models. Notice how YOLOv10 typically achieves lower latency via TensorRT, while YOLOv9 pushes the upper limits of accuracy in its largest configuration.
 
-| Model    | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| -------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
-| YOLOv10n | 640                         | 38.5                              | **9.08**                                     | **0.433**                                           | 2.3                      | **6.7**                 |
-| YOLOv10s | 640                         | 46.3                              | 17.32                                        | 0.575                                               | 7.2                      | 21.6                    |
-| YOLOv10m | 640                         | 51.1                              | 41.81                                        | 0.952                                               | 15.4                     | 59.1                    |
-| YOLOv10b | 640                         | 52.5                              | 64.40                                        | 1.089                                               | 19.1                     | 92.0                    |
-| YOLOv10l | 640                         | 53.2                              | 83.23                                        | 1.303                                               | 24.4                     | 120.3                   |
-| YOLOv10x | 640                         | 54.4                              | 119.55                                       | 1.705                                               | 29.5                     | 160.4                   |
-|          |                             |                                   |                                              |                                                     |                          |                         |
-| YOLOv9t  | 640                         | 38.3                              | 11.19                                        | 0.767                                               | **2.0**                  | 7.7                     |
-| YOLOv9s  | 640                         | 46.8                              | 23.50                                        | 0.890                                               | 7.2                      | 26.7                    |
-| YOLOv9m  | 640                         | 51.4                              | 60.96                                        | 1.107                                               | 20.1                     | 76.8                    |
-| YOLOv9c  | 640                         | 53.0                              | 73.07                                        | 1.188                                               | 25.5                     | 102.8                   |
-| YOLOv9e  | 640                         | **55.6**                          | 174.56                                       | 2.459                                               | 58.1                     | 192.5                   |
+| Model    | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| -------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| YOLOv10n | 640                         | 38.5                              | **9.08**                       | **0.433**                      | 2.3                      | **6.7**                 |
+| YOLOv10s | 640                         | 46.3                              | 17.32                          | 0.575                          | 7.2                      | 21.6                    |
+| YOLOv10m | 640                         | 51.1                              | 41.81                          | 0.952                          | 15.4                     | 59.1                    |
+| YOLOv10b | 640                         | 52.5                              | 64.40                          | 1.089                          | 19.1                     | 92.0                    |
+| YOLOv10l | 640                         | 53.2                              | 83.23                          | 1.303                          | 24.4                     | 120.3                   |
+| YOLOv10x | 640                         | 54.4                              | 119.55                         | 1.705                          | 29.5                     | 160.4                   |
+|          |                             |                                   |                                |                                |                          |                         |
+| YOLOv9t  | 640                         | 38.3                              | 11.19                          | 0.767                          | **2.0**                  | 7.7                     |
+| YOLOv9s  | 640                         | 46.8                              | 23.50                          | 0.890                          | 7.2                      | 26.7                    |
+| YOLOv9m  | 640                         | 51.4                              | 60.96                          | 1.107                          | 20.1                     | 76.8                    |
+| YOLOv9c  | 640                         | 53.0                              | 73.07                          | 1.188                          | 25.5                     | 102.8                   |
+| YOLOv9e  | 640                         | **55.6**                          | 174.56                         | 2.459                          | 58.1                     | 192.5                   |
 
 Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLOv10 uses its NMS-free head.
 

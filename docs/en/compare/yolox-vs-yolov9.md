@@ -61,20 +61,20 @@ YOLOv9 delivers high [model accuracy](https://docs.ultralytics.com/guides/yolo-p
 
 When comparing the raw computational metrics of these architectures, it is clear that YOLOv9 offers a more modern baseline, while YOLOX remains a lightweight option for legacy setups. Below is a detailed breakdown of their standard models.
 
-| Model     | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| --------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
-| YOLOXnano | 416                         | 25.8                              | **1.77**                                     | **0.292**                                           | **0.91**                 | **1.08**                |
-| YOLOXtiny | 416                         | 32.8                              | 5.16                                         | 0.346                                               | 5.06                     | 6.45                    |
-| YOLOXs    | 640                         | 40.5                              | 17.46                                        | 0.515                                               | 9.0                      | 26.8                    |
-| YOLOXm    | 640                         | 46.9                              | 43.78                                        | 0.848                                               | 25.3                     | 73.8                    |
-| YOLOXl    | 640                         | 49.7                              | 87.49                                        | 1.407                                               | 54.2                     | 155.6                   |
-| YOLOXx    | 640                         | 51.1                              | 164.15                                       | 2.074                                               | 99.1                     | 281.9                   |
-|           |                             |                                   |                                              |                                                     |                          |                         |
-| YOLOv9t   | 640                         | 38.3                              | 11.19                                        | 0.767                                               | 2.0                      | 7.7                     |
-| YOLOv9s   | 640                         | 46.8                              | 23.50                                        | 0.890                                               | 7.2                      | 26.7                    |
-| YOLOv9m   | 640                         | 51.4                              | 60.96                                        | 1.107                                               | 20.1                     | 76.8                    |
-| YOLOv9c   | 640                         | 53.0                              | 73.07                                        | 1.188                                               | 25.5                     | 102.8                   |
-| YOLOv9e   | 640                         | **55.6**                          | 174.56                                       | 2.459                                               | 58.1                     | 192.5                   |
+| Model     | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| --------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| YOLOXnano | 416                         | 25.8                              | **1.77**                       | **0.292**                      | **0.91**                 | **1.08**                |
+| YOLOXtiny | 416                         | 32.8                              | 5.16                           | 0.346                          | 5.06                     | 6.45                    |
+| YOLOXs    | 640                         | 40.5                              | 17.46                          | 0.515                          | 9.0                      | 26.8                    |
+| YOLOXm    | 640                         | 46.9                              | 43.78                          | 0.848                          | 25.3                     | 73.8                    |
+| YOLOXl    | 640                         | 49.7                              | 87.49                          | 1.407                          | 54.2                     | 155.6                   |
+| YOLOXx    | 640                         | 51.1                              | 164.15                         | 2.074                          | 99.1                     | 281.9                   |
+|           |                             |                                   |                                |                                |                          |                         |
+| YOLOv9t   | 640                         | 38.3                              | 11.19                          | 0.767                          | 2.0                      | 7.7                     |
+| YOLOv9s   | 640                         | 46.8                              | 23.50                          | 0.890                          | 7.2                      | 26.7                    |
+| YOLOv9m   | 640                         | 51.4                              | 60.96                          | 1.107                          | 20.1                     | 76.8                    |
+| YOLOv9c   | 640                         | 53.0                              | 73.07                          | 1.188                          | 25.5                     | 102.8                   |
+| YOLOv9e   | 640                         | **55.6**                          | 174.56                         | 2.459                          | 58.1                     | 192.5                   |
 
 Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 

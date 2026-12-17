@@ -56,19 +56,19 @@ A hallmark of YOLOv5 is its AutoAnchor algorithm, which dynamically checks and a
 
 Evaluating these models requires looking at the trade-off between mean Average Precision (mAP) and latency. The following table shows the metrics across different model sizes.
 
-| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
-| PP-YOLOE+t | 640                         | 39.9                              | 20.03                                        | 0.584                                               | 4.85                     | 19.15                   |
-| PP-YOLOE+s | 640                         | 43.7                              | 17.00                                        | 0.537                                               | 7.93                     | 17.36                   |
-| PP-YOLOE+m | 640                         | 49.8                              | 40.97                                        | 1.021                                               | 23.43                    | 49.91                   |
-| PP-YOLOE+l | 640                         | 52.9                              | 68.45                                        | 1.470                                               | 52.2                     | 110.07                  |
-| PP-YOLOE+x | 640                         | **54.7**                          | 132.92                                       | 2.183                                               | 98.42                    | 206.59                  |
-|            |                             |                                   |                                              |                                                     |                          |                         |
-| YOLOv5n    | 640                         | 28.0                              | **4.53**                                     | **0.266**                                           | **1.9**                  | **4.5**                 |
-| YOLOv5s    | 640                         | 37.4                              | 11.02                                        | 0.367                                               | 7.2                      | 16.5                    |
-| YOLOv5m    | 640                         | 45.4                              | 30.16                                        | 0.674                                               | 21.2                     | 49.0                    |
-| YOLOv5l    | 640                         | 49.0                              | 63.42                                        | 1.104                                               | 46.5                     | 109.1                   |
-| YOLOv5x    | 640                         | 50.7                              | 123.80                                       | 1.688                                               | 86.7                     | 205.7                   |
+| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| PP-YOLOE+t | 640                         | 39.9                              | 20.03                          | 0.584                          | 4.85                     | 19.15                   |
+| PP-YOLOE+s | 640                         | 43.7                              | 17.00                          | 0.537                          | 7.93                     | 17.36                   |
+| PP-YOLOE+m | 640                         | 49.8                              | 40.97                          | 1.021                          | 23.43                    | 49.91                   |
+| PP-YOLOE+l | 640                         | 52.9                              | 68.45                          | 1.470                          | 52.2                     | 110.07                  |
+| PP-YOLOE+x | 640                         | **54.7**                          | 132.92                         | 2.183                          | 98.42                    | 206.59                  |
+|            |                             |                                   |                                |                                |                          |                         |
+| YOLOv5n    | 640                         | 28.0                              | **4.53**                       | **0.266**                      | **1.9**                  | **4.5**                 |
+| YOLOv5s    | 640                         | 37.4                              | 11.02                          | 0.367                          | 7.2                      | 16.5                    |
+| YOLOv5m    | 640                         | 45.4                              | 30.16                          | 0.674                          | 21.2                     | 49.0                    |
+| YOLOv5l    | 640                         | 49.0                              | 63.42                          | 1.104                          | 46.5                     | 109.1                   |
+| YOLOv5x    | 640                         | 50.7                              | 123.80                         | 1.688                          | 86.7                     | 205.7                   |
 
 Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 

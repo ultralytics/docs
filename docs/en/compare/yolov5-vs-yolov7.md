@@ -58,16 +58,16 @@ YOLOv7 is also known for its "trainable bag-of-freebies," particularly its re-pa
 
 When evaluating these models, the **Performance Balance** between speed, accuracy, and computational cost is key. Below is a detailed comparison of their performance metrics based on the MS COCO val2017 dataset.
 
-| Model   | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
-| YOLOv5n | 640                         | 28.0                              | **4.53**                                     | **0.266**                                           | **1.9**                  | **4.5**                 |
-| YOLOv5s | 640                         | 37.4                              | 11.02                                        | 0.367                                               | 7.2                      | 16.5                    |
-| YOLOv5m | 640                         | 45.4                              | 30.16                                        | 0.674                                               | 21.2                     | 49.0                    |
-| YOLOv5l | 640                         | 49.0                              | 63.42                                        | 1.104                                               | 46.5                     | 109.1                   |
-| YOLOv5x | 640                         | 50.7                              | 123.80                                       | 1.688                                               | 86.7                     | 205.7                   |
-|         |                             |                                   |                                              |                                                     |                          |                         |
-| YOLOv7l | 640                         | 51.4                              | 69.16                                        | 1.074                                               | 36.9                     | 104.7                   |
-| YOLOv7x | 640                         | **53.1**                          | 125.26                                       | 1.610                                               | 71.3                     | 189.9                   |
+| Model   | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| YOLOv5n | 640                         | 28.0                              | **4.53**                       | **0.266**                      | **1.9**                  | **4.5**                 |
+| YOLOv5s | 640                         | 37.4                              | 11.02                          | 0.367                          | 7.2                      | 16.5                    |
+| YOLOv5m | 640                         | 45.4                              | 30.16                          | 0.674                          | 21.2                     | 49.0                    |
+| YOLOv5l | 640                         | 49.0                              | 63.42                          | 1.104                          | 46.5                     | 109.1                   |
+| YOLOv5x | 640                         | 50.7                              | 123.80                         | 1.688                          | 86.7                     | 205.7                   |
+|         |                             |                                   |                                |                                |                          |                         |
+| YOLOv7l | 640                         | 51.4                              | 69.16                          | 1.074                          | 36.9                     | 104.7                   |
+| YOLOv7x | 640                         | **53.1**                          | 125.26                         | 1.610                          | 71.3                     | 189.9                   |
 
 Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 

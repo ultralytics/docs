@@ -53,15 +53,15 @@ Additionally, YOLOv6-3.0 utilizes an Anchor-Aided Training (AAT) strategy. This 
 
 When evaluating models for production, balancing accuracy (mAP) with inference speed and computational overhead (FLOPs) is critical. Below is a detailed comparison of standard variants of both models.
 
-| Model       | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ----------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
-| YOLOv7l     | 640                         | 51.4                              | 69.16                                        | 1.074                                               | 36.9                     | 104.7                   |
-| YOLOv7x     | 640                         | **53.1**                          | 125.26                                       | 1.610                                               | 71.3                     | 189.9                   |
-|             |                             |                                   |                                              |                                                     |                          |                         |
-| YOLOv6-3.0n | 640                         | 37.5                              | **6.94**                                     | **0.285**                                           | **4.7**                  | **11.4**                |
-| YOLOv6-3.0s | 640                         | 45.0                              | 24.38                                        | 0.466                                               | 18.5                     | 45.3                    |
-| YOLOv6-3.0m | 640                         | 50.0                              | 50.50                                        | 0.844                                               | 34.9                     | 85.8                    |
-| YOLOv6-3.0l | 640                         | 52.8                              | 88.72                                        | 1.565                                               | 59.6                     | 150.7                   |
+| Model       | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ----------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| YOLOv7l     | 640                         | 51.4                              | 69.16                          | 1.074                          | 36.9                     | 104.7                   |
+| YOLOv7x     | 640                         | **53.1**                          | 125.26                         | 1.610                          | 71.3                     | 189.9                   |
+|             |                             |                                   |                                |                                |                          |                         |
+| YOLOv6-3.0n | 640                         | 37.5                              | **6.94**                       | **0.285**                      | **4.7**                  | **11.4**                |
+| YOLOv6-3.0s | 640                         | 45.0                              | 24.38                          | 0.466                          | 18.5                     | 45.3                    |
+| YOLOv6-3.0m | 640                         | 50.0                              | 50.50                          | 0.844                          | 34.9                     | 85.8                    |
+| YOLOv6-3.0l | 640                         | 52.8                              | 88.72                          | 1.565                          | 59.6                     | 150.7                   |
 
 Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 

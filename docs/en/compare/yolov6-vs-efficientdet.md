@@ -55,21 +55,21 @@ EfficientDet is highly parameter-efficient. It achieves strong [mean Average Pre
 
 The table below contrasts the technical specifications of YOLOv6-3.0 and EfficientDet across various metrics. Note how YOLOv6-3.0 leads in GPU speed, while EfficientDet scales up to higher mAP at the cost of significant latency.
 
-| Model           | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| --------------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
-| YOLOv6-3.0n     | 640                         | 37.5                              | **6.94**                                     | **0.285**                                           | 4.7                      | 11.4                    |
-| YOLOv6-3.0s     | 640                         | 45.0                              | 24.38                                        | 0.466                                               | 18.5                     | 45.3                    |
-| YOLOv6-3.0m     | 640                         | 50.0                              | 50.50                                        | 0.844                                               | 34.9                     | 85.8                    |
-| YOLOv6-3.0l     | 640                         | 52.8                              | 88.72                                        | 1.565                                               | 59.6                     | 150.7                   |
-|                 |                             |                                   |                                              |                                                     |                          |                         |
-| EfficientDet-d0 | 512                         | 34.6                              | 10.12                                        | 0.798                                               | **3.9**                  | **2.54**                |
-| EfficientDet-d1 | 640                         | 40.5                              | 21.12                                        | 1.199                                               | 6.6                      | 6.1                     |
-| EfficientDet-d2 | 768                         | 43.0                              | 37.26                                        | 1.572                                               | 8.1                      | 11.0                    |
-| EfficientDet-d3 | 896                         | 47.5                              | 100.29                                       | 2.527                                               | 12.0                     | 24.9                    |
-| EfficientDet-d4 | 1024                        | 49.7                              | 206.78                                       | 3.882                                               | 20.7                     | 55.2                    |
-| EfficientDet-d5 | 1280                        | 51.5                              | 575.62                                       | 7.503                                               | 33.7                     | 130.0                   |
-| EfficientDet-d6 | 1280                        | 52.6                              | 912.38                                       | 11.694                                              | 51.9                     | 226.0                   |
-| EfficientDet-d7 | 1536                        | **53.7**                          | 1400.23                                      | 15.770                                              | 51.9                     | 325.0                   |
+| Model           | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| --------------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| YOLOv6-3.0n     | 640                         | 37.5                              | **6.94**                       | **0.285**                      | 4.7                      | 11.4                    |
+| YOLOv6-3.0s     | 640                         | 45.0                              | 24.38                          | 0.466                          | 18.5                     | 45.3                    |
+| YOLOv6-3.0m     | 640                         | 50.0                              | 50.50                          | 0.844                          | 34.9                     | 85.8                    |
+| YOLOv6-3.0l     | 640                         | 52.8                              | 88.72                          | 1.565                          | 59.6                     | 150.7                   |
+|                 |                             |                                   |                                |                                |                          |                         |
+| EfficientDet-d0 | 512                         | 34.6                              | 10.12                          | 0.798                          | **3.9**                  | **2.54**                |
+| EfficientDet-d1 | 640                         | 40.5                              | 21.12                          | 1.199                          | 6.6                      | 6.1                     |
+| EfficientDet-d2 | 768                         | 43.0                              | 37.26                          | 1.572                          | 8.1                      | 11.0                    |
+| EfficientDet-d3 | 896                         | 47.5                              | 100.29                         | 2.527                          | 12.0                     | 24.9                    |
+| EfficientDet-d4 | 1024                        | 49.7                              | 206.78                         | 3.882                          | 20.7                     | 55.2                    |
+| EfficientDet-d5 | 1280                        | 51.5                              | 575.62                         | 7.503                          | 33.7                     | 130.0                   |
+| EfficientDet-d6 | 1280                        | 52.6                              | 912.38                         | 11.694                         | 51.9                     | 226.0                   |
+| EfficientDet-d7 | 1536                        | **53.7**                          | 1400.23                        | 15.770                         | 51.9                     | 325.0                   |
 
 Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 

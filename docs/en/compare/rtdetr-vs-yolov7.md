@@ -57,15 +57,15 @@ Despite these advantages, YOLOv7 still relies on NMS for post-processing. In env
 
 The table below compares mean Average Precision ([mAP](https://www.ultralytics.com/glossary/mean-average-precision-map)), parameter count, and inference speed on the COCO validation set.
 
-| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
-| RTDETRv2-s | 640                         | 48.1                              | 45.25                                        | 0.770                                               | 20                       | 60                      |
-| RTDETRv2-m | 640                         | 51.9                              | 69.75                                        | 1.065                                               | 36                       | 100                     |
-| RTDETRv2-l | 640                         | **53.4**                          | 97.84                                        | 1.416                                               | 42                       | 136                     |
-| RTDETRv2-x | 640                         | **54.3**                          | 156.33                                       | 1.999                                               | 76                       | 259                     |
-|            |                             |                                   |                                              |                                                     |                          |                         |
-| YOLOv7l    | 640                         | 51.4                              | **69.16**                                    | **1.074**                                           | **36.9**                 | **104.7**               |
-| YOLOv7x    | 640                         | 53.1                              | **125.26**                                   | **1.610**                                           | **71.3**                 | **189.9**               |
+| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| RTDETRv2-s | 640                         | 48.1                              | 45.25                          | 0.770                          | 20                       | 60                      |
+| RTDETRv2-m | 640                         | 51.9                              | 69.75                          | 1.065                          | 36                       | 100                     |
+| RTDETRv2-l | 640                         | **53.4**                          | 97.84                          | 1.416                          | 42                       | 136                     |
+| RTDETRv2-x | 640                         | **54.3**                          | 156.33                         | 1.999                          | 76                       | 259                     |
+|            |                             |                                   |                                |                                |                          |                         |
+| YOLOv7l    | 640                         | 51.4                              | **69.16**                      | **1.074**                      | **36.9**                 | **104.7**               |
+| YOLOv7x    | 640                         | 53.1                              | **125.26**                     | **1.610**                      | **71.3**                 | **189.9**               |
 
 Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 

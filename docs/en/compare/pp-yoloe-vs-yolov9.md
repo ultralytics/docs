@@ -51,19 +51,19 @@ YOLOv9's main contribution is Programmable Gradient Information (PGI), which mit
 
 When analyzing raw performance, YOLOv9 demonstrates strong parameter efficiency. It achieves comparable or better accuracy while requiring fewer parameters and FLOPs, translating to lower VRAM requirements during [model training](https://docs.ultralytics.com/modes/train).
 
-| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
-| PP-YOLOE+t | 640                         | 39.9                              | 20.03                                        | 0.584                                               | 4.85                     | 19.15                   |
-| PP-YOLOE+s | 640                         | 43.7                              | 17.00                                        | **0.537**                                           | 7.93                     | 17.36                   |
-| PP-YOLOE+m | 640                         | 49.8                              | 40.97                                        | 1.021                                               | 23.43                    | 49.91                   |
-| PP-YOLOE+l | 640                         | 52.9                              | 68.45                                        | 1.470                                               | 52.2                     | 110.07                  |
-| PP-YOLOE+x | 640                         | 54.7                              | 132.92                                       | 2.183                                               | 98.42                    | 206.59                  |
-|            |                             |                                   |                                              |                                                     |                          |                         |
-| YOLOv9t    | 640                         | 38.3                              | **11.19**                                    | 0.767                                               | **2.0**                  | **7.7**                 |
-| YOLOv9s    | 640                         | 46.8                              | 23.50                                        | 0.890                                               | 7.2                      | 26.7                    |
-| YOLOv9m    | 640                         | 51.4                              | 60.96                                        | 1.107                                               | 20.1                     | 76.8                    |
-| YOLOv9c    | 640                         | 53.0                              | 73.07                                        | 1.188                                               | 25.5                     | 102.8                   |
-| YOLOv9e    | 640                         | **55.6**                          | 174.56                                       | 2.459                                               | 58.1                     | 192.5                   |
+| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| PP-YOLOE+t | 640                         | 39.9                              | 20.03                          | 0.584                          | 4.85                     | 19.15                   |
+| PP-YOLOE+s | 640                         | 43.7                              | 17.00                          | **0.537**                      | 7.93                     | 17.36                   |
+| PP-YOLOE+m | 640                         | 49.8                              | 40.97                          | 1.021                          | 23.43                    | 49.91                   |
+| PP-YOLOE+l | 640                         | 52.9                              | 68.45                          | 1.470                          | 52.2                     | 110.07                  |
+| PP-YOLOE+x | 640                         | 54.7                              | 132.92                         | 2.183                          | 98.42                    | 206.59                  |
+|            |                             |                                   |                                |                                |                          |                         |
+| YOLOv9t    | 640                         | 38.3                              | **11.19**                      | 0.767                          | **2.0**                  | **7.7**                 |
+| YOLOv9s    | 640                         | 46.8                              | 23.50                          | 0.890                          | 7.2                      | 26.7                    |
+| YOLOv9m    | 640                         | 51.4                              | 60.96                          | 1.107                          | 20.1                     | 76.8                    |
+| YOLOv9c    | 640                         | 53.0                              | 73.07                          | 1.188                          | 25.5                     | 102.8                   |
+| YOLOv9e    | 640                         | **55.6**                          | 174.56                         | 2.459                          | 58.1                     | 192.5                   |
 
 Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 

@@ -49,19 +49,19 @@ However, transformers are resource-intensive. Training RTDETRv2 typically demand
 
 To objectively evaluate these architectures, we examine their performance on the [COCO dataset](https://docs.ultralytics.com/datasets/detect/coco). The table below illustrates the trade-offs between accuracy ([mAP](https://www.ultralytics.com/glossary/mean-average-precision-map)), parameter count, and computational complexity.
 
-| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
-| YOLOXnano  | 416                         | 25.8                              | **1.77**                                     | **0.292**                                           | **0.91**                 | **1.08**                |
-| YOLOXtiny  | 416                         | 32.8                              | 5.16                                         | 0.346                                               | 5.06                     | 6.45                    |
-| YOLOXs     | 640                         | 40.5                              | 17.46                                        | 0.515                                               | 9.0                      | 26.8                    |
-| YOLOXm     | 640                         | 46.9                              | 43.78                                        | 0.848                                               | 25.3                     | 73.8                    |
-| YOLOXl     | 640                         | 49.7                              | 87.49                                        | 1.407                                               | 54.2                     | 155.6                   |
-| YOLOXx     | 640                         | 51.1                              | 164.15                                       | 2.074                                               | 99.1                     | 281.9                   |
-|            |                             |                                   |                                              |                                                     |                          |                         |
-| RTDETRv2-s | 640                         | 48.1                              | 45.25                                        | 0.770                                               | 20                       | 60                      |
-| RTDETRv2-m | 640                         | 51.9                              | 69.75                                        | 1.065                                               | 36                       | 100                     |
-| RTDETRv2-l | 640                         | 53.4                              | 97.84                                        | 1.416                                               | 42                       | 136                     |
-| RTDETRv2-x | 640                         | **54.3**                          | 156.33                                       | 1.999                                               | 76                       | 259                     |
+| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| YOLOXnano  | 416                         | 25.8                              | **1.77**                       | **0.292**                      | **0.91**                 | **1.08**                |
+| YOLOXtiny  | 416                         | 32.8                              | 5.16                           | 0.346                          | 5.06                     | 6.45                    |
+| YOLOXs     | 640                         | 40.5                              | 17.46                          | 0.515                          | 9.0                      | 26.8                    |
+| YOLOXm     | 640                         | 46.9                              | 43.78                          | 0.848                          | 25.3                     | 73.8                    |
+| YOLOXl     | 640                         | 49.7                              | 87.49                          | 1.407                          | 54.2                     | 155.6                   |
+| YOLOXx     | 640                         | 51.1                              | 164.15                         | 2.074                          | 99.1                     | 281.9                   |
+|            |                             |                                   |                                |                                |                          |                         |
+| RTDETRv2-s | 640                         | 48.1                              | 45.25                          | 0.770                          | 20                       | 60                      |
+| RTDETRv2-m | 640                         | 51.9                              | 69.75                          | 1.065                          | 36                       | 100                     |
+| RTDETRv2-l | 640                         | 53.4                              | 97.84                          | 1.416                          | 42                       | 136                     |
+| RTDETRv2-x | 640                         | **54.3**                          | 156.33                         | 1.999                          | 76                       | 259                     |
 
 Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 

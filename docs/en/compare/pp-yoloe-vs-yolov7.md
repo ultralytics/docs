@@ -57,16 +57,16 @@ YOLOv7 took a different approach by introducing the Extended Efficient Layer Agg
 
 When balancing speed, parameters, and accuracy (mAP), each model leads in different areas depending on the specific variant and target hardware. The table below compares their metrics.
 
-| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
-| PP-YOLOE+t | 640                         | 39.9                              | 20.03                                        | 0.584                                               | **4.85**                 | 19.15                   |
-| PP-YOLOE+s | 640                         | 43.7                              | **17.00**                                    | **0.537**                                           | 7.93                     | **17.36**               |
-| PP-YOLOE+m | 640                         | 49.8                              | 40.97                                        | 1.021                                               | 23.43                    | 49.91                   |
-| PP-YOLOE+l | 640                         | 52.9                              | 68.45                                        | 1.470                                               | 52.2                     | 110.07                  |
-| PP-YOLOE+x | 640                         | **54.7**                          | 132.92                                       | 2.183                                               | 98.42                    | 206.59                  |
-|            |                             |                                   |                                              |                                                     |                          |                         |
-| YOLOv7l    | 640                         | 51.4                              | 69.16                                        | 1.074                                               | 36.9                     | 104.7                   |
-| YOLOv7x    | 640                         | 53.1                              | 125.26                                       | 1.610                                               | 71.3                     | 189.9                   |
+| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| PP-YOLOE+t | 640                         | 39.9                              | 20.03                          | 0.584                          | **4.85**                 | 19.15                   |
+| PP-YOLOE+s | 640                         | 43.7                              | **17.00**                      | **0.537**                      | 7.93                     | **17.36**               |
+| PP-YOLOE+m | 640                         | 49.8                              | 40.97                          | 1.021                          | 23.43                    | 49.91                   |
+| PP-YOLOE+l | 640                         | 52.9                              | 68.45                          | 1.470                          | 52.2                     | 110.07                  |
+| PP-YOLOE+x | 640                         | **54.7**                          | 132.92                         | 2.183                          | 98.42                    | 206.59                  |
+|            |                             |                                   |                                |                                |                          |                         |
+| YOLOv7l    | 640                         | 51.4                              | 69.16                          | 1.074                          | 36.9                     | 104.7                   |
+| YOLOv7x    | 640                         | 53.1                              | 125.26                         | 1.610                          | 71.3                     | 189.9                   |
 
 Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 

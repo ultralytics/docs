@@ -48,17 +48,17 @@ DAMO-YOLO stands out with its RepGFPN (Reparameterized Generalized Feature Pyram
 
 When evaluating object detection models, the balance between [mean average precision (mAP)](https://www.ultralytics.com/glossary/mean-average-precision-map) and inference speed is critical. Below is a detailed comparison of YOLOv6-3.0 and DAMO-YOLO across different model scales.
 
-| Model       | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ----------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
-| YOLOv6-3.0n | 640                         | 37.5                              | **6.94**                                     | **0.285**                                           | **4.7**                  | **11.4**                |
-| YOLOv6-3.0s | 640                         | 45.0                              | 24.38                                        | 0.466                                               | 18.5                     | 45.3                    |
-| YOLOv6-3.0m | 640                         | 50.0                              | 50.50                                        | 0.844                                               | 34.9                     | 85.8                    |
-| YOLOv6-3.0l | 640                         | **52.8**                          | 88.72                                        | 1.565                                               | 59.6                     | 150.7                   |
-|             |                             |                                   |                                              |                                                     |                          |                         |
-| DAMO-YOLOt  | 640                         | 42.0                              | 15.84                                        | 0.452                                               | 8.5                      | 18.1                    |
-| DAMO-YOLOs  | 640                         | 46.0                              | 27.06                                        | 0.616                                               | 16.3                     | 37.8                    |
-| DAMO-YOLOm  | 640                         | 49.2                              | 39.82                                        | 0.937                                               | 28.2                     | 61.8                    |
-| DAMO-YOLOl  | 640                         | 50.8                              | 59.50                                        | 1.301                                               | 42.1                     | 97.3                    |
+| Model       | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ----------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| YOLOv6-3.0n | 640                         | 37.5                              | **6.94**                       | **0.285**                      | **4.7**                  | **11.4**                |
+| YOLOv6-3.0s | 640                         | 45.0                              | 24.38                          | 0.466                          | 18.5                     | 45.3                    |
+| YOLOv6-3.0m | 640                         | 50.0                              | 50.50                          | 0.844                          | 34.9                     | 85.8                    |
+| YOLOv6-3.0l | 640                         | **52.8**                          | 88.72                          | 1.565                          | 59.6                     | 150.7                   |
+|             |                             |                                   |                                |                                |                          |                         |
+| DAMO-YOLOt  | 640                         | 42.0                              | 15.84                          | 0.452                          | 8.5                      | 18.1                    |
+| DAMO-YOLOs  | 640                         | 46.0                              | 27.06                          | 0.616                          | 16.3                     | 37.8                    |
+| DAMO-YOLOm  | 640                         | 49.2                              | 39.82                          | 0.937                          | 28.2                     | 61.8                    |
+| DAMO-YOLOl  | 640                         | 50.8                              | 59.50                          | 1.301                          | 42.1                     | 97.3                    |
 
 Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 

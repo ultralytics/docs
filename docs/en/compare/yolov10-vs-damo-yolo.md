@@ -80,19 +80,19 @@ The architecture also uses an **Efficient RepGFPN** neck. This feature pyramid n
 
 When evaluating object detection architectures, finding the right trade-off between inference speed, parameter efficiency, and detection accuracy is essential. The table below compares the performance of YOLOv10 and DAMO-YOLO across their respective model sizes.
 
-| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
-| YOLOv10n   | 640                         | 38.5                              | **9.08**                                     | **0.433**                                           | **2.3**                  | **6.7**                 |
-| YOLOv10s   | 640                         | 46.3                              | 17.32                                        | 0.575                                               | 7.2                      | 21.6                    |
-| YOLOv10m   | 640                         | 51.1                              | 41.81                                        | 0.952                                               | 15.4                     | 59.1                    |
-| YOLOv10b   | 640                         | 52.5                              | 64.40                                        | 1.089                                               | 19.1                     | 92.0                    |
-| YOLOv10l   | 640                         | 53.2                              | 83.23                                        | 1.303                                               | 24.4                     | 120.3                   |
-| YOLOv10x   | 640                         | **54.4**                          | 119.55                                       | 1.705                                               | 29.5                     | 160.4                   |
-|            |                             |                                   |                                              |                                                     |                          |                         |
-| DAMO-YOLOt | 640                         | 42.0                              | 15.84                                        | 0.452                                               | 8.5                      | 18.1                    |
-| DAMO-YOLOs | 640                         | 46.0                              | 27.06                                        | 0.616                                               | 16.3                     | 37.8                    |
-| DAMO-YOLOm | 640                         | 49.2                              | 39.82                                        | 0.937                                               | 28.2                     | 61.8                    |
-| DAMO-YOLOl | 640                         | 50.8                              | 59.50                                        | 1.301                                               | 42.1                     | 97.3                    |
+| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| YOLOv10n   | 640                         | 38.5                              | **9.08**                       | **0.433**                      | **2.3**                  | **6.7**                 |
+| YOLOv10s   | 640                         | 46.3                              | 17.32                          | 0.575                          | 7.2                      | 21.6                    |
+| YOLOv10m   | 640                         | 51.1                              | 41.81                          | 0.952                          | 15.4                     | 59.1                    |
+| YOLOv10b   | 640                         | 52.5                              | 64.40                          | 1.089                          | 19.1                     | 92.0                    |
+| YOLOv10l   | 640                         | 53.2                              | 83.23                          | 1.303                          | 24.4                     | 120.3                   |
+| YOLOv10x   | 640                         | **54.4**                          | 119.55                         | 1.705                          | 29.5                     | 160.4                   |
+|            |                             |                                   |                                |                                |                          |                         |
+| DAMO-YOLOt | 640                         | 42.0                              | 15.84                          | 0.452                          | 8.5                      | 18.1                    |
+| DAMO-YOLOs | 640                         | 46.0                              | 27.06                          | 0.616                          | 16.3                     | 37.8                    |
+| DAMO-YOLOm | 640                         | 49.2                              | 39.82                          | 0.937                          | 28.2                     | 61.8                    |
+| DAMO-YOLOl | 640                         | 50.8                              | 59.50                          | 1.301                          | 42.1                     | 97.3                    |
 
 Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLOv10 uses its NMS-free head.
 
