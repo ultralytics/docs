@@ -1,7 +1,7 @@
 ---
 title: RTDETRv2 vs EfficientDet Comparison
 comments: true
-description: "RTDETRv2 vs EfficientDet: compare an NMS-free real-time detection transformer with BiFPN compound scaling on COCO mAP, T4 latency, and model size."
+description: "RTDETRv2 vs EfficientDet: compare an NMS-free real-time detection transformer with BiFPN compound scaling on COCO mAP, RTX PRO 6000 latency, and model size."
 keywords: RTDETRv2, EfficientDet, object detection, model comparison, Vision Transformer, BiFPN, computer vision, real-time detection, efficient models, Ultralytics
 ---
 
@@ -57,23 +57,25 @@ EfficientDet is an older architecture that relies heavily on anchor boxes and th
 
 Understanding the exact trade-offs between these models requires analyzing their throughput and parameter efficiency. The table below outlines how the modern RTDETRv2 series compares against the scalable EfficientDet family.
 
-| Model           | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| --------------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| RTDETRv2-s      | 640                         | 48.1                              | -                                    | 5.03                                      | 20                       | 60                      |
-| RTDETRv2-m      | 640                         | 51.9                              | -                                    | 7.51                                      | 36                       | 100                     |
-| RTDETRv2-l      | 640                         | 53.4                              | -                                    | 9.76                                      | 42                       | 136                     |
-| RTDETRv2-x      | 640                         | **54.3**                          | -                                    | 15.03                                     | 76                       | 259                     |
-|                 |                             |                                   |                                      |                                           |                          |                         |
-| EfficientDet-d0 | 512                         | 34.6                              | -                                    | **3.92**                                  | **3.9**                  | **2.54**                |
-| EfficientDet-d1 | 640                         | 40.5                              | -                                    | 7.31                                      | 6.6                      | 6.1                     |
-| EfficientDet-d2 | 768                         | 43.0                              | -                                    | 10.92                                     | 8.1                      | 11.0                    |
-| EfficientDet-d3 | 896                         | 47.5                              | -                                    | 19.59                                     | 12.0                     | 24.9                    |
-| EfficientDet-d4 | 1024                        | 49.7                              | -                                    | 33.55                                     | 20.7                     | 55.2                    |
-| EfficientDet-d5 | 1280                        | 51.5                              | -                                    | 67.86                                     | 33.7                     | 130.0                   |
-| EfficientDet-d6 | 1280                        | 52.6                              | -                                    | 89.29                                     | 51.9                     | 226.0                   |
-| EfficientDet-d7 | 1536                        | 53.7                              | -                                    | 128.07                                    | 51.9                     | 325.0                   |
+| Model           | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| --------------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| RTDETRv2-s      | 640                         | 48.1                              | 45.25                          | **0.770**                      | 20                       | 60                      |
+| RTDETRv2-m      | 640                         | 51.9                              | 69.75                          | 1.065                          | 36                       | 100                     |
+| RTDETRv2-l      | 640                         | 53.4                              | 97.84                          | 1.416                          | 42                       | 136                     |
+| RTDETRv2-x      | 640                         | **54.3**                          | 156.33                         | 1.999                          | 76                       | 259                     |
+|                 |                             |                                   |                                |                                |                          |                         |
+| EfficientDet-d0 | 512                         | 34.6                              | **10.12**                      | 0.798                          | **3.9**                  | **2.54**                |
+| EfficientDet-d1 | 640                         | 40.5                              | 21.12                          | 1.199                          | 6.6                      | 6.1                     |
+| EfficientDet-d2 | 768                         | 43.0                              | 37.26                          | 1.572                          | 8.1                      | 11.0                    |
+| EfficientDet-d3 | 896                         | 47.5                              | 100.29                         | 2.527                          | 12.0                     | 24.9                    |
+| EfficientDet-d4 | 1024                        | 49.7                              | 206.78                         | 3.882                          | 20.7                     | 55.2                    |
+| EfficientDet-d5 | 1280                        | 51.5                              | 575.62                         | 7.503                          | 33.7                     | 130.0                   |
+| EfficientDet-d6 | 1280                        | 52.6                              | 912.38                         | 11.694                         | 51.9                     | 226.0                   |
+| EfficientDet-d7 | 1536                        | 53.7                              | 1400.23                        | 15.770                         | 51.9                     | 325.0                   |
 
-As seen above, RTDETRv2 matches or exceeds the [mean Average Precision (mAP)](https://www.ultralytics.com/glossary/mean-average-precision-map) of similarly sized EfficientDet models while running far faster on GPU (for example, 53.4 mAP at 9.76 ms for RTDETRv2-l versus 52.6 mAP at 89.29 ms for EfficientDet-d6), using its transformer architecture to boost accuracy.
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+
+RTDETRv2-l reaches 53.4 mAP at 1.416 ms per image on the RTX PRO 6000. EfficientDet-d6 reaches 52.6 mAP at 11.694 ms per image.
 
 ## Use Cases and Recommendations
 
@@ -96,7 +98,7 @@ Choosing between RT-DETR and EfficientDet depends on your specific project requi
 For most new projects, [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26n's up to 43% faster CPU inference than YOLO11n provides a clear advantage.
+- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL significantly boost accuracy on tiny objects.
 
 ## The Ultralytics Alternative
@@ -107,7 +109,7 @@ If you are exploring modern detection options, the newly released Ultralytics YO
 
 !!! tip "Why Choose YOLO26?"
 
-    YOLO26 implements an optional [End-to-End NMS-Free Design](https://docs.ultralytics.com/guides/end2end-detection) (`nms=False`), bringing the deployment simplicity of RTDETRv2 to the efficient YOLO architecture. It also introduces the **MuSGD Optimizer**, inspired by LLM training techniques, for better training stability. With **DFL Removal** (Distribution Focal Loss removed for simplified export and better edge and low-power device compatibility), YOLO26n delivers up to **43% faster CPU inference** than YOLO11n, making it a strong choice for [edge computing](https://www.ultralytics.com/glossary/edge-computing) over heavier models. **ProgLoss + STAL** (Progressive Loss and small-target-aware label assignment) also delivers notable improvements in small-object recognition, critical for IoT, robotics, and aerial imagery.
+    YOLO26 implements an optional [End-to-End NMS-Free Design](https://docs.ultralytics.com/guides/end2end-detection) (`nms=False`), bringing the deployment simplicity of RTDETRv2 to the efficient YOLO architecture. It also introduces the **MuSGD Optimizer**, inspired by LLM training techniques, for better training stability. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms). **ProgLoss + STAL** (Progressive Loss and small-target-aware label assignment) also delivers notable improvements in small-object recognition, critical for IoT, robotics, and aerial imagery.
 
 The [Ultralytics Python package](https://docs.ultralytics.com/usage/python) is designed for ease of use. Developers can train, validate, and [export models](https://docs.ultralytics.com/modes/export) using an intuitive API that abstracts away the boilerplate code typically required by research repositories.
 

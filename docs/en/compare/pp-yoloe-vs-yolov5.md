@@ -1,7 +1,7 @@
 ---
 title: PP-YOLOE+ vs YOLOv5 Comparison
 comments: true
-description: "PP-YOLOE+ vs Ultralytics YOLOv5: compare CSPRepResNet and TAL with CSPDarknet and AutoAnchor on COCO mAP, T4 TensorRT latency, model size, and deployment."
+description: "PP-YOLOE+ vs Ultralytics YOLOv5: compare CSPRepResNet and TAL with CSPDarknet and AutoAnchor on COCO mAP, RTX PRO 6000 TensorRT latency, model size, and deployment."
 keywords: PP-YOLOE+, YOLOv5, object detection, model comparison, Ultralytics, AI models, computer vision, anchor-free, performance metrics
 ---
 
@@ -56,19 +56,21 @@ A hallmark of YOLOv5 is its AutoAnchor algorithm, which dynamically checks and a
 
 Evaluating these models requires looking at the trade-off between mean Average Precision (mAP) and latency. The following table shows the metrics across different model sizes.
 
-| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| PP-YOLOE+t | 640                         | 39.9                              | -                                    | 2.84                                      | 4.85                     | 19.15                   |
-| PP-YOLOE+s | 640                         | 43.7                              | -                                    | 2.62                                      | 7.93                     | 17.36                   |
-| PP-YOLOE+m | 640                         | 49.8                              | -                                    | 5.56                                      | 23.43                    | 49.91                   |
-| PP-YOLOE+l | 640                         | 52.9                              | -                                    | 8.36                                      | 52.2                     | 110.07                  |
-| PP-YOLOE+x | 640                         | **54.7**                          | -                                    | 14.3                                      | 98.42                    | 206.59                  |
-|            |                             |                                   |                                      |                                           |                          |                         |
-| YOLOv5n    | 640                         | 28.0                              | -                                    | **1.12**                                  | **1.9**                  | **4.5**                 |
-| YOLOv5s    | 640                         | 37.4                              | -                                    | 1.92                                      | 7.2                      | 16.5                    |
-| YOLOv5m    | 640                         | 45.4                              | -                                    | 4.03                                      | 21.2                     | 49.0                    |
-| YOLOv5l    | 640                         | 49.0                              | -                                    | 6.61                                      | 46.5                     | 109.1                   |
-| YOLOv5x    | 640                         | 50.7                              | -                                    | 11.89                                     | 86.7                     | 205.7                   |
+| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| PP-YOLOE+t | 640                         | 39.9                              | 20.03                          | 0.584                          | 4.85                     | 19.15                   |
+| PP-YOLOE+s | 640                         | 43.7                              | 17.00                          | 0.537                          | 7.93                     | 17.36                   |
+| PP-YOLOE+m | 640                         | 49.8                              | 40.97                          | 1.021                          | 23.43                    | 49.91                   |
+| PP-YOLOE+l | 640                         | 52.9                              | 68.45                          | 1.470                          | 52.2                     | 110.07                  |
+| PP-YOLOE+x | 640                         | **54.7**                          | 132.92                         | 2.183                          | 98.42                    | 206.59                  |
+|            |                             |                                   |                                |                                |                          |                         |
+| YOLOv5n    | 640                         | 28.0                              | **4.53**                       | **0.266**                      | **1.9**                  | **4.5**                 |
+| YOLOv5s    | 640                         | 37.4                              | 11.02                          | 0.367                          | 7.2                      | 16.5                    |
+| YOLOv5m    | 640                         | 45.4                              | 30.16                          | 0.674                          | 21.2                     | 49.0                    |
+| YOLOv5l    | 640                         | 49.0                              | 63.42                          | 1.104                          | 46.5                     | 109.1                   |
+| YOLOv5x    | 640                         | 50.7                              | 123.80                         | 1.688                          | 86.7                     | 205.7                   |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 While PP-YOLOE+ achieves highly competitive mAP scores at the larger scales (such as the X variant), **YOLOv5 provides faster speed and lower parameter counts** at the smaller end of the spectrum. The YOLOv5 Nano (`YOLOv5n`) requires only 1.9 million parameters, making it highly suitable for constrained edge devices where memory requirements are strict. Furthermore, training YOLO models typically consumes less CUDA memory compared to heavy transformer-based alternatives like [RT-DETR](https://docs.ultralytics.com/models/rtdetr).
 
@@ -120,7 +122,7 @@ While YOLOv5 is a landmark model, computer vision has advanced. For all new deve
 **Key Innovations in YOLO26:**
 
 - **End-to-End NMS-Free Design:** YOLO26's optional [one-to-one head](https://docs.ultralytics.com/guides/end2end-detection) (`nms=False`) skips Non-Maximum Suppression (NMS) post-processing entirely. This reduces latency variability and greatly simplifies the deployment pipeline.
-- **Up to 43% Faster CPU Inference:** By removing Distribution Focal Loss (DFL), YOLO26 significantly increases speed on edge devices without GPUs, where YOLO26n runs up to 43% faster than YOLO11n.
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **MuSGD Optimizer:** Inspired by large language model (LLM) training techniques, this hybrid optimizer stabilizes training dynamics and allows for faster convergence on custom datasets.
 - **Task-Specific Enhancements:** Features ProgLoss and STAL (a progressive loss and small-target-aware label assignment), improving accuracy on tiny objects. It natively supports [Oriented Bounding Box (OBB)](https://docs.ultralytics.com/tasks/obb) detection for aerial imagery.
 

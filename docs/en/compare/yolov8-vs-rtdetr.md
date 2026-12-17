@@ -1,7 +1,7 @@
 ---
 title: YOLOv8 vs RTDETRv2 Comparison
 comments: true
-description: Compare Ultralytics YOLOv8 and Baidu RTDETRv2 for object detection, from CNN versus transformer designs to COCO mAP, T4 speed, training memory, and use cases.
+description: Compare Ultralytics YOLOv8 and Baidu RTDETRv2 for object detection, from CNN versus transformer designs to COCO mAP, RTX PRO 6000 speed, training memory, and use cases.
 keywords: YOLOv8, RTDETRv2, object detection, model comparison, performance metrics, real-time detection, transformer-based models, computer vision, Ultralytics
 ---
 
@@ -60,22 +60,20 @@ Despite its high accuracy, the transformer-based nature of RTDETRv2 introduces h
 
 When evaluating models for production, the trade-off between model size, inference speed, and accuracy is critical. The table below provides a direct comparison of YOLOv8 and RTDETRv2 variants.
 
-| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| [YOLOv8n](https://platform.ultralytics.com/ultralytics/yolov8/yolov8n) | 640                         | 37.3                              | **80.4**                             | **1.47**                                  | **3.2**                  | **8.7**                 |
-| [YOLOv8s](https://platform.ultralytics.com/ultralytics/yolov8/yolov8s) | 640                         | 44.9                              | 128.4                                | 2.66                                      | 11.2                     | 28.6                    |
-| [YOLOv8m](https://platform.ultralytics.com/ultralytics/yolov8/yolov8m) | 640                         | 50.2                              | 234.7                                | 5.86                                      | 25.9                     | 78.9                    |
-| [YOLOv8l](https://platform.ultralytics.com/ultralytics/yolov8/yolov8l) | 640                         | 52.9                              | 375.2                                | 9.06                                      | 43.7                     | 165.1                   |
-| [YOLOv8x](https://platform.ultralytics.com/ultralytics/yolov8/yolov8x) | 640                         | 53.9                              | 479.1                                | 14.37                                     | 68.2                     | 257.8                   |
-|                                                                        |                             |                                   |                                      |                                           |                          |                         |
-| RTDETRv2-s                                                             | 640                         | 48.1                              | -                                    | 5.03                                      | 20                       | 60                      |
-| RTDETRv2-m                                                             | 640                         | 51.9                              | -                                    | 7.51                                      | 36                       | 100                     |
-| RTDETRv2-l                                                             | 640                         | 53.4                              | -                                    | 9.76                                      | 42                       | 136                     |
-| RTDETRv2-x                                                             | 640                         | **54.3**                          | -                                    | 15.03                                     | 76                       | 259                     |
+| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| [YOLOv8n](https://platform.ultralytics.com/ultralytics/yolov8/yolov8n) | 640                         | 37.3                              | **9.54**                       | **0.328**                      | **3.2**                  | **8.7**                 |
+| [YOLOv8s](https://platform.ultralytics.com/ultralytics/yolov8/yolov8s) | 640                         | 44.9                              | 20.86                          | 0.492                          | 11.2                     | 28.6                    |
+| [YOLOv8m](https://platform.ultralytics.com/ultralytics/yolov8/yolov8m) | 640                         | 50.2                              | 52.42                          | 0.836                          | 25.9                     | 78.9                    |
+| [YOLOv8l](https://platform.ultralytics.com/ultralytics/yolov8/yolov8l) | 640                         | 52.9                              | 101.19                         | 1.295                          | 43.7                     | 165.1                   |
+| [YOLOv8x](https://platform.ultralytics.com/ultralytics/yolov8/yolov8x) | 640                         | 53.9                              | 164.01                         | 1.744                          | 68.2                     | 257.8                   |
+|                                                                        |                             |                                   |                                |                                |                          |                         |
+| RTDETRv2-s                                                             | 640                         | 48.1                              | 45.25                          | 0.770                          | 20                       | 60                      |
+| RTDETRv2-m                                                             | 640                         | 51.9                              | 69.75                          | 1.065                          | 36                       | 100                     |
+| RTDETRv2-l                                                             | 640                         | 53.4                              | 97.84                          | 1.416                          | 42                       | 136                     |
+| RTDETRv2-x                                                             | 640                         | **54.3**                          | 156.33                         | 1.999                          | 76                       | 259                     |
 
-!!! note "Hardware and Metrics"
-
-    CPU inference leveraged [ONNX](https://onnx.ai/), while GPU speeds were tested with [TensorRT](https://developer.nvidia.com/tensorrt) on an NVIDIA T4 GPU.
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 ## Use Cases and Recommendations
 
@@ -100,7 +98,7 @@ YOLOv8 is a strong choice for:
 For most new projects, [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26n's up to 43% faster CPU inference than YOLO11n provides a decisive advantage.
+- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on tiny objects.
 
 ## The Ultralytics Advantage
@@ -118,7 +116,7 @@ YOLOv8 remains a strong model, but for new projects Ultralytics recommends YOLO2
 - **End-to-End NMS-Free Design:** YOLO26's optional one-to-one head (`nms=False`) [eliminates Non-Maximum Suppression (NMS) post-processing](https://www.ultralytics.com/blog/why-ultralytics-yolo26-removes-nms-and-how-that-changes-deployment), resulting in faster and more deterministic deployment workflows.
 - **DFL Removal:** Removing Distribution Focal Loss streamlines the model for better edge and low-power device compatibility.
 - **MuSGD Optimizer:** Inspired by LLM training, MuSGD (a hybrid of SGD and Muon) provides more stable training runs and faster convergence.
-- **Up to 43% Faster CPU Inference:** YOLO26n runs up to 43% faster than YOLO11n in CPU ONNX inference, which suits environments without dedicated GPUs.
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **ProgLoss + STAL:** Progressive Loss and Small-Target-Aware Label Assignment yield notable improvements in small-object recognition, which is critical for aerial imagery and robotics.
 
 Other modern alternatives worth exploring within the Ultralytics suite include [YOLO11](https://platform.ultralytics.com/ultralytics/yolo11), which remains a solid option for existing projects, though YOLO26 is recommended for new deployments.

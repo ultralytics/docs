@@ -1,7 +1,7 @@
 ---
 title: RTDETRv2 vs YOLOv6-3.0 Comparison
 comments: true
-description: Compare RTDETRv2 and YOLOv6-3.0 for object detection, covering transformer vs CNN architecture, COCO mAP, T4 TensorRT speed, and deployment trade-offs.
+description: Compare RTDETRv2 and YOLOv6-3.0 for object detection, covering transformer vs CNN architecture, COCO mAP, RTX PRO 6000 TensorRT speed, and deployment trade-offs.
 keywords: RTDETRv2, YOLOv6, object detection, model comparison, Vision Transformer, CNN, real-time AI, AI in computer vision, Ultralytics, accuracy vs speed
 ---
 
@@ -48,7 +48,7 @@ Originating from the Vision AI Department at Meituan, YOLOv6-3.0 was designed fo
 
 YOLOv6-3.0 relies on an **EfficientRep** backbone, designed to minimize memory access costs on hardware accelerators like NVIDIA GPUs. The neck architecture features a Bi-directional Concatenation (BiC) module to improve feature fusion across different scales.
 
-During training, it employs an Anchor-Aided Training (AAT) strategy to benefit from anchor-based paradigms while maintaining an anchor-free inference mode for faster execution. It achieves high throughput on server-grade GPUs (e.g., T4, A100), but its GPU-oriented design can be less efficient on CPU-only edge devices.
+During training, it employs an Anchor-Aided Training (AAT) strategy to benefit from anchor-based paradigms while maintaining an anchor-free inference mode for faster execution.
 
 [Learn more about YOLOv6](https://docs.ultralytics.com/models/yolov6){ .md-button }
 
@@ -56,19 +56,21 @@ During training, it employs an Anchor-Aided Training (AAT) strategy to benefit f
 
 The table below compares accuracy (mAP), inference speed, and computational cost (FLOPs) on the COCO validation set.
 
-| Model       | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ----------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| RTDETRv2-s  | 640                         | 48.1                              | -                                    | 5.03                                      | 20                       | 60                      |
-| RTDETRv2-m  | 640                         | 51.9                              | -                                    | 7.51                                      | 36                       | 100                     |
-| RTDETRv2-l  | 640                         | 53.4                              | -                                    | 9.76                                      | 42                       | 136                     |
-| RTDETRv2-x  | 640                         | **54.3**                          | -                                    | 15.03                                     | 76                       | 259                     |
-|             |                             |                                   |                                      |                                           |                          |                         |
-| YOLOv6-3.0n | 640                         | 37.5                              | -                                    | **1.17**                                  | **4.7**                  | **11.4**                |
-| YOLOv6-3.0s | 640                         | 45.0                              | -                                    | 2.66                                      | 18.5                     | 45.3                    |
-| YOLOv6-3.0m | 640                         | 50.0                              | -                                    | 5.28                                      | 34.9                     | 85.8                    |
-| YOLOv6-3.0l | 640                         | 52.8                              | -                                    | 8.95                                      | 59.6                     | 150.7                   |
+| Model       | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ----------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| RTDETRv2-s  | 640                         | 48.1                              | 45.25                          | 0.770                          | 20                       | 60                      |
+| RTDETRv2-m  | 640                         | 51.9                              | 69.75                          | 1.065                          | 36                       | 100                     |
+| RTDETRv2-l  | 640                         | 53.4                              | 97.84                          | 1.416                          | 42                       | 136                     |
+| RTDETRv2-x  | 640                         | **54.3**                          | 156.33                         | 1.999                          | 76                       | 259                     |
+|             |                             |                                   |                                |                                |                          |                         |
+| YOLOv6-3.0n | 640                         | 37.5                              | **6.94**                       | **0.285**                      | **4.7**                  | **11.4**                |
+| YOLOv6-3.0s | 640                         | 45.0                              | 24.38                          | 0.466                          | 18.5                     | 45.3                    |
+| YOLOv6-3.0m | 640                         | 50.0                              | 50.50                          | 0.844                          | 34.9                     | 85.8                    |
+| YOLOv6-3.0l | 640                         | 52.8                              | 88.72                          | 1.565                          | 59.6                     | 150.7                   |
 
-YOLOv6-3.0 is faster on T4 TensorRT at every comparable size (for example, 5.28 ms vs 7.51 ms for the medium models), while RTDETRv2 reaches higher mAP (51.9 vs 50.0 at medium, 53.4 vs 52.8 at large) and scales to 54.3 mAP with RTDETRv2-x. Both models focus on detection: neither offers [instance segmentation](https://docs.ultralytics.com/tasks/segment) or [pose estimation](https://docs.ultralytics.com/tasks/pose) in its main release.
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+
+On the RTX PRO 6000, the fastest variants are YOLOv6-3.0n (0.285 ms) and RTDETRv2-s (0.770 ms).
 
 ## Use Cases and Recommendations
 
@@ -91,7 +93,7 @@ Choosing between RT-DETR and YOLOv6 depends on your specific project requirement
 For most new projects, Ultralytics YOLO26 offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26's up to 43% faster CPU inference (YOLO26n vs YOLO11n) provides a decisive advantage.
+- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on small objects.
 
 ## The Ultralytics Advantage
@@ -115,7 +117,7 @@ YOLO26 combines strengths of industrial CNNs and modern transformers:
 
 - **End-to-End NMS-Free Design:** Building on the approach introduced in [YOLOv10](https://docs.ultralytics.com/models/yolov10), YOLO26 offers an optional NMS-free head (`nms=False`) that skips NMS post-processing, giving predictable latency similar to RTDETRv2 with a lower memory footprint.
 - **MuSGD Optimizer:** Inspired by large language model (LLM) training techniques such as Moonshot AI's Kimi K2, this hybrid of SGD and Muon provides more stable training and faster convergence.
-- **Optimized for Edge:** With the removal of Distribution Focal Loss (DFL), YOLO26n runs up to **43% faster on CPU** than YOLO11n, which suits mobile and IoT devices without GPU acceleration.
+- **Optimized for Edge:** YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **ProgLoss + STAL:** Progressive Loss and Small-Target-Aware Label Assignment (STAL) improve small-object recognition, a long-standing challenge for CNNs, which helps in aerial imagery and robotics.
 
 ### Training Example

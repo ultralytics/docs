@@ -1,7 +1,7 @@
 ---
 title: YOLO11 vs DAMO-YOLO Comparison
 comments: true
-description: Compare Ultralytics YOLO11 and DAMO-YOLO for object detection, covering NAS backbones, COCO mAP, T4 TensorRT latency, model size, and deployment.
+description: Compare Ultralytics YOLO11 and DAMO-YOLO for object detection, covering NAS backbones, COCO mAP, RTX PRO 6000 TensorRT latency, model size, and deployment.
 keywords: YOLO11, DAMO-YOLO, object detection, model comparison, Ultralytics, performance benchmarks, machine learning, computer vision
 ---
 
@@ -42,24 +42,26 @@ DAMO-YOLO is built around re-parameterization and automated search. Using MAE-NA
 
 !!! note "Other Models to Consider"
 
-    While comparing YOLO11 and DAMO-YOLO, consider checking out the newer [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26). It adds optional end-to-end NMS-free inference (`nms=False`), and YOLO26n runs up to 43% faster on CPU than YOLO11n. You might also explore the [YOLOX vs DAMO-YOLO](https://docs.ultralytics.com/compare/yolox-vs-damo-yolo) and [YOLOv8 vs DAMO-YOLO](https://docs.ultralytics.com/compare/yolov8-vs-damo-yolo) comparisons.
+    While comparing YOLO11 and DAMO-YOLO, consider checking out the newer [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26). YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms). You might also explore the [YOLOX vs DAMO-YOLO](https://docs.ultralytics.com/compare/yolox-vs-damo-yolo) and [YOLOv8 vs DAMO-YOLO](https://docs.ultralytics.com/compare/yolov8-vs-damo-yolo) comparisons.
 
 ## Performance and Architecture Comparison
 
-Performance trade-offs matter when deploying [edge AI](https://www.ultralytics.com/glossary/edge-ai) applications. The table below lists [mean Average Precision (mAP)](https://www.ultralytics.com/glossary/mean-average-precision-map), latency, and model size on the COCO dataset. At comparable sizes, YOLO11 is both more accurate and faster on a T4 GPU: YOLO11s reaches 47.0 mAP in 2.5 ms versus 46.0 mAP in 3.45 ms for DAMO-YOLOs, and YOLO11l reaches 53.4 mAP in 6.2 ms versus 50.8 mAP in 7.18 ms for DAMO-YOLOl. DAMO-YOLOt (42.0 mAP, 8.5M parameters) sits between YOLO11n and YOLO11s in size and accuracy.
+YOLO11s reaches 47.0 mAP at 0.523 ms per image on the RTX PRO 6000. DAMO-YOLOs reaches 46.0 mAP at 0.616 ms per image.
 
-| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| [YOLO11n](https://platform.ultralytics.com/ultralytics/yolo11/yolo11n) | 640                         | 39.5                              | **56.1**                             | **1.5**                                   | **2.6**                  | **6.5**                 |
-| [YOLO11s](https://platform.ultralytics.com/ultralytics/yolo11/yolo11s) | 640                         | 47.0                              | 90.0                                 | 2.5                                       | 9.4                      | 21.6                    |
-| [YOLO11m](https://platform.ultralytics.com/ultralytics/yolo11/yolo11m) | 640                         | 51.5                              | 183.2                                | 4.7                                       | 20.1                     | 68.1                    |
-| [YOLO11l](https://platform.ultralytics.com/ultralytics/yolo11/yolo11l) | 640                         | 53.4                              | 238.6                                | 6.2                                       | 25.3                     | 87.2                    |
-| [YOLO11x](https://platform.ultralytics.com/ultralytics/yolo11/yolo11x) | 640                         | **54.7**                          | 462.8                                | 11.3                                      | 56.9                     | 195.3                   |
-|                                                                        |                             |                                   |                                      |                                           |                          |                         |
-| DAMO-YOLOt                                                             | 640                         | 42.0                              | -                                    | 2.32                                      | 8.5                      | 18.1                    |
-| DAMO-YOLOs                                                             | 640                         | 46.0                              | -                                    | 3.45                                      | 16.3                     | 37.8                    |
-| DAMO-YOLOm                                                             | 640                         | 49.2                              | -                                    | 5.09                                      | 28.2                     | 61.8                    |
-| DAMO-YOLOl                                                             | 640                         | 50.8                              | -                                    | 7.18                                      | 42.1                     | 97.3                    |
+| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| [YOLO11n](https://platform.ultralytics.com/ultralytics/yolo11/yolo11n) | 640                         | 39.5                              | **8.66**                       | **0.399**                      | **2.6**                  | **6.5**                 |
+| [YOLO11s](https://platform.ultralytics.com/ultralytics/yolo11/yolo11s) | 640                         | 47.0                              | 19.01                          | 0.523                          | 9.4                      | 21.6                    |
+| [YOLO11m](https://platform.ultralytics.com/ultralytics/yolo11/yolo11m) | 640                         | 51.5                              | 48.47                          | 0.898                          | 20.1                     | 68.1                    |
+| [YOLO11l](https://platform.ultralytics.com/ultralytics/yolo11/yolo11l) | 640                         | 53.4                              | 60.03                          | 1.269                          | 25.3                     | 87.2                    |
+| [YOLO11x](https://platform.ultralytics.com/ultralytics/yolo11/yolo11x) | 640                         | **54.7**                          | 127.95                         | 1.854                          | 56.9                     | 195.3                   |
+|                                                                        |                             |                                   |                                |                                |                          |                         |
+| DAMO-YOLOt                                                             | 640                         | 42.0                              | 15.84                          | 0.452                          | 8.5                      | 18.1                    |
+| DAMO-YOLOs                                                             | 640                         | 46.0                              | 27.06                          | 0.616                          | 16.3                     | 37.8                    |
+| DAMO-YOLOm                                                             | 640                         | 49.2                              | 39.82                          | 0.937                          | 28.2                     | 61.8                    |
+| DAMO-YOLOl                                                             | 640                         | 50.8                              | 59.50                          | 1.301                          | 42.1                     | 97.3                    |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 ### Architectural Deep Dive
 
@@ -111,7 +113,7 @@ YOLO11 is a strong choice for:
 For most new projects, Ultralytics YOLO26 offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing.
-- **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26's up to 43% faster CPU inference (YOLO26n vs YOLO11n) provides a decisive advantage.
+- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on small objects.
 
 ## Real-World Applications and Use Cases

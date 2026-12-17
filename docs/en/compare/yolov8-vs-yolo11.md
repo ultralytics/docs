@@ -59,21 +59,23 @@ One of the most notable advantages of both YOLOv8 and YOLO11 is their **low memo
 
 Objective benchmarks show the performance balance of these models. The table below compares YOLOv8 and YOLO11 across the standard scaling variants (nano to extra-large).
 
-| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| [YOLOv8n](https://platform.ultralytics.com/ultralytics/yolov8/yolov8n) | 640                         | 37.3                              | 80.4                                 | **1.47**                                  | 3.2                      | 8.7                     |
-| [YOLOv8s](https://platform.ultralytics.com/ultralytics/yolov8/yolov8s) | 640                         | 44.9                              | 128.4                                | 2.66                                      | 11.2                     | 28.6                    |
-| [YOLOv8m](https://platform.ultralytics.com/ultralytics/yolov8/yolov8m) | 640                         | 50.2                              | 234.7                                | 5.86                                      | 25.9                     | 78.9                    |
-| [YOLOv8l](https://platform.ultralytics.com/ultralytics/yolov8/yolov8l) | 640                         | 52.9                              | 375.2                                | 9.06                                      | 43.7                     | 165.1                   |
-| [YOLOv8x](https://platform.ultralytics.com/ultralytics/yolov8/yolov8x) | 640                         | 53.9                              | 479.1                                | 14.37                                     | 68.2                     | 257.8                   |
-|                                                                        |                             |                                   |                                      |                                           |                          |                         |
-| [YOLO11n](https://platform.ultralytics.com/ultralytics/yolo11/yolo11n) | 640                         | **39.5**                          | **56.1**                             | 1.5                                       | **2.6**                  | **6.5**                 |
-| [YOLO11s](https://platform.ultralytics.com/ultralytics/yolo11/yolo11s) | 640                         | **47.0**                          | **90.0**                             | **2.5**                                   | **9.4**                  | **21.6**                |
-| [YOLO11m](https://platform.ultralytics.com/ultralytics/yolo11/yolo11m) | 640                         | **51.5**                          | **183.2**                            | **4.7**                                   | **20.1**                 | **68.1**                |
-| [YOLO11l](https://platform.ultralytics.com/ultralytics/yolo11/yolo11l) | 640                         | **53.4**                          | **238.6**                            | **6.2**                                   | **25.3**                 | **87.2**                |
-| [YOLO11x](https://platform.ultralytics.com/ultralytics/yolo11/yolo11x) | 640                         | **54.7**                          | **462.8**                            | **11.3**                                  | **56.9**                 | **195.3**               |
+| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| [YOLOv8n](https://platform.ultralytics.com/ultralytics/yolov8/yolov8n) | 640                         | 37.3                              | 9.54                           | **0.328**                      | 3.2                      | 8.7                     |
+| [YOLOv8s](https://platform.ultralytics.com/ultralytics/yolov8/yolov8s) | 640                         | 44.9                              | 20.86                          | **0.492**                      | 11.2                     | 28.6                    |
+| [YOLOv8m](https://platform.ultralytics.com/ultralytics/yolov8/yolov8m) | 640                         | 50.2                              | 52.42                          | **0.836**                      | 25.9                     | 78.9                    |
+| [YOLOv8l](https://platform.ultralytics.com/ultralytics/yolov8/yolov8l) | 640                         | 52.9                              | 101.19                         | 1.295                          | 43.7                     | 165.1                   |
+| [YOLOv8x](https://platform.ultralytics.com/ultralytics/yolov8/yolov8x) | 640                         | 53.9                              | 164.01                         | **1.744**                      | 68.2                     | 257.8                   |
+|                                                                        |                             |                                   |                                |                                |                          |                         |
+| [YOLO11n](https://platform.ultralytics.com/ultralytics/yolo11/yolo11n) | 640                         | **39.5**                          | **8.66**                       | 0.399                          | **2.6**                  | **6.5**                 |
+| [YOLO11s](https://platform.ultralytics.com/ultralytics/yolo11/yolo11s) | 640                         | **47.0**                          | **19.01**                      | 0.523                          | **9.4**                  | **21.6**                |
+| [YOLO11m](https://platform.ultralytics.com/ultralytics/yolo11/yolo11m) | 640                         | **51.5**                          | **48.47**                      | 0.898                          | **20.1**                 | **68.1**                |
+| [YOLO11l](https://platform.ultralytics.com/ultralytics/yolo11/yolo11l) | 640                         | **53.4**                          | **60.03**                      | **1.269**                      | **25.3**                 | **87.2**                |
+| [YOLO11x](https://platform.ultralytics.com/ultralytics/yolo11/yolo11x) | 640                         | **54.7**                          | **127.95**                     | 1.854                          | **56.9**                 | **195.3**               |
 
-As shown, YOLO11 consistently outperforms YOLOv8 in accuracy while using fewer parameters and FLOPs. The CPU inference speed, measured using [ONNX Runtime](https://onnxruntime.ai/), highlights YOLO11's efficiency for edge deployments. When exported to [NVIDIA TensorRT](https://developer.nvidia.com/tensorrt), both model families stay under 15 ms per image on a T4 GPU, which suits real-world video stream analysis.
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+
+YOLO11l reaches 53.4 mAP at 1.269 ms per image on the RTX PRO 6000. YOLOv8l reaches 52.9 mAP at 1.295 ms per image.
 
 ## Ecosystem and Ease of Use
 
@@ -130,14 +132,14 @@ YOLO11 is recommended for:
 For most new projects, [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing.
-- **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26's up to 43% faster CPU inference (YOLO26n vs YOLO11n) provides a decisive advantage.
+- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on tiny objects.
 
 ## The YOLO26 Advantage
 
 YOLOv8 and YOLO11 are both strong architectures, but for new projects in 2026, Ultralytics YOLO26 is the recommended next step.
 
-YOLO26 simplifies the deployment pipeline. It features an **End-to-End NMS-Free Design**, an approach introduced to YOLO models by YOLOv10, which (with `nms=False`) eliminates NMS post-processing. **DFL Removal** (Distribution Focal Loss) simplifies export logic and improves compatibility with low-power edge devices, and YOLO26n delivers up to **43% faster CPU inference** than YOLO11n.
+YOLO26 simplifies the deployment pipeline. It features an **End-to-End NMS-Free Design**, an approach introduced to YOLO models by YOLOv10, which (with `nms=False`) eliminates NMS post-processing. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 
 Training stability and convergence speed improve with the **MuSGD Optimizer**, a hybrid of SGD and Muon inspired by LLM training techniques. **ProgLoss + STAL** (Progressive Loss and Small-Target-Aware Label Assignment) improve small-object detection, a long-standing challenge for IoT and robotics. Task-specific improvements include RLE for pose estimation and a multi-scale proto module for segmentation.
 

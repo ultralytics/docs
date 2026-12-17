@@ -1,7 +1,7 @@
 ---
 title: DAMO-YOLO vs RTDETRv2 Comparison
 comments: true
-description: "DAMO-YOLO vs RTDETRv2: compare a NAS-designed CNN detector with a real-time detection transformer on COCO mAP, T4 latency, memory, and use cases."
+description: "DAMO-YOLO vs RTDETRv2: compare a NAS-designed CNN detector with a real-time detection transformer on COCO mAP, RTX PRO 6000 latency, memory, and use cases."
 keywords: DAMO-YOLO, RTDETRv2, object detection, YOLO models, real-time detection, transformer models, computer vision, model comparison, AI, machine learning
 ---
 
@@ -51,17 +51,19 @@ When evaluating these models for real-world deployment, metrics such as Mean Ave
 
 The table below compares their performance metrics.
 
-| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| DAMO-YOLOt | 640                         | 42.0                              | -                                    | **2.32**                                  | **8.5**                  | **18.1**                |
-| DAMO-YOLOs | 640                         | 46.0                              | -                                    | 3.45                                      | 16.3                     | 37.8                    |
-| DAMO-YOLOm | 640                         | 49.2                              | -                                    | 5.09                                      | 28.2                     | 61.8                    |
-| DAMO-YOLOl | 640                         | 50.8                              | -                                    | 7.18                                      | 42.1                     | 97.3                    |
-|            |                             |                                   |                                      |                                           |                          |                         |
-| RTDETRv2-s | 640                         | 48.1                              | -                                    | 5.03                                      | 20                       | 60                      |
-| RTDETRv2-m | 640                         | 51.9                              | -                                    | 7.51                                      | 36                       | 100                     |
-| RTDETRv2-l | 640                         | 53.4                              | -                                    | 9.76                                      | 42                       | 136                     |
-| RTDETRv2-x | 640                         | **54.3**                          | -                                    | 15.03                                     | 76                       | 259                     |
+| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| DAMO-YOLOt | 640                         | 42.0                              | **15.84**                      | **0.452**                      | **8.5**                  | **18.1**                |
+| DAMO-YOLOs | 640                         | 46.0                              | 27.06                          | 0.616                          | 16.3                     | 37.8                    |
+| DAMO-YOLOm | 640                         | 49.2                              | 39.82                          | 0.937                          | 28.2                     | 61.8                    |
+| DAMO-YOLOl | 640                         | 50.8                              | 59.50                          | 1.301                          | 42.1                     | 97.3                    |
+|            |                             |                                   |                                |                                |                          |                         |
+| RTDETRv2-s | 640                         | 48.1                              | 45.25                          | 0.770                          | 20                       | 60                      |
+| RTDETRv2-m | 640                         | 51.9                              | 69.75                          | 1.065                          | 36                       | 100                     |
+| RTDETRv2-l | 640                         | 53.4                              | 97.84                          | 1.416                          | 42                       | 136                     |
+| RTDETRv2-x | 640                         | **54.3**                          | 156.33                         | 1.999                          | 76                       | 259                     |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 ### Ideal Use Cases
 
@@ -80,7 +82,7 @@ This is where the Ultralytics ecosystem stands apart. By prioritizing ease of us
 The recently released **Ultralytics YOLO26** model builds on these advantages with several improvements over both DAMO-YOLO and RTDETRv2:
 
 - **End-to-End NMS-Free Design:** Building on [YOLOv10](https://docs.ultralytics.com/models/yolov10)'s NMS-free training, YOLO26 offers an optional [end-to-end head](https://docs.ultralytics.com/guides/end2end-detection) (`nms=False`). This eliminates NMS post-processing, making deployment faster and simpler than with traditional CNN detectors, while matching the direct-output benefits of RTDETRv2.
-- **Up to 43% Faster CPU Inference:** YOLO26n runs up to 43% faster than YOLO11n on CPU ONNX and is optimized for [edge AI devices](https://www.ultralytics.com/blog/edge-ai-and-edge-computing-powering-real-time-intelligence) without discrete GPUs, making it a better choice for IoT applications than memory-heavy transformers.
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **MuSGD Optimizer:** Inspired by Moonshot AI's Kimi K2, this hybrid of SGD and Muon brings Large Language Model (LLM) training techniques into computer vision, resulting in stable training and faster convergence.
 - **ProgLoss + STAL:** Progressive Loss and small-target-aware label assignment improve small-object recognition, an area where models traditionally struggle. This is critical for [aerial imagery](https://www.ultralytics.com/blog/12-aerial-imagery-use-cases-powered-by-computer-vision) and drone applications.
 - **DFL Removal:** Distribution Focal Loss has been removed to ensure simplified export formats and better compatibility with low-power edge devices.

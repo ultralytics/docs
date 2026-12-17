@@ -65,27 +65,29 @@ However, YOLOv9's auxiliary reversible branches, used only during training, can 
 
 The table below provides a direct comparison of the models across different sizes. Performance is measured on the [MS COCO dataset](https://cocodataset.org/), a standard benchmark for object detection.
 
-| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| [YOLOv8n](https://platform.ultralytics.com/ultralytics/yolov8/yolov8n) | 640                         | 37.3                              | **80.4**                             | **1.47**                                  | 3.2                      | 8.7                     |
-| [YOLOv8s](https://platform.ultralytics.com/ultralytics/yolov8/yolov8s) | 640                         | 44.9                              | 128.4                                | 2.66                                      | 11.2                     | 28.6                    |
-| [YOLOv8m](https://platform.ultralytics.com/ultralytics/yolov8/yolov8m) | 640                         | 50.2                              | 234.7                                | 5.86                                      | 25.9                     | 78.9                    |
-| [YOLOv8l](https://platform.ultralytics.com/ultralytics/yolov8/yolov8l) | 640                         | 52.9                              | 375.2                                | 9.06                                      | 43.7                     | 165.1                   |
-| [YOLOv8x](https://platform.ultralytics.com/ultralytics/yolov8/yolov8x) | 640                         | 53.9                              | 479.1                                | 14.37                                     | 68.2                     | 257.8                   |
-|                                                                        |                             |                                   |                                      |                                           |                          |                         |
-| YOLOv9t                                                                | 640                         | 38.3                              | -                                    | 2.3                                       | **2.0**                  | **7.7**                 |
-| YOLOv9s                                                                | 640                         | 46.8                              | -                                    | 3.54                                      | 7.2                      | 26.7                    |
-| YOLOv9m                                                                | 640                         | 51.4                              | -                                    | 6.43                                      | 20.1                     | 76.8                    |
-| YOLOv9c                                                                | 640                         | 53.0                              | -                                    | 7.16                                      | 25.5                     | 102.8                   |
-| YOLOv9e                                                                | 640                         | **55.6**                          | -                                    | 16.77                                     | 58.1                     | 192.5                   |
+| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| [YOLOv8n](https://platform.ultralytics.com/ultralytics/yolov8/yolov8n) | 640                         | 37.3                              | **9.54**                       | **0.328**                      | 3.2                      | 8.7                     |
+| [YOLOv8s](https://platform.ultralytics.com/ultralytics/yolov8/yolov8s) | 640                         | 44.9                              | 20.86                          | 0.492                          | 11.2                     | 28.6                    |
+| [YOLOv8m](https://platform.ultralytics.com/ultralytics/yolov8/yolov8m) | 640                         | 50.2                              | 52.42                          | 0.836                          | 25.9                     | 78.9                    |
+| [YOLOv8l](https://platform.ultralytics.com/ultralytics/yolov8/yolov8l) | 640                         | 52.9                              | 101.19                         | 1.295                          | 43.7                     | 165.1                   |
+| [YOLOv8x](https://platform.ultralytics.com/ultralytics/yolov8/yolov8x) | 640                         | 53.9                              | 164.01                         | 1.744                          | 68.2                     | 257.8                   |
+|                                                                        |                             |                                   |                                |                                |                          |                         |
+| YOLOv9t                                                                | 640                         | 38.3                              | 11.19                          | 0.767                          | **2.0**                  | **7.7**                 |
+| YOLOv9s                                                                | 640                         | 46.8                              | 23.50                          | 0.890                          | 7.2                      | 26.7                    |
+| YOLOv9m                                                                | 640                         | 51.4                              | 60.96                          | 1.107                          | 20.1                     | 76.8                    |
+| YOLOv9c                                                                | 640                         | 53.0                              | 73.07                          | 1.188                          | 25.5                     | 102.8                   |
+| YOLOv9e                                                                | 640                         | **55.6**                          | 174.56                         | 2.459                          | 58.1                     | 192.5                   |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 _Note: Best values in each column are highlighted in **bold**._
 
 ### Analyzing the Trade-offs
 
-YOLOv8 runs faster on the T4 in four of the five size pairs (n/t, s/s, m/m, l/c, x/e). Only YOLOv8l trails its counterpart at 9.06 ms per image compared with 7.16 ms for YOLOv9c. YOLOv9 has higher COCO mAP and fewer parameters in all five pairs.
+YOLOv9c reaches 53.0 mAP at 1.188 ms per image on the RTX PRO 6000. YOLOv8l reaches 52.9 mAP at 1.295 ms per image.
 
-For example, YOLOv9s reaches 46.8 [mAP](https://www.ultralytics.com/glossary/mean-average-precision-map) with 7.2M parameters, compared with 44.9 mAP and 11.2M for YOLOv8s. On a T4 with [TensorRT](https://docs.ultralytics.com/integrations/tensorrt), YOLOv8s takes 2.66 ms per image and YOLOv9s takes 3.54 ms. For a [Raspberry Pi](https://www.raspberrypi.org/) or mobile CPU, benchmark YOLOv8n, YOLOv8s, and YOLOv9t on the device using your target runtime, such as [ONNX](https://docs.ultralytics.com/integrations/onnx) Runtime.
+On the RTX PRO 6000, the fastest variants are YOLOv8n (0.328 ms) and YOLOv9t (0.767 ms).
 
 ## Training Efficiency and Ecosystem Integration
 
@@ -159,13 +161,13 @@ YOLOv8 is a strong choice for:
 For most new projects, Ultralytics YOLO26 offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing.
-- **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26n's up to 43% faster CPU inference than YOLO11n provides a decisive advantage.
+- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on tiny objects.
 
 ## The Next Evolution: YOLO26
 
 While YOLOv8 and YOLOv9 are capable models, the AI landscape moves rapidly. For new projects, **YOLO26**, released in January 2026, builds on the strengths of these previous generations.
 
-YOLO26 introduces an optional **end-to-end NMS-free design** (`nms=False`), which [eliminates NMS post-processing](https://www.ultralytics.com/blog/why-ultralytics-yolo26-removes-nms-and-how-that-changes-deployment), making deployment simpler and latency more predictable. With the **MuSGD Optimizer**, **ProgLoss + STAL** (Progressive Loss and Small-Target-Aware Label Assignment), and **DFL Removal** (Distribution Focal Loss removed for simplified export and better edge/low-power device compatibility), YOLO26n achieves up to **43% faster CPU inference** than YOLO11n while improving small-object detection. For edge computing projects, YOLO26 is the recommended starting point.
+YOLO26 introduces an optional **end-to-end NMS-free design** (`nms=False`), which [eliminates NMS post-processing](https://www.ultralytics.com/blog/why-ultralytics-yolo26-removes-nms-and-how-that-changes-deployment), making deployment simpler and latency more predictable. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms). For edge computing projects, YOLO26 is the recommended starting point.
 
 In summary, while YOLOv9 offers valuable architectural research and excellent peak accuracy, **Ultralytics YOLOv8** remains a practical, well-supported, and versatile choice for most computer vision engineers aiming to ship reliable software quickly.

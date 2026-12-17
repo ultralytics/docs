@@ -1,7 +1,7 @@
 ---
 title: DAMO-YOLO vs YOLOv9 Comparison
 comments: true
-description: "DAMO-YOLO vs YOLOv9: compare NAS-searched backbones and distillation with PGI and GELAN on COCO mAP, T4 TensorRT latency, parameter efficiency, and use cases."
+description: "DAMO-YOLO vs YOLOv9: compare NAS-searched backbones and distillation with PGI and GELAN on COCO mAP, RTX PRO 6000 TensorRT latency, parameter efficiency, and use cases."
 keywords: DAMO-YOLO, YOLOv9, object detection, model comparison, YOLO series, deep learning, computer vision, mAP, real-time detection
 ---
 
@@ -71,18 +71,20 @@ To combat this, the authors introduced **Programmable Gradient Information (PGI)
 
 When evaluating performance, both models demonstrate strong mean Average Precision (mAP) on standard benchmarks like COCO. YOLOv9 achieves higher accuracy at comparable parameter counts and the highest absolute accuracy overall, leveraging its PGI architecture to maintain high fidelity on difficult datasets.
 
-| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| DAMO-YOLOt | 640                         | 42.0                              | -                                    | 2.32                                      | 8.5                      | 18.1                    |
-| DAMO-YOLOs | 640                         | 46.0                              | -                                    | 3.45                                      | 16.3                     | 37.8                    |
-| DAMO-YOLOm | 640                         | 49.2                              | -                                    | 5.09                                      | 28.2                     | 61.8                    |
-| DAMO-YOLOl | 640                         | 50.8                              | -                                    | 7.18                                      | 42.1                     | 97.3                    |
-|            |                             |                                   |                                      |                                           |                          |                         |
-| YOLOv9t    | 640                         | 38.3                              | -                                    | **2.3**                                   | **2.0**                  | **7.7**                 |
-| YOLOv9s    | 640                         | 46.8                              | -                                    | 3.54                                      | 7.2                      | 26.7                    |
-| YOLOv9m    | 640                         | 51.4                              | -                                    | 6.43                                      | 20.1                     | 76.8                    |
-| YOLOv9c    | 640                         | 53.0                              | -                                    | 7.16                                      | 25.5                     | 102.8                   |
-| YOLOv9e    | 640                         | **55.6**                          | -                                    | 16.77                                     | 58.1                     | 192.5                   |
+| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| DAMO-YOLOt | 640                         | 42.0                              | 15.84                          | **0.452**                      | 8.5                      | 18.1                    |
+| DAMO-YOLOs | 640                         | 46.0                              | 27.06                          | 0.616                          | 16.3                     | 37.8                    |
+| DAMO-YOLOm | 640                         | 49.2                              | 39.82                          | 0.937                          | 28.2                     | 61.8                    |
+| DAMO-YOLOl | 640                         | 50.8                              | 59.50                          | 1.301                          | 42.1                     | 97.3                    |
+|            |                             |                                   |                                |                                |                          |                         |
+| YOLOv9t    | 640                         | 38.3                              | **11.19**                      | 0.767                          | **2.0**                  | **7.7**                 |
+| YOLOv9s    | 640                         | 46.8                              | 23.50                          | 0.890                          | 7.2                      | 26.7                    |
+| YOLOv9m    | 640                         | 51.4                              | 60.96                          | 1.107                          | 20.1                     | 76.8                    |
+| YOLOv9c    | 640                         | 53.0                              | 73.07                          | 1.188                          | 25.5                     | 102.8                   |
+| YOLOv9e    | 640                         | **55.6**                          | 174.56                         | 2.459                          | 58.1                     | 192.5                   |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 As shown above, YOLOv9-E achieves the highest accuracy, while the smaller DAMO-YOLO and YOLOv9 variants maintain competitive inference speeds via [TensorRT optimizations](https://developer.nvidia.com/tensorrt).
 
@@ -122,7 +124,7 @@ Choosing between DAMO-YOLO and YOLOv9 depends on your specific project requireme
 For most new projects, Ultralytics YOLO26 offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26n's up to 43% faster CPU inference than YOLO11n provides a clear advantage.
+- **CPU-only deployment** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL significantly boost accuracy on tiny objects.
 
 ## The Ultralytics Advantage: Advancing to YOLO26

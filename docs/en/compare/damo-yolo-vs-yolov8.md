@@ -1,7 +1,7 @@
 ---
 title: DAMO-YOLO vs YOLOv8 Comparison
 comments: true
-description: "DAMO-YOLO vs Ultralytics YOLOv8: compare NAS backbones and distillation with an anchor-free, multi-task design on COCO mAP, CPU and T4 speed, and workflow."
+description: "DAMO-YOLO vs Ultralytics YOLOv8: compare NAS backbones and distillation with an anchor-free, multi-task design on COCO mAP, CPU and RTX PRO 6000 speed, and workflow."
 keywords: DAMO-YOLO, YOLOv8, object detection, model comparison, accuracy, speed, AI, deep learning, computer vision, YOLO models
 ---
 
@@ -59,18 +59,20 @@ Unlike models that strictly target bounding boxes, YOLOv8 was designed from the 
 
 When comparing raw metrics, it is vital to analyze how theoretical capabilities translate to hardware performance. The table below illustrates the trade-offs across model sizes.
 
-| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| DAMO-YOLOt                                                             | 640                         | 42.0                              | -                                    | 2.32                                      | 8.5                      | 18.1                    |
-| DAMO-YOLOs                                                             | 640                         | 46.0                              | -                                    | 3.45                                      | 16.3                     | 37.8                    |
-| DAMO-YOLOm                                                             | 640                         | 49.2                              | -                                    | 5.09                                      | 28.2                     | 61.8                    |
-| DAMO-YOLOl                                                             | 640                         | 50.8                              | -                                    | 7.18                                      | 42.1                     | 97.3                    |
-|                                                                        |                             |                                   |                                      |                                           |                          |                         |
-| [YOLOv8n](https://platform.ultralytics.com/ultralytics/yolov8/yolov8n) | 640                         | 37.3                              | **80.4**                             | **1.47**                                  | **3.2**                  | **8.7**                 |
-| [YOLOv8s](https://platform.ultralytics.com/ultralytics/yolov8/yolov8s) | 640                         | 44.9                              | 128.4                                | 2.66                                      | 11.2                     | 28.6                    |
-| [YOLOv8m](https://platform.ultralytics.com/ultralytics/yolov8/yolov8m) | 640                         | 50.2                              | 234.7                                | 5.86                                      | 25.9                     | 78.9                    |
-| [YOLOv8l](https://platform.ultralytics.com/ultralytics/yolov8/yolov8l) | 640                         | 52.9                              | 375.2                                | 9.06                                      | 43.7                     | 165.1                   |
-| [YOLOv8x](https://platform.ultralytics.com/ultralytics/yolov8/yolov8x) | 640                         | **53.9**                          | 479.1                                | 14.37                                     | 68.2                     | 257.8                   |
+| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| DAMO-YOLOt                                                             | 640                         | 42.0                              | 15.84                          | 0.452                          | 8.5                      | 18.1                    |
+| DAMO-YOLOs                                                             | 640                         | 46.0                              | 27.06                          | 0.616                          | 16.3                     | 37.8                    |
+| DAMO-YOLOm                                                             | 640                         | 49.2                              | 39.82                          | 0.937                          | 28.2                     | 61.8                    |
+| DAMO-YOLOl                                                             | 640                         | 50.8                              | 59.50                          | 1.301                          | 42.1                     | 97.3                    |
+|                                                                        |                             |                                   |                                |                                |                          |                         |
+| [YOLOv8n](https://platform.ultralytics.com/ultralytics/yolov8/yolov8n) | 640                         | 37.3                              | **9.54**                       | **0.328**                      | **3.2**                  | **8.7**                 |
+| [YOLOv8s](https://platform.ultralytics.com/ultralytics/yolov8/yolov8s) | 640                         | 44.9                              | 20.86                          | 0.492                          | 11.2                     | 28.6                    |
+| [YOLOv8m](https://platform.ultralytics.com/ultralytics/yolov8/yolov8m) | 640                         | 50.2                              | 52.42                          | 0.836                          | 25.9                     | 78.9                    |
+| [YOLOv8l](https://platform.ultralytics.com/ultralytics/yolov8/yolov8l) | 640                         | 52.9                              | 101.19                         | 1.295                          | 43.7                     | 165.1                   |
+| [YOLOv8x](https://platform.ultralytics.com/ultralytics/yolov8/yolov8x) | 640                         | **53.9**                          | 164.01                         | 1.744                          | 68.2                     | 257.8                   |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 While DAMO-YOLO exhibits strong parameter-to-accuracy ratios thanks to its distillation techniques, YOLOv8 offers a wider range of model sizes (Nano to Extra-large). The YOLOv8n model is well optimized for the edge, consuming fewer resources while delivering usable accuracy.
 
@@ -121,7 +123,7 @@ For most commercial projects, Ultralytics models provide a better performance ba
 
 While YOLOv8 remains a foundational model, the field has continued to advance. For all new developments, **[YOLO26](https://platform.ultralytics.com/ultralytics/yolo26)** is the recommended model. Released in January 2026, it is a major step forward in the Ultralytics lineup.
 
-YOLO26 offers a native [end-to-end NMS-free design](https://docs.ultralytics.com/guides/end2end-detection) (`nms=False`) that removes the traditional Non-Maximum Suppression bottleneck when enabled. Together with the removal of Distribution Focal Loss (DFL), this design gives YOLO26n up to **43% faster CPU inference** than YOLO11n, making it well suited to edge computing and IoT hardware.
+YOLO26 offers a native [end-to-end NMS-free design](https://docs.ultralytics.com/guides/end2end-detection) (`nms=False`) that removes the traditional Non-Maximum Suppression bottleneck when enabled. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 
 YOLO26 also introduces the **MuSGD Optimizer**, a hybrid inspired by Large Language Model (LLM) training techniques that provides faster convergence and stable training. Combined with the new ProgLoss + STAL training strategy, YOLO26 improves small-object recognition, so deployments can be both fast and accurate.
 

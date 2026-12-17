@@ -1,7 +1,7 @@
 ---
 title: PP-YOLOE+ vs DAMO-YOLO Comparison
 comments: true
-description: "PP-YOLOE+ vs DAMO-YOLO: compare CSPRepResNet and TAL with MAE-NAS backbones and distillation on COCO mAP, T4 TensorRT latency, FLOPs, and deployment fit."
+description: "PP-YOLOE+ vs DAMO-YOLO: compare CSPRepResNet and TAL with MAE-NAS backbones and distillation on COCO mAP, RTX PRO 6000 TensorRT latency, FLOPs, and deployment fit."
 keywords: PP-YOLOE+, DAMO-YOLO, object detection, model comparison, computer vision, PaddlePaddle, Neural Architecture Search, Ultralytics YOLO, AI performance
 ---
 
@@ -64,18 +64,20 @@ DAMO-YOLO emphasizes low latency and high accuracy through an automated and dist
 
 When evaluating these models, the trade-off between latency, computational complexity (FLOPs), and mean Average Precision (mAP) determines their best deployment environment.
 
-| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| PP-YOLOE+t | 640                         | 39.9                              | -                                    | 2.84                                      | **4.85**                 | 19.15                   |
-| PP-YOLOE+s | 640                         | 43.7                              | -                                    | 2.62                                      | 7.93                     | **17.36**               |
-| PP-YOLOE+m | 640                         | 49.8                              | -                                    | 5.56                                      | 23.43                    | 49.91                   |
-| PP-YOLOE+l | 640                         | 52.9                              | -                                    | 8.36                                      | 52.2                     | 110.07                  |
-| PP-YOLOE+x | 640                         | **54.7**                          | -                                    | 14.3                                      | 98.42                    | 206.59                  |
-|            |                             |                                   |                                      |                                           |                          |                         |
-| DAMO-YOLOt | 640                         | 42.0                              | -                                    | **2.32**                                  | 8.5                      | 18.1                    |
-| DAMO-YOLOs | 640                         | 46.0                              | -                                    | 3.45                                      | 16.3                     | 37.8                    |
-| DAMO-YOLOm | 640                         | 49.2                              | -                                    | 5.09                                      | 28.2                     | 61.8                    |
-| DAMO-YOLOl | 640                         | 50.8                              | -                                    | 7.18                                      | 42.1                     | 97.3                    |
+| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| PP-YOLOE+t | 640                         | 39.9                              | 20.03                          | 0.584                          | **4.85**                 | 19.15                   |
+| PP-YOLOE+s | 640                         | 43.7                              | 17.00                          | 0.537                          | 7.93                     | **17.36**               |
+| PP-YOLOE+m | 640                         | 49.8                              | 40.97                          | 1.021                          | 23.43                    | 49.91                   |
+| PP-YOLOE+l | 640                         | 52.9                              | 68.45                          | 1.470                          | 52.2                     | 110.07                  |
+| PP-YOLOE+x | 640                         | **54.7**                          | 132.92                         | 2.183                          | 98.42                    | 206.59                  |
+|            |                             |                                   |                                |                                |                          |                         |
+| DAMO-YOLOt | 640                         | 42.0                              | **15.84**                      | **0.452**                      | 8.5                      | 18.1                    |
+| DAMO-YOLOs | 640                         | 46.0                              | 27.06                          | 0.616                          | 16.3                     | 37.8                    |
+| DAMO-YOLOm | 640                         | 49.2                              | 39.82                          | 0.937                          | 28.2                     | 61.8                    |
+| DAMO-YOLOl | 640                         | 50.8                              | 59.50                          | 1.301                          | 42.1                     | 97.3                    |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 DAMO-YOLOt achieves lower TensorRT latency than PP-YOLOE+t, and DAMO-YOLO is more accurate at the tiny and small scales, making it highly competitive for high-throughput video streams. However, PP-YOLOE+ scales well into its extra-large (`x`) variant, achieving top-tier accuracy for complex imagery where inference time is a secondary concern.
 
@@ -91,7 +93,7 @@ Released in January 2026, YOLO26 builds on [YOLO11](https://platform.ultralytics
 
 - **End-to-End NMS-Free Design:** YOLO26 can skip [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing entirely with its optional [one-to-one head](https://docs.ultralytics.com/guides/end2end-detection) (`nms=False`). This means simpler deployment logic and consistent, predictable inference latency.
 - **MuSGD Optimizer:** Inspired by large language model training techniques, YOLO26 uses a hybrid MuSGD optimizer for stable training and rapid convergence, saving GPU hours.
-- **Faster CPU Inference:** By removing Distribution Focal Loss (DFL) and optimizing the network graph, YOLO26n achieves up to 43% faster CPU inference than YOLO11n, making it a strong choice for [edge AI devices](https://www.ultralytics.com/glossary/edge-ai).
+- **Faster CPU Inference:** YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **ProgLoss + STAL:** A progressive loss and a small-target-aware label assignment strategy yield notable improvements in small-object recognition, which is critical for [drone operations](https://www.ultralytics.com/blog/computer-vision-applications-ai-drone-uav-operations) and remote sensing.
 - **Multi-Task Versatility:** Unlike PP-YOLOE+, which focuses strictly on detection, YOLO26 natively supports [instance segmentation](https://docs.ultralytics.com/tasks/segment), [image classification](https://docs.ultralytics.com/tasks/classify), [pose estimation](https://docs.ultralytics.com/tasks/pose), and [oriented bounding boxes (OBB)](https://docs.ultralytics.com/tasks/obb).
 

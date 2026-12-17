@@ -1,7 +1,7 @@
 ---
 title: EfficientDet vs DAMO-YOLO Comparison
 comments: true
-description: "EfficientDet vs DAMO-YOLO: compare BiFPN compound scaling with NAS-searched backbones and ZeroHead on COCO mAP, T4 TensorRT latency, and deployment fit."
+description: "EfficientDet vs DAMO-YOLO: compare BiFPN compound scaling with NAS-searched backbones and ZeroHead on COCO mAP, RTX PRO 6000 TensorRT latency, and deployment fit."
 keywords: EfficientDet, DAMO-YOLO, object detection, model comparison, EfficientNet, BiFPN, real-time inference, AI, computer vision, deep learning, Ultralytics
 ---
 
@@ -57,21 +57,23 @@ DAMO-YOLO stands out for its GPU inference speed, engineered for deployment on N
 
 Understanding the empirical trade-offs is essential for selecting a model. The table below compares the EfficientDet family against the DAMO-YOLO series across crucial [performance metrics](https://docs.ultralytics.com/guides/yolo-performance-metrics).
 
-| Model           | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| --------------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| EfficientDet-d0 | 512                         | 34.6                              | -                                    | 3.92                                      | **3.9**                  | **2.54**                |
-| EfficientDet-d1 | 640                         | 40.5                              | -                                    | 7.31                                      | 6.6                      | 6.1                     |
-| EfficientDet-d2 | 768                         | 43.0                              | -                                    | 10.92                                     | 8.1                      | 11.0                    |
-| EfficientDet-d3 | 896                         | 47.5                              | -                                    | 19.59                                     | 12.0                     | 24.9                    |
-| EfficientDet-d4 | 1024                        | 49.7                              | -                                    | 33.55                                     | 20.7                     | 55.2                    |
-| EfficientDet-d5 | 1280                        | 51.5                              | -                                    | 67.86                                     | 33.7                     | 130.0                   |
-| EfficientDet-d6 | 1280                        | 52.6                              | -                                    | 89.29                                     | 51.9                     | 226.0                   |
-| EfficientDet-d7 | 1536                        | **53.7**                          | -                                    | 128.07                                    | 51.9                     | 325.0                   |
-|                 |                             |                                   |                                      |                                           |                          |                         |
-| DAMO-YOLOt      | 640                         | 42.0                              | -                                    | **2.32**                                  | 8.5                      | 18.1                    |
-| DAMO-YOLOs      | 640                         | 46.0                              | -                                    | 3.45                                      | 16.3                     | 37.8                    |
-| DAMO-YOLOm      | 640                         | 49.2                              | -                                    | 5.09                                      | 28.2                     | 61.8                    |
-| DAMO-YOLOl      | 640                         | 50.8                              | -                                    | 7.18                                      | 42.1                     | 97.3                    |
+| Model           | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| --------------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| EfficientDet-d0 | 512                         | 34.6                              | **10.12**                      | 0.798                          | **3.9**                  | **2.54**                |
+| EfficientDet-d1 | 640                         | 40.5                              | 21.12                          | 1.199                          | 6.6                      | 6.1                     |
+| EfficientDet-d2 | 768                         | 43.0                              | 37.26                          | 1.572                          | 8.1                      | 11.0                    |
+| EfficientDet-d3 | 896                         | 47.5                              | 100.29                         | 2.527                          | 12.0                     | 24.9                    |
+| EfficientDet-d4 | 1024                        | 49.7                              | 206.78                         | 3.882                          | 20.7                     | 55.2                    |
+| EfficientDet-d5 | 1280                        | 51.5                              | 575.62                         | 7.503                          | 33.7                     | 130.0                   |
+| EfficientDet-d6 | 1280                        | 52.6                              | 912.38                         | 11.694                         | 51.9                     | 226.0                   |
+| EfficientDet-d7 | 1536                        | **53.7**                          | 1400.23                        | 15.770                         | 51.9                     | 325.0                   |
+|                 |                             |                                   |                                |                                |                          |                         |
+| DAMO-YOLOt      | 640                         | 42.0                              | 15.84                          | **0.452**                      | 8.5                      | 18.1                    |
+| DAMO-YOLOs      | 640                         | 46.0                              | 27.06                          | 0.616                          | 16.3                     | 37.8                    |
+| DAMO-YOLOm      | 640                         | 49.2                              | 39.82                          | 0.937                          | 28.2                     | 61.8                    |
+| DAMO-YOLOl      | 640                         | 50.8                              | 59.50                          | 1.301                          | 42.1                     | 97.3                    |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 !!! tip "Analyzing the Data"
 
@@ -98,7 +100,7 @@ Choosing between EfficientDet and DAMO-YOLO depends on your specific project req
 For most new projects, Ultralytics YOLO26 offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing.
-- **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26's up to 43% faster CPU inference (YOLO26n vs YOLO11n) provides a clear advantage.
+- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL significantly boost accuracy on tiny objects.
 
 ## The Ultralytics Advantage: Advancing Beyond Legacy Models
@@ -127,7 +129,7 @@ model.export(format="onnx")
 For developers evaluating EfficientDet or DAMO-YOLO, Ultralytics YOLO26 is the natural next step. Released in January 2026, it introduces several new capabilities:
 
 - **End-to-End NMS-Free Design:** Building on [YOLOv10](https://docs.ultralytics.com/models/yolov10)'s NMS-free training, YOLO26's native [one-to-one head](https://docs.ultralytics.com/guides/end2end-detection) (`nms=False`) eliminates the need for NMS post-processing. This means simpler deployment architectures and consistent latency across diverse hardware.
-- **Up to 43% Faster CPU Inference:** For edge deployments without powerful GPUs, which DAMO-YOLO was not designed for, YOLO26 is optimized for standard CPUs, where YOLO26n runs up to 43% faster than YOLO11n.
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **MuSGD Optimizer:** Bringing LLM training techniques to computer vision, YOLO26 incorporates the MuSGD optimizer (inspired by Moonshot AI) for stable training and rapid convergence, compared to the more sensitive training setup of EfficientDet.
 - **DFL Removal:** The removal of Distribution Focal Loss simplifies the export process and improves compatibility with low-power edge devices such as the [Raspberry Pi](https://docs.ultralytics.com/guides/raspberry-pi).
 - **ProgLoss + STAL:** A progressive loss and a small-target-aware label assignment strategy yield notable improvements in small-object recognition, an area where older architectures traditionally struggle.

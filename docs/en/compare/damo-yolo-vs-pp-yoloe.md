@@ -59,20 +59,22 @@ PP-YOLOE+ relies on the more traditional but effective CSPRepResNet. While this 
 
 When evaluating these models for production, the balance between accuracy (mAP), inference speed, and parameter size is critical. Below is a direct comparison of their primary variants.
 
-| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| DAMO-YOLOt | 640                         | 42.0                              | -                                    | **2.32**                                  | 8.5                      | 18.1                    |
-| DAMO-YOLOs | 640                         | 46.0                              | -                                    | 3.45                                      | 16.3                     | 37.8                    |
-| DAMO-YOLOm | 640                         | 49.2                              | -                                    | 5.09                                      | 28.2                     | 61.8                    |
-| DAMO-YOLOl | 640                         | 50.8                              | -                                    | 7.18                                      | 42.1                     | 97.3                    |
-|            |                             |                                   |                                      |                                           |                          |                         |
-| PP-YOLOE+t | 640                         | 39.9                              | -                                    | 2.84                                      | **4.85**                 | 19.15                   |
-| PP-YOLOE+s | 640                         | 43.7                              | -                                    | 2.62                                      | 7.93                     | **17.36**               |
-| PP-YOLOE+m | 640                         | 49.8                              | -                                    | 5.56                                      | 23.43                    | 49.91                   |
-| PP-YOLOE+l | 640                         | 52.9                              | -                                    | 8.36                                      | 52.2                     | 110.07                  |
-| PP-YOLOE+x | 640                         | **54.7**                          | -                                    | 14.3                                      | 98.42                    | 206.59                  |
+| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| DAMO-YOLOt | 640                         | 42.0                              | **15.84**                      | **0.452**                      | 8.5                      | 18.1                    |
+| DAMO-YOLOs | 640                         | 46.0                              | 27.06                          | 0.616                          | 16.3                     | 37.8                    |
+| DAMO-YOLOm | 640                         | 49.2                              | 39.82                          | 0.937                          | 28.2                     | 61.8                    |
+| DAMO-YOLOl | 640                         | 50.8                              | 59.50                          | 1.301                          | 42.1                     | 97.3                    |
+|            |                             |                                   |                                |                                |                          |                         |
+| PP-YOLOE+t | 640                         | 39.9                              | 20.03                          | 0.584                          | **4.85**                 | 19.15                   |
+| PP-YOLOE+s | 640                         | 43.7                              | 17.00                          | 0.537                          | 7.93                     | **17.36**               |
+| PP-YOLOE+m | 640                         | 49.8                              | 40.97                          | 1.021                          | 23.43                    | 49.91                   |
+| PP-YOLOE+l | 640                         | 52.9                              | 68.45                          | 1.470                          | 52.2                     | 110.07                  |
+| PP-YOLOE+x | 640                         | **54.7**                          | 132.92                         | 2.183                          | 98.42                    | 206.59                  |
 
-As the table illustrates, DAMO-YOLO delivers higher accuracy at the tiny (t) and small (s) scales, and DAMO-YOLOt posts the lowest T4 TensorRT latency of any model here, thanks to its NAS-optimized backbones. However, PP-YOLOE+ scales well into the medium (m) and large (l) tiers, reaching higher mAP scores at a slight cost to T4 TensorRT speed.
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+
+DAMO-YOLOt reaches 42.0 mAP at 0.452 ms per image on the RTX PRO 6000. PP-YOLOE+s reaches 43.7 mAP at 0.537 ms per image.
 
 ### Memory Requirements and Training Efficiency
 
@@ -96,7 +98,7 @@ While DAMO-YOLO and PP-YOLOE+ each offer specific advantages, developers seeking
 
 When upgrading your computer vision pipeline, **Ultralytics YOLO26** offers a streamlined developer experience:
 
-- **Up to 43% Faster CPU Inference:** With the complete removal of Distribution Focal Loss (DFL), YOLO26n runs up to 43% faster on CPU than YOLO11n, suiting edge CPUs and low-power IoT devices.
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **Improved Small Object Detection:** The ProgLoss objective and STAL label assignment improve small-object recognition, which is vital for [aerial imagery](https://www.ultralytics.com/blog/12-aerial-imagery-use-cases-powered-by-computer-vision).
 - **Extensive Versatility:** Unlike PP-YOLOE+ which focuses strictly on detection, YOLO26 also handles [pose estimation](https://docs.ultralytics.com/tasks/pose), [oriented bounding boxes (OBB)](https://docs.ultralytics.com/tasks/obb), and semantic segmentation with task-specific architectural improvements.
 

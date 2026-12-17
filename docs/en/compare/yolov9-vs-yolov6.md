@@ -1,7 +1,7 @@
 ---
 title: YOLOv9 vs YOLOv6-3.0 Comparison
 comments: true
-description: Compare YOLOv9 and Meituan YOLOv6-3.0 for object detection, from PGI and GELAN versus RepVGG-style blocks and BiC to COCO mAP, T4 speed, and use cases.
+description: Compare YOLOv9 and Meituan YOLOv6-3.0 for object detection, from PGI and GELAN versus RepVGG-style blocks and BiC to COCO mAP, RTX PRO 6000 speed, and use cases.
 keywords: YOLOv9, YOLOv6-3.0, object detection, model comparison, deep learning, computer vision, performance benchmarks, real-time AI, efficient algorithms, Ultralytics documentation
 ---
 
@@ -47,26 +47,28 @@ YOLOv6-3.0 distinguishes itself through its RepOptimizer and Anchor-Aided Traini
 
 When evaluating these models on the standard [COCO dataset](https://docs.ultralytics.com/datasets/detect/coco), distinct trade-offs emerge between accuracy and raw inference speed.
 
-| Model       | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ----------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| YOLOv9t     | 640                         | 38.3                              | -                                    | 2.3                                       | **2.0**                  | **7.7**                 |
-| YOLOv9s     | 640                         | 46.8                              | -                                    | 3.54                                      | 7.2                      | 26.7                    |
-| YOLOv9m     | 640                         | 51.4                              | -                                    | 6.43                                      | 20.1                     | 76.8                    |
-| YOLOv9c     | 640                         | 53.0                              | -                                    | 7.16                                      | 25.5                     | 102.8                   |
-| YOLOv9e     | 640                         | **55.6**                          | -                                    | 16.77                                     | 58.1                     | 192.5                   |
-|             |                             |                                   |                                      |                                           |                          |                         |
-| YOLOv6-3.0n | 640                         | 37.5                              | -                                    | **1.17**                                  | 4.7                      | 11.4                    |
-| YOLOv6-3.0s | 640                         | 45.0                              | -                                    | 2.66                                      | 18.5                     | 45.3                    |
-| YOLOv6-3.0m | 640                         | 50.0                              | -                                    | 5.28                                      | 34.9                     | 85.8                    |
-| YOLOv6-3.0l | 640                         | 52.8                              | -                                    | 8.95                                      | 59.6                     | 150.7                   |
+| Model       | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ----------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| YOLOv9t     | 640                         | 38.3                              | 11.19                          | 0.767                          | **2.0**                  | **7.7**                 |
+| YOLOv9s     | 640                         | 46.8                              | 23.50                          | 0.890                          | 7.2                      | 26.7                    |
+| YOLOv9m     | 640                         | 51.4                              | 60.96                          | 1.107                          | 20.1                     | 76.8                    |
+| YOLOv9c     | 640                         | 53.0                              | 73.07                          | 1.188                          | 25.5                     | 102.8                   |
+| YOLOv9e     | 640                         | **55.6**                          | 174.56                         | 2.459                          | 58.1                     | 192.5                   |
+|             |                             |                                   |                                |                                |                          |                         |
+| YOLOv6-3.0n | 640                         | 37.5                              | **6.94**                       | **0.285**                      | 4.7                      | 11.4                    |
+| YOLOv6-3.0s | 640                         | 45.0                              | 24.38                          | 0.466                          | 18.5                     | 45.3                    |
+| YOLOv6-3.0m | 640                         | 50.0                              | 50.50                          | 0.844                          | 34.9                     | 85.8                    |
+| YOLOv6-3.0l | 640                         | 52.8                              | 88.72                          | 1.565                          | 59.6                     | 150.7                   |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 ### Technical Analysis
 
-While YOLOv6-3.0n takes the crown for raw speed on T4 hardware (1.17ms), YOLOv9t manages to extract a slightly higher mAP (38.3%) while using less than half the parameters (2.0M vs 4.7M) and significantly fewer [FLOPs](https://www.ultralytics.com/glossary/flops). For complex, high-accuracy requirements, the largest model, YOLOv9e, reaches 55.6% mAP, illustrating the power of the PGI architecture in deep networks.
+YOLOv6-3.0n reaches 37.5 mAP at 0.285 ms per image on the RTX PRO 6000. YOLOv9t reaches 38.3 mAP at 0.767 ms per image.
 
 !!! tip "Future-Proof Your Project with YOLO26"
 
-    If you are starting a new computer vision project, Ultralytics recommends **[YOLO26](https://platform.ultralytics.com/ultralytics/yolo26)**. Released in January 2026, it features a native **End-to-End NMS-Free Design** (`nms=False`) that eliminates [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing latency, and YOLO26n delivers up to **43% faster CPU inference** than YOLO11n.
+    If you are starting a new computer vision project, Ultralytics recommends **[YOLO26](https://platform.ultralytics.com/ultralytics/yolo26)**. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 
 ## The Ultralytics Ecosystem Advantage
 

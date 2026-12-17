@@ -1,7 +1,7 @@
 ---
 title: YOLOv6-3.0 vs YOLOv5 Comparison
 comments: true
-description: Compare YOLOv6-3.0 and Ultralytics YOLOv5 for object detection, including architectures, COCO mAP, T4 TensorRT speed, export options, and deployment use cases.
+description: Compare YOLOv6-3.0 and Ultralytics YOLOv5 for object detection, including architectures, COCO mAP, RTX PRO 6000 TensorRT speed, export options, and deployment use cases.
 keywords: YOLOv5, YOLOv6-3.0, object detection, model comparison, computer vision, mAP, inference speed, real-time detection, Ultralytics, YOLO models
 ---
 
@@ -56,22 +56,24 @@ YOLOv5 is not just limited to [object detection](https://docs.ultralytics.com/ta
 
 The table below outlines the performance metrics of both architectures when evaluated on the standard [COCO dataset](https://cocodataset.org/). Notice how the models balance the trade-off between mean average precision and inference speed across different environments.
 
-| Model       | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ----------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| YOLOv6-3.0n | 640                         | 37.5                              | -                                    | 1.17                                      | 4.7                      | 11.4                    |
-| YOLOv6-3.0s | 640                         | 45.0                              | -                                    | 2.66                                      | 18.5                     | 45.3                    |
-| YOLOv6-3.0m | 640                         | 50.0                              | -                                    | 5.28                                      | 34.9                     | 85.8                    |
-| YOLOv6-3.0l | 640                         | **52.8**                          | -                                    | 8.95                                      | 59.6                     | 150.7                   |
-|             |                             |                                   |                                      |                                           |                          |                         |
-| YOLOv5n     | 640                         | 28.0                              | -                                    | **1.12**                                  | **1.9**                  | **4.5**                 |
-| YOLOv5s     | 640                         | 37.4                              | -                                    | 1.92                                      | 7.2                      | 16.5                    |
-| YOLOv5m     | 640                         | 45.4                              | -                                    | 4.03                                      | 21.2                     | 49.0                    |
-| YOLOv5l     | 640                         | 49.0                              | -                                    | 6.61                                      | 46.5                     | 109.1                   |
-| YOLOv5x     | 640                         | 50.7                              | -                                    | 11.89                                     | 86.7                     | 205.7                   |
+| Model       | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ----------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| YOLOv6-3.0n | 640                         | 37.5                              | 6.94                           | 0.285                          | 4.7                      | 11.4                    |
+| YOLOv6-3.0s | 640                         | 45.0                              | 24.38                          | 0.466                          | 18.5                     | 45.3                    |
+| YOLOv6-3.0m | 640                         | 50.0                              | 50.50                          | 0.844                          | 34.9                     | 85.8                    |
+| YOLOv6-3.0l | 640                         | **52.8**                          | 88.72                          | 1.565                          | 59.6                     | 150.7                   |
+|             |                             |                                   |                                |                                |                          |                         |
+| YOLOv5n     | 640                         | 28.0                              | **4.53**                       | **0.266**                      | **1.9**                  | **4.5**                 |
+| YOLOv5s     | 640                         | 37.4                              | 11.02                          | 0.367                          | 7.2                      | 16.5                    |
+| YOLOv5m     | 640                         | 45.4                              | 30.16                          | 0.674                          | 21.2                     | 49.0                    |
+| YOLOv5l     | 640                         | 49.0                              | 63.42                          | 1.104                          | 46.5                     | 109.1                   |
+| YOLOv5x     | 640                         | 50.7                              | 123.80                         | 1.688                          | 86.7                     | 205.7                   |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 ### Analysis
 
-YOLOv6-3.0 achieves higher mAP at comparable sizes and is heavily optimized for TensorRT pipelines on T4 GPUs. However, YOLOv5 offers a **Well-Maintained Ecosystem** that supports direct export to multiple formats, including [ONNX](https://onnx.ai/), CoreML, and LiteRT. This **Performance Balance** lets YOLOv5 run reliably not just on dedicated servers, but also on mobile devices and edge computing environments like the [Raspberry Pi](https://www.raspberrypi.org/).
+YOLOv6-3.0 achieves higher mAP at comparable sizes and is heavily optimized for TensorRT pipelines on RTX PRO 6000 GPUs. However, YOLOv5 offers a **Well-Maintained Ecosystem** that supports direct export to multiple formats, including [ONNX](https://onnx.ai/), CoreML, and LiteRT. This **Performance Balance** lets YOLOv5 run reliably not just on dedicated servers, but also on mobile devices and edge computing environments like the [Raspberry Pi](https://www.raspberrypi.org/).
 
 ## Code Example: Training with Ultralytics
 
@@ -110,7 +112,7 @@ YOLO26 is designed for edge-first vision AI and introduces an optional **End-to-
 Key innovations in YOLO26 include:
 
 - **MuSGD Optimizer:** A hybrid of SGD and Muon, bringing large language model (LLM) training stability to computer vision for faster, more reliable convergence.
-- **Up to 43% Faster CPU Inference:** [YOLO26n](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n) runs up to 43% faster on CPU than YOLO11n, which helps in environments without dedicated accelerators.
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **DFL Removal:** The removal of Distribution Focal Loss simplifies the export process and enhances compatibility with low-power edge devices.
 - **ProgLoss + STAL:** Progressive Loss and small-target-aware label assignment improve small-object recognition, crucial for aerial imagery and smart city IoT sensors.
 

@@ -1,7 +1,7 @@
 ---
 title: RTDETRv2 vs DAMO-YOLO Comparison
 comments: true
-description: "RTDETRv2 vs DAMO-YOLO: compare an NMS-free real-time detection transformer with a NAS-designed CNN on COCO mAP, T4 latency, parameters, and use cases."
+description: "RTDETRv2 vs DAMO-YOLO: compare an NMS-free real-time detection transformer with a NAS-designed CNN on COCO mAP, RTX PRO 6000 latency, parameters, and use cases."
 keywords: RTDETRv2, DAMO-YOLO, object detection, model comparison, Ultralytics, computer vision, real-time detection, AI models, deep learning
 ---
 
@@ -33,17 +33,19 @@ DAMO-YOLO, on the other hand, remains rooted in the CNN-based YOLO lineage but i
 
 When evaluating models for deployment, [performance metrics](https://docs.ultralytics.com/guides/yolo-performance-metrics) such as mean Average Precision (mAP), inference speed, and parameter count are paramount. The table below compares the two model families.
 
-| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| RTDETRv2-s | 640                         | 48.1                              | -                                    | 5.03                                      | 20                       | 60                      |
-| RTDETRv2-m | 640                         | 51.9                              | -                                    | 7.51                                      | 36                       | 100                     |
-| RTDETRv2-l | 640                         | 53.4                              | -                                    | 9.76                                      | 42                       | 136                     |
-| RTDETRv2-x | 640                         | **54.3**                          | -                                    | 15.03                                     | 76                       | 259                     |
-|            |                             |                                   |                                      |                                           |                          |                         |
-| DAMO-YOLOt | 640                         | 42.0                              | -                                    | **2.32**                                  | **8.5**                  | **18.1**                |
-| DAMO-YOLOs | 640                         | 46.0                              | -                                    | 3.45                                      | 16.3                     | 37.8                    |
-| DAMO-YOLOm | 640                         | 49.2                              | -                                    | 5.09                                      | 28.2                     | 61.8                    |
-| DAMO-YOLOl | 640                         | 50.8                              | -                                    | 7.18                                      | 42.1                     | 97.3                    |
+| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| RTDETRv2-s | 640                         | 48.1                              | 45.25                          | 0.770                          | 20                       | 60                      |
+| RTDETRv2-m | 640                         | 51.9                              | 69.75                          | 1.065                          | 36                       | 100                     |
+| RTDETRv2-l | 640                         | 53.4                              | 97.84                          | 1.416                          | 42                       | 136                     |
+| RTDETRv2-x | 640                         | **54.3**                          | 156.33                         | 1.999                          | 76                       | 259                     |
+|            |                             |                                   |                                |                                |                          |                         |
+| DAMO-YOLOt | 640                         | 42.0                              | **15.84**                      | **0.452**                      | **8.5**                  | **18.1**                |
+| DAMO-YOLOs | 640                         | 46.0                              | 27.06                          | 0.616                          | 16.3                     | 37.8                    |
+| DAMO-YOLOm | 640                         | 49.2                              | 39.82                          | 0.937                          | 28.2                     | 61.8                    |
+| DAMO-YOLOl | 640                         | 50.8                              | 59.50                          | 1.301                          | 42.1                     | 97.3                    |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 ### Analysis of Results
 
@@ -93,7 +95,7 @@ Choosing between these architectures depends on your specific project requiremen
 
 While both RTDETRv2 and DAMO-YOLO have their merits, the field of computer vision advances rapidly. For new projects, the latest **Ultralytics YOLO26** combines speed, accuracy, and developer experience.
 
-YOLO26 adopts an [End-to-End NMS-Free Design](https://docs.ultralytics.com/guides/end2end-detection), capturing the primary benefit of transformers without their heavy computational overhead. It incorporates the **MuSGD Optimizer**, inspired by [Large Language Model](https://www.ultralytics.com/glossary/large-language-model-llm) training, for stable, fast convergence. With **DFL Removal** (Distribution Focal Loss removed for simplified export and better edge and low-power device compatibility), YOLO26n achieves up to **43% faster CPU inference** than YOLO11n, making it a strong choice for [edge computing](https://www.ultralytics.com/glossary/edge-computing). **[ProgLoss + STAL](https://www.ultralytics.com/blog/how-ultralytics-yolo26-trains-smarter-with-progloss-stal-and-musgd)** (Progressive Loss and small-target-aware label assignment) also yields notable improvements in small-object recognition, critical for IoT, robotics, and aerial imagery.
+YOLO26 adopts an [End-to-End NMS-Free Design](https://docs.ultralytics.com/guides/end2end-detection), capturing the primary benefit of transformers without their heavy computational overhead. It incorporates the **MuSGD Optimizer**, inspired by [Large Language Model](https://www.ultralytics.com/glossary/large-language-model-llm) training, for stable, fast convergence. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms). **[ProgLoss + STAL](https://www.ultralytics.com/blog/how-ultralytics-yolo26-trains-smarter-with-progloss-stal-and-musgd)** (Progressive Loss and small-target-aware label assignment) also yields notable improvements in small-object recognition, critical for IoT, robotics, and aerial imagery.
 
 Unlike models limited strictly to bounding boxes, the YOLO26 family supports tasks ranging from [instance segmentation](https://docs.ultralytics.com/tasks/segment) and [pose estimation](https://docs.ultralytics.com/tasks/pose) to [oriented bounding boxes (OBB)](https://docs.ultralytics.com/tasks/obb), all managed through the Ultralytics Platform.
 

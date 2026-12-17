@@ -1,7 +1,7 @@
 ---
 title: YOLOv6-3.0 vs PP-YOLOE+ Comparison
 comments: true
-description: Compare YOLOv6-3.0 and PP-YOLOE+ for object detection, including architectures, COCO mAP and T4 TensorRT speed, framework trade-offs, and ideal use cases.
+description: Compare YOLOv6-3.0 and PP-YOLOE+ for object detection, including architectures, COCO mAP and RTX PRO 6000 TensorRT speed, framework trade-offs, and ideal use cases.
 keywords: YOLOv6-3.0, PP-YOLOE+, object detection, model comparison, computer vision, AI models, inference speed, accuracy, architecture, benchmarking
 ---
 
@@ -51,18 +51,20 @@ PP-YOLOE+ is an **anchor-free** detector that introduces a dynamic label assignm
 
 Evaluating these models requires looking at their balance of [mean average precision (mAP)](https://docs.ultralytics.com/guides/yolo-performance-metrics) and inference speed. The table below highlights their performance on the COCO validation dataset.
 
-| Model       | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ----------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| YOLOv6-3.0n | 640                         | 37.5                              | -                                    | **1.17**                                  | **4.7**                  | **11.4**                |
-| YOLOv6-3.0s | 640                         | 45.0                              | -                                    | 2.66                                      | 18.5                     | 45.3                    |
-| YOLOv6-3.0m | 640                         | 50.0                              | -                                    | 5.28                                      | 34.9                     | 85.8                    |
-| YOLOv6-3.0l | 640                         | 52.8                              | -                                    | 8.95                                      | 59.6                     | 150.7                   |
-|             |                             |                                   |                                      |                                           |                          |                         |
-| PP-YOLOE+t  | 640                         | 39.9                              | -                                    | 2.84                                      | 4.85                     | 19.15                   |
-| PP-YOLOE+s  | 640                         | 43.7                              | -                                    | 2.62                                      | 7.93                     | 17.36                   |
-| PP-YOLOE+m  | 640                         | 49.8                              | -                                    | 5.56                                      | 23.43                    | 49.91                   |
-| PP-YOLOE+l  | 640                         | 52.9                              | -                                    | 8.36                                      | 52.2                     | 110.07                  |
-| PP-YOLOE+x  | 640                         | **54.7**                          | -                                    | 14.3                                      | 98.42                    | 206.59                  |
+| Model       | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ----------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| YOLOv6-3.0n | 640                         | 37.5                              | **6.94**                       | **0.285**                      | **4.7**                  | **11.4**                |
+| YOLOv6-3.0s | 640                         | 45.0                              | 24.38                          | 0.466                          | 18.5                     | 45.3                    |
+| YOLOv6-3.0m | 640                         | 50.0                              | 50.50                          | 0.844                          | 34.9                     | 85.8                    |
+| YOLOv6-3.0l | 640                         | 52.8                              | 88.72                          | 1.565                          | 59.6                     | 150.7                   |
+|             |                             |                                   |                                |                                |                          |                         |
+| PP-YOLOE+t  | 640                         | 39.9                              | 20.03                          | 0.584                          | 4.85                     | 19.15                   |
+| PP-YOLOE+s  | 640                         | 43.7                              | 17.00                          | 0.537                          | 7.93                     | 17.36                   |
+| PP-YOLOE+m  | 640                         | 49.8                              | 40.97                          | 1.021                          | 23.43                    | 49.91                   |
+| PP-YOLOE+l  | 640                         | 52.9                              | 68.45                          | 1.470                          | 52.2                     | 110.07                  |
+| PP-YOLOE+x  | 640                         | **54.7**                          | 132.92                         | 2.183                          | 98.42                    | 206.59                  |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 While both models show strong performance, YOLOv6-3.0 generally maintains a slight edge in raw TensorRT speed at smaller model sizes, making it effective for high-speed automated checkout or manufacturing defect detection. Conversely, PP-YOLOE+ scales well to larger parameter counts for maximum accuracy.
 
@@ -73,7 +75,7 @@ While YOLOv6-3.0 and PP-YOLOE+ are highly capable, the rapid evolution of [compu
 Released in January 2026, **YOLO26** is designed for edge-first and cloud deployment, with several advantages over older models:
 
 - **End-to-End NMS-Free Design:** Building on the foundations laid by [YOLOv10](https://docs.ultralytics.com/models/yolov10), YOLO26's optional one-to-one head (`nms=False`) skips [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) during post-processing. This simplifies deployment logic and reduces latency variability in crowded scenes.
-- **Up to 43% Faster CPU Inference:** With Distribution Focal Loss (DFL) removed, [YOLO26n](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n) runs up to 43% faster on CPU than YOLO11n, which suits IoT devices and mobile applications.
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **MuSGD Optimizer:** Inspired by large language model (LLM) training techniques (like Moonshot AI's Kimi K2), the hybrid **MuSGD** optimizer combines SGD and Muon for stable, efficient training.
 - **ProgLoss + STAL:** Progressive Loss and small-target-aware label assignment improve small-object recognition, a critical factor for [drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) and aerial surveillance.
 - **Versatility Across Tasks:** Unlike YOLOv6-3.0 which is heavily focused on detection, YOLO26 supports [instance segmentation](https://docs.ultralytics.com/tasks/segment), semantic segmentation, depth estimation, [classification](https://docs.ultralytics.com/tasks/classify), [pose estimation](https://docs.ultralytics.com/tasks/pose), and [Oriented Bounding Box (OBB)](https://docs.ultralytics.com/tasks/obb) detection out of the box.
@@ -108,7 +110,7 @@ Choosing the right model dictates the success of your deployment pipeline.
 
 ### YOLOv6-3.0 Use Cases
 
-- **High-Speed Manufacturing:** Environments where industrial cameras feed directly into dedicated NVIDIA T4 or A100 GPUs, requiring consistent inference under 5ms.
+- **High-Speed Manufacturing:** Environments where industrial cameras feed directly into dedicated NVIDIA RTX PRO 6000 GPUs, requiring consistent inference under 5ms.
 - **Server-Side Video Analytics:** Processing multiple dense video streams where pure GPU throughput is the primary bottleneck.
 
 ### PP-YOLOE+ Use Cases

@@ -67,23 +67,25 @@ YOLO26 incorporates **ProgLoss + STAL** (Progressive Loss and Small-Target-Aware
 
 ## Performance Comparison
 
-The balance between accuracy (mAP), parameter count, computational complexity (FLOPs), and speed drives hardware selection. YOLO26 specifically targets CPU inference, with YOLO26n reaching up to **43% faster CPU inference** than YOLO11n.
+The balance between accuracy (mAP), parameter count, computational complexity (FLOPs), and speed drives hardware selection. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 
-| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| [YOLO11n](https://platform.ultralytics.com/ultralytics/yolo11/yolo11n) | 640                         | 39.5                              | 56.1                                 | **1.5**                                   | 2.6                      | 6.5                     |
-| [YOLO11s](https://platform.ultralytics.com/ultralytics/yolo11/yolo11s) | 640                         | 47.0                              | 90.0                                 | **2.5**                                   | **9.4**                  | 21.6                    |
-| [YOLO11m](https://platform.ultralytics.com/ultralytics/yolo11/yolo11m) | 640                         | 51.5                              | **183.2**                            | **4.7**                                   | **20.1**                 | **68.1**                |
-| [YOLO11l](https://platform.ultralytics.com/ultralytics/yolo11/yolo11l) | 640                         | 53.4                              | **238.6**                            | **6.2**                                   | 25.3                     | 87.2                    |
-| [YOLO11x](https://platform.ultralytics.com/ultralytics/yolo11/yolo11x) | 640                         | 54.7                              | **462.8**                            | **11.3**                                  | 56.9                     | 195.3                   |
-|                                                                        |                             |                                   |                                      |                                           |                          |                         |
-| [YOLO26n](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n) | 640                         | **40.9**                          | **38.9**                             | 1.7                                       | **2.4**                  | **5.5**                 |
-| [YOLO26s](https://platform.ultralytics.com/ultralytics/yolo26/yolo26s) | 640                         | **48.6**                          | **87.2**                             | **2.5**                                   | 9.5                      | **20.9**                |
-| [YOLO26m](https://platform.ultralytics.com/ultralytics/yolo26/yolo26m) | 640                         | **53.1**                          | 220.0                                | **4.7**                                   | 20.4                     | 68.4                    |
-| [YOLO26l](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l) | 640                         | **55.0**                          | 286.2                                | **6.2**                                   | **24.8**                 | **86.8**                |
-| [YOLO26x](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x) | 640                         | **57.5**                          | 525.8                                | 11.8                                      | **55.7**                 | **194.4**               |
+| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| [YOLO11n](https://platform.ultralytics.com/ultralytics/yolo11/yolo11n) | 640                         | 39.5                              | 8.66                           | **0.399**                      | 2.6                      | 6.5                     |
+| [YOLO11s](https://platform.ultralytics.com/ultralytics/yolo11/yolo11s) | 640                         | 47.0                              | 19.01                          | **0.523**                      | **9.4**                  | 21.6                    |
+| [YOLO11m](https://platform.ultralytics.com/ultralytics/yolo11/yolo11m) | 640                         | 51.5                              | 48.47                          | **0.898**                      | **20.1**                 | **68.1**                |
+| [YOLO11l](https://platform.ultralytics.com/ultralytics/yolo11/yolo11l) | 640                         | 53.4                              | 60.03                          | 1.269                          | 25.3                     | 87.2                    |
+| [YOLO11x](https://platform.ultralytics.com/ultralytics/yolo11/yolo11x) | 640                         | 54.7                              | 127.95                         | **1.854**                      | 56.9                     | 195.3                   |
+|                                                                        |                             |                                   |                                |                                |                          |                         |
+| [YOLO26n](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n) | 640                         | **40.9**                          | **5.49**                       | 0.447                          | **2.4**                  | **5.5**                 |
+| [YOLO26s](https://platform.ultralytics.com/ultralytics/yolo26/yolo26s) | 640                         | **48.6**                          | **15.83**                      | 0.592                          | 9.5                      | **20.9**                |
+| [YOLO26m](https://platform.ultralytics.com/ultralytics/yolo26/yolo26m) | 640                         | **53.1**                          | **47.82**                      | 0.924                          | 20.4                     | 68.4                    |
+| [YOLO26l](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l) | 640                         | **55.0**                          | **59.54**                      | **1.251**                      | **24.8**                 | **86.8**                |
+| [YOLO26x](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x) | 640                         | **57.5**                          | **125.82**                     | 1.859                          | **55.7**                 | **194.4**               |
 
-YOLO26n gains 1.4 mAP over YOLO11n (40.9 vs 39.5) while cutting CPU inference time from 56.1 ms to 38.9 ms with [ONNX Runtime](https://onnxruntime.ai/). YOLO26 is more accurate at every size; at the m, l, and x scales, YOLO11 remains faster on CPU, while T4 TensorRT latency is similar across the two families.
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLO26 uses its default detection head with external NMS.
+
+YOLO11n reaches 39.5 mAP at 0.399 ms per image on the RTX PRO 6000. YOLO26n reaches 40.9 mAP at 0.447 ms per image.
 
 !!! tip "Exporting for Maximum Speed"
 
@@ -95,7 +97,7 @@ Choosing between YOLO11 and YOLO26 largely depends on your specific infrastructu
 
 ### Edge Computing and IoT
 
-For applications constrained by power and hardware, such as smart agriculture monitoring via drones or local [security alarm systems](https://docs.ultralytics.com/guides/security-alarm-system), **YOLO26** is the better fit. DFL removal and up to 43% faster CPU inference (YOLO26n vs YOLO11n) let you run complex vision models on devices without dedicated GPUs while maintaining high frame rates.
+For applications constrained by power and hardware, such as smart agriculture monitoring via drones or local [security alarm systems](https://docs.ultralytics.com/guides/security-alarm-system), **YOLO26** is the better fit. Use the CPU column to compare inference time at the listed input resolution.
 
 ### Cloud and Enterprise Scale
 

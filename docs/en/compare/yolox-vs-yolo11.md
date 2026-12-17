@@ -1,7 +1,7 @@
 ---
 title: YOLOX vs YOLO11 Comparison
 comments: true
-description: Compare Megvii YOLOX and Ultralytics YOLO11 for object detection, covering anchor-free designs, COCO mAP, CPU and T4 speed, parameter efficiency, and tasks.
+description: Compare Megvii YOLOX and Ultralytics YOLO11 for object detection, covering anchor-free designs, COCO mAP, CPU and RTX PRO 6000 speed, parameter efficiency, and tasks.
 keywords: YOLO11, YOLOX, object detection, model comparison, computer vision, real-time detection, deep learning, architecture comparison, Ultralytics, AI models
 ---
 
@@ -45,20 +45,22 @@ Furthermore, YOLO11 is fully integrated into the [Ultralytics Platform](https://
 
 When comparing these models, the balance of performance becomes clear. YOLO11 achieves higher mean Average Precision (mAP) with significantly fewer parameters and FLOPs in most size categories compared to its YOLOX counterparts.
 
-| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| YOLOXnano                                                              | 416                         | 25.8                              | -                                    | -                                         | **0.91**                 | **1.08**                |
-| YOLOXtiny                                                              | 416                         | 32.8                              | -                                    | -                                         | 5.06                     | 6.45                    |
-| YOLOXs                                                                 | 640                         | 40.5                              | -                                    | 2.56                                      | 9.0                      | 26.8                    |
-| YOLOXm                                                                 | 640                         | 46.9                              | -                                    | 5.43                                      | 25.3                     | 73.8                    |
-| YOLOXl                                                                 | 640                         | 49.7                              | -                                    | 9.04                                      | 54.2                     | 155.6                   |
-| YOLOXx                                                                 | 640                         | 51.1                              | -                                    | 16.1                                      | 99.1                     | 281.9                   |
-|                                                                        |                             |                                   |                                      |                                           |                          |                         |
-| [YOLO11n](https://platform.ultralytics.com/ultralytics/yolo11/yolo11n) | 640                         | 39.5                              | **56.1**                             | **1.5**                                   | 2.6                      | 6.5                     |
-| [YOLO11s](https://platform.ultralytics.com/ultralytics/yolo11/yolo11s) | 640                         | 47.0                              | 90.0                                 | 2.5                                       | 9.4                      | 21.6                    |
-| [YOLO11m](https://platform.ultralytics.com/ultralytics/yolo11/yolo11m) | 640                         | 51.5                              | 183.2                                | 4.7                                       | 20.1                     | 68.1                    |
-| [YOLO11l](https://platform.ultralytics.com/ultralytics/yolo11/yolo11l) | 640                         | 53.4                              | 238.6                                | 6.2                                       | 25.3                     | 87.2                    |
-| [YOLO11x](https://platform.ultralytics.com/ultralytics/yolo11/yolo11x) | 640                         | **54.7**                          | 462.8                                | 11.3                                      | 56.9                     | 195.3                   |
+| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| YOLOXnano                                                              | 416                         | 25.8                              | **1.77**                       | **0.292**                      | **0.91**                 | **1.08**                |
+| YOLOXtiny                                                              | 416                         | 32.8                              | 5.16                           | 0.346                          | 5.06                     | 6.45                    |
+| YOLOXs                                                                 | 640                         | 40.5                              | 17.46                          | 0.515                          | 9.0                      | 26.8                    |
+| YOLOXm                                                                 | 640                         | 46.9                              | 43.78                          | 0.848                          | 25.3                     | 73.8                    |
+| YOLOXl                                                                 | 640                         | 49.7                              | 87.49                          | 1.407                          | 54.2                     | 155.6                   |
+| YOLOXx                                                                 | 640                         | 51.1                              | 164.15                         | 2.074                          | 99.1                     | 281.9                   |
+|                                                                        |                             |                                   |                                |                                |                          |                         |
+| [YOLO11n](https://platform.ultralytics.com/ultralytics/yolo11/yolo11n) | 640                         | 39.5                              | 8.66                           | 0.399                          | 2.6                      | 6.5                     |
+| [YOLO11s](https://platform.ultralytics.com/ultralytics/yolo11/yolo11s) | 640                         | 47.0                              | 19.01                          | 0.523                          | 9.4                      | 21.6                    |
+| [YOLO11m](https://platform.ultralytics.com/ultralytics/yolo11/yolo11m) | 640                         | 51.5                              | 48.47                          | 0.898                          | 20.1                     | 68.1                    |
+| [YOLO11l](https://platform.ultralytics.com/ultralytics/yolo11/yolo11l) | 640                         | 53.4                              | 60.03                          | 1.269                          | 25.3                     | 87.2                    |
+| [YOLO11x](https://platform.ultralytics.com/ultralytics/yolo11/yolo11x) | 640                         | **54.7**                          | 127.95                         | 1.854                          | 56.9                     | 195.3                   |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 As demonstrated, YOLO11 models consistently outperform YOLOX in accuracy while maintaining a leaner parameter footprint. For instance, YOLO11m achieves a **51.5 mAP** with only **20.1M parameters**, whereas YOLOXx achieves a similar 51.1 mAP but requires **99.1M parameters**. This parameter efficiency reduces memory use during training and inference, making YOLO11 well suited to deployment on edge AI devices, avoiding the heavy CUDA memory requirements typical of older or transformer-based models like [RT-DETR](https://docs.ultralytics.com/models/rtdetr).
 
@@ -111,7 +113,7 @@ YOLO11 is a large step up from YOLOX, but the field of computer vision is advanc
 Released in January 2026, YOLO26 builds on YOLO11 and introduces several new features:
 
 - **End-to-End NMS-Free Design:** YOLO26's optional one-to-one head (`nms=False`) eliminates [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing for faster, simpler deployment pipelines (an approach first explored in [YOLOv10](https://docs.ultralytics.com/models/yolov10)).
-- **Up to 43% Faster CPU Inference:** With Distribution Focal Loss (DFL) removed and NMS-free inference, YOLO26n runs up to 43% faster than YOLO11n on CPU, which benefits low-power edge devices.
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **MuSGD Optimizer:** Inspired by LLM training innovations such as Moonshot AI's Kimi K2, the MuSGD optimizer (a hybrid of SGD and Muon) provides stable training and fast convergence.
 - **ProgLoss + STAL:** Progressive Loss and Small-Target-Aware Label Assignment (STAL) improve small-object detection, which is critical for [drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) and autonomous robotics.
 

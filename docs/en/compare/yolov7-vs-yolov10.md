@@ -39,21 +39,23 @@ YOLOv10 introduced consistent dual assignments for NMS-free training, changing t
 
 When analyzing model performance, it is important to evaluate the trade-offs between accuracy, speed, and computational weight. The following table showcases how different sizes of these models stack up against each other.
 
-| Model    | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| -------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| YOLOv7l  | 640                         | 51.4                              | -                                    | 6.84                                      | 36.9                     | 104.7                   |
-| YOLOv7x  | 640                         | 53.1                              | -                                    | 11.57                                     | 71.3                     | 189.9                   |
-|          |                             |                                   |                                      |                                           |                          |                         |
-| YOLOv10n | 640                         | 38.5                              | -                                    | **1.84**                                  | **2.3**                  | **6.7**                 |
-| YOLOv10s | 640                         | 46.3                              | -                                    | 2.49                                      | 7.2                      | 21.6                    |
-| YOLOv10m | 640                         | 51.1                              | -                                    | 4.74                                      | 15.4                     | 59.1                    |
-| YOLOv10b | 640                         | 52.5                              | -                                    | 5.74                                      | 19.1                     | 92.0                    |
-| YOLOv10l | 640                         | 53.2                              | -                                    | 7.28                                      | 24.4                     | 120.3                   |
-| YOLOv10x | 640                         | **54.4**                          | -                                    | 10.70                                     | 29.5                     | 160.4                   |
+| Model    | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| -------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| YOLOv7l  | 640                         | 51.4                              | 69.16                          | 1.074                          | 36.9                     | 104.7                   |
+| YOLOv7x  | 640                         | 53.1                              | 125.26                         | 1.610                          | 71.3                     | 189.9                   |
+|          |                             |                                   |                                |                                |                          |                         |
+| YOLOv10n | 640                         | 38.5                              | **9.08**                       | **0.433**                      | **2.3**                  | **6.7**                 |
+| YOLOv10s | 640                         | 46.3                              | 17.32                          | 0.575                          | 7.2                      | 21.6                    |
+| YOLOv10m | 640                         | 51.1                              | 41.81                          | 0.952                          | 15.4                     | 59.1                    |
+| YOLOv10b | 640                         | 52.5                              | 64.40                          | 1.089                          | 19.1                     | 92.0                    |
+| YOLOv10l | 640                         | 53.2                              | 83.23                          | 1.303                          | 24.4                     | 120.3                   |
+| YOLOv10x | 640                         | **54.4**                          | 119.55                         | 1.705                          | 29.5                     | 160.4                   |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLOv10 uses its NMS-free head.
 
 ### Analyzing the Trade-Offs
 
-The metrics above reveal a clear generational gap. While YOLOv7x delivers a strong mAP<sup>val</sup><sub>50-95</sub> of 53.1%, it requires 71.3M parameters and 189.9B FLOPs. In contrast, YOLOv10l exceeds that accuracy (53.2% mAP) while requiring roughly one-third of the parameters (24.4M) and significantly fewer FLOPs (120.3B). Furthermore, YOLOv10n runs at 1.84 ms on a T4 GPU with TensorRT, making it well suited to real-time video analytics and mobile applications.
+YOLOv10l reaches 53.2 mAP at 1.303 ms per image on the RTX PRO 6000. YOLOv7x reaches 53.1 mAP at 1.610 ms per image.
 
 ## Real-World Use Cases
 
@@ -117,7 +119,7 @@ Choosing between YOLOv7 and YOLOv10 depends on your specific project requirement
 For most new projects, [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26n runs up to 43% faster on CPU than YOLO11n.
+- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on tiny objects.
 
 ## The Future: Introducing YOLO26
@@ -127,7 +129,7 @@ While YOLOv7 and YOLOv10 are impressive milestones, the frontier of AI is always
 If you are starting a new computer vision project today, YOLO26 is the recommended architecture. It builds on its predecessors with several innovations:
 
 - **End-to-End NMS-Free Design:** Taking inspiration from YOLOv10, YOLO26's optional one-to-one head (`nms=False`) skips NMS post-processing, giving lower and more consistent latency for real-time robotics.
-- **Up to 43% Faster CPU Inference:** By removing the Distribution Focal Loss (DFL) module, YOLO26 speeds up execution on non-GPU edge hardware, with YOLO26n running up to 43% faster on CPU than YOLO11n, making it a good fit for [IoT devices](https://www.ultralytics.com/blog/industrial-iot-iiot-internet-of-things-explained).
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **MuSGD Optimizer:** Inspired by recent large language model training innovations, YOLO26 incorporates a hybrid of SGD and Muon for more stable training and faster convergence.
 - **ProgLoss + STAL:** The progressive loss and small-target-aware label assignment improve small-object recognition, overcoming a historical weakness in older YOLO generations.
 - **Multi-Task Versatility:** YOLO26 covers detection, instance segmentation, semantic segmentation, depth estimation, classification, pose estimation, and OBB, with task-specific optimizations such as Residual Log-Likelihood Estimation (RLE) for pose estimation and specialized angle losses for precise OBB detection in aerial imagery.

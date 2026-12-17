@@ -1,7 +1,7 @@
 ---
 title: DAMO-YOLO vs EfficientDet Comparison
 comments: true
-description: "DAMO-YOLO vs EfficientDet: compare NAS backbones and RepGFPN with BiFPN compound scaling, plus COCO mAP, T4 TensorRT latency, and model size."
+description: "DAMO-YOLO vs EfficientDet: compare NAS backbones and RepGFPN with BiFPN compound scaling, plus COCO mAP, RTX PRO 6000 TensorRT latency, and model size."
 keywords: DAMO-YOLO, EfficientDet, object detection, model comparison, performance metrics, computer vision, YOLO, EfficientNet, BiFPN, NAS, COCO dataset
 ---
 
@@ -47,21 +47,23 @@ EfficientDet introduces the BiFPN (Bidirectional Feature Pyramid Network), which
 
 Side by side, the trade-off between accuracy and inference speed becomes clear. The table below outlines key performance metrics, highlighting how [DAMO-YOLO's inference capabilities](https://github.com/tinyvision/DAMO-YOLO/blob/master/README.md) stack up against the [EfficientDet model family](https://github.com/google/automl/tree/master/efficientdet#readme).
 
-| Model           | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| --------------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| DAMO-YOLOt      | 640                         | 42.0                              | -                                    | **2.32**                                  | 8.5                      | 18.1                    |
-| DAMO-YOLOs      | 640                         | 46.0                              | -                                    | 3.45                                      | 16.3                     | 37.8                    |
-| DAMO-YOLOm      | 640                         | 49.2                              | -                                    | 5.09                                      | 28.2                     | 61.8                    |
-| DAMO-YOLOl      | 640                         | 50.8                              | -                                    | 7.18                                      | 42.1                     | 97.3                    |
-|                 |                             |                                   |                                      |                                           |                          |                         |
-| EfficientDet-d0 | 512                         | 34.6                              | -                                    | 3.92                                      | **3.9**                  | **2.54**                |
-| EfficientDet-d1 | 640                         | 40.5                              | -                                    | 7.31                                      | 6.6                      | 6.1                     |
-| EfficientDet-d2 | 768                         | 43.0                              | -                                    | 10.92                                     | 8.1                      | 11.0                    |
-| EfficientDet-d3 | 896                         | 47.5                              | -                                    | 19.59                                     | 12.0                     | 24.9                    |
-| EfficientDet-d4 | 1024                        | 49.7                              | -                                    | 33.55                                     | 20.7                     | 55.2                    |
-| EfficientDet-d5 | 1280                        | 51.5                              | -                                    | 67.86                                     | 33.7                     | 130.0                   |
-| EfficientDet-d6 | 1280                        | 52.6                              | -                                    | 89.29                                     | 51.9                     | 226.0                   |
-| EfficientDet-d7 | 1536                        | **53.7**                          | -                                    | 128.07                                    | 51.9                     | 325.0                   |
+| Model           | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| --------------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| DAMO-YOLOt      | 640                         | 42.0                              | 15.84                          | **0.452**                      | 8.5                      | 18.1                    |
+| DAMO-YOLOs      | 640                         | 46.0                              | 27.06                          | 0.616                          | 16.3                     | 37.8                    |
+| DAMO-YOLOm      | 640                         | 49.2                              | 39.82                          | 0.937                          | 28.2                     | 61.8                    |
+| DAMO-YOLOl      | 640                         | 50.8                              | 59.50                          | 1.301                          | 42.1                     | 97.3                    |
+|                 |                             |                                   |                                |                                |                          |                         |
+| EfficientDet-d0 | 512                         | 34.6                              | **10.12**                      | 0.798                          | **3.9**                  | **2.54**                |
+| EfficientDet-d1 | 640                         | 40.5                              | 21.12                          | 1.199                          | 6.6                      | 6.1                     |
+| EfficientDet-d2 | 768                         | 43.0                              | 37.26                          | 1.572                          | 8.1                      | 11.0                    |
+| EfficientDet-d3 | 896                         | 47.5                              | 100.29                         | 2.527                          | 12.0                     | 24.9                    |
+| EfficientDet-d4 | 1024                        | 49.7                              | 206.78                         | 3.882                          | 20.7                     | 55.2                    |
+| EfficientDet-d5 | 1280                        | 51.5                              | 575.62                         | 7.503                          | 33.7                     | 130.0                   |
+| EfficientDet-d6 | 1280                        | 52.6                              | 912.38                         | 11.694                         | 51.9                     | 226.0                   |
+| EfficientDet-d7 | 1536                        | **53.7**                          | 1400.23                        | 15.770                         | 51.9                     | 325.0                   |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 EfficientDet-d7 achieves the highest overall accuracy, making it suitable for demanding cloud-based applications. The DAMO-YOLO series offers competitive accuracy with much lower latency on GPU hardware, making it a stronger candidate for real-time edge deployments.
 
@@ -86,7 +88,7 @@ Choosing between DAMO-YOLO and EfficientDet depends on your specific project req
 For most new projects, [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing.
-- **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26n's up to 43% faster CPU inference than YOLO11n provides a clear advantage.
+- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL significantly boost accuracy on tiny objects.
 
 ## The Modern Alternative: Ultralytics YOLO26
@@ -103,7 +105,7 @@ Released in January 2026, YOLO26 builds upon the legacy of its predecessors, inc
 
 YOLO26 improves training stability and accuracy as well as speed. It introduces the **MuSGD Optimizer**, a hybrid of SGD and Muon inspired by LLM training, for faster convergence and more efficient training. Unlike heavier transformer-based alternatives such as [RT-DETR](https://docs.ultralytics.com/models/rtdetr), YOLO26 keeps memory requirements low, so it can be trained on consumer-grade hardware.
 
-YOLO26 also incorporates **ProgLoss + STAL**, which improves small-object recognition for use cases like [drone aerial imagery](https://www.ultralytics.com/blog/12-aerial-imagery-use-cases-powered-by-computer-vision) and robotics. To optimize for low-power devices, YOLO26 removed the Distribution Focal Loss (DFL), resulting in up to **43% faster CPU inference** for YOLO26n compared to YOLO11n.
+YOLO26 also incorporates **ProgLoss + STAL**, which improves small-object recognition for use cases like [drone aerial imagery](https://www.ultralytics.com/blog/12-aerial-imagery-use-cases-powered-by-computer-vision) and robotics. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 
 ### Ecosystem and Ease of Use
 

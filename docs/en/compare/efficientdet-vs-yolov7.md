@@ -1,7 +1,7 @@
 ---
 title: EfficientDet vs YOLOv7 Comparison
 comments: true
-description: "EfficientDet vs YOLOv7: compare BiFPN compound scaling with E-ELAN and trainable bag-of-freebies on COCO mAP, T4 TensorRT latency, model size, and use cases."
+description: "EfficientDet vs YOLOv7: compare BiFPN compound scaling with E-ELAN and trainable bag-of-freebies on COCO mAP, RTX PRO 6000 TensorRT latency, model size, and use cases."
 keywords: EfficientDet, YOLOv7, object detection, model comparison, EfficientDet vs YOLOv7, BiFPN, E-ELAN, accuracy, speed, computer vision
 ---
 
@@ -63,23 +63,25 @@ Despite its speed, YOLOv7 still relies on [Non-Maximum Suppression (NMS)](https:
 
 When comparing these models, examining the trade-offs between accuracy, inference speed, and parameter size is vital. The table below evaluates various EfficientDet and YOLOv7 configurations.
 
-| Model           | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| --------------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| EfficientDet-d0 | 512                         | 34.6                              | -                                    | **3.92**                                  | **3.9**                  | **2.54**                |
-| EfficientDet-d1 | 640                         | 40.5                              | -                                    | 7.31                                      | 6.6                      | 6.1                     |
-| EfficientDet-d2 | 768                         | 43.0                              | -                                    | 10.92                                     | 8.1                      | 11.0                    |
-| EfficientDet-d3 | 896                         | 47.5                              | -                                    | 19.59                                     | 12.0                     | 24.9                    |
-| EfficientDet-d4 | 1024                        | 49.7                              | -                                    | 33.55                                     | 20.7                     | 55.2                    |
-| EfficientDet-d5 | 1280                        | 51.5                              | -                                    | 67.86                                     | 33.7                     | 130.0                   |
-| EfficientDet-d6 | 1280                        | 52.6                              | -                                    | 89.29                                     | 51.9                     | 226.0                   |
-| EfficientDet-d7 | 1536                        | **53.7**                          | -                                    | 128.07                                    | 51.9                     | 325.0                   |
-|                 |                             |                                   |                                      |                                           |                          |                         |
-| YOLOv7l         | 640                         | 51.4                              | -                                    | 6.84                                      | 36.9                     | 104.7                   |
-| YOLOv7x         | 640                         | 53.1                              | -                                    | 11.57                                     | 71.3                     | 189.9                   |
+| Model           | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| --------------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| EfficientDet-d0 | 512                         | 34.6                              | **10.12**                      | **0.798**                      | **3.9**                  | **2.54**                |
+| EfficientDet-d1 | 640                         | 40.5                              | 21.12                          | 1.199                          | 6.6                      | 6.1                     |
+| EfficientDet-d2 | 768                         | 43.0                              | 37.26                          | 1.572                          | 8.1                      | 11.0                    |
+| EfficientDet-d3 | 896                         | 47.5                              | 100.29                         | 2.527                          | 12.0                     | 24.9                    |
+| EfficientDet-d4 | 1024                        | 49.7                              | 206.78                         | 3.882                          | 20.7                     | 55.2                    |
+| EfficientDet-d5 | 1280                        | 51.5                              | 575.62                         | 7.503                          | 33.7                     | 130.0                   |
+| EfficientDet-d6 | 1280                        | 52.6                              | 912.38                         | 11.694                         | 51.9                     | 226.0                   |
+| EfficientDet-d7 | 1536                        | **53.7**                          | 1400.23                        | 15.770                         | 51.9                     | 325.0                   |
+|                 |                             |                                   |                                |                                |                          |                         |
+| YOLOv7l         | 640                         | 51.4                              | 69.16                          | 1.074                          | 36.9                     | 104.7                   |
+| YOLOv7x         | 640                         | 53.1                              | 125.26                         | 1.610                          | 71.3                     | 189.9                   |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 !!! tip "Performance Takeaway"
 
-    While EfficientDet-d7 achieves the highest mAP, it requires about 128ms on a T4 GPU. YOLOv7x achieves a comparable 53.1 mAP at 11.57ms, an order-of-magnitude improvement in computational efficiency for real-time deployments.
+    YOLOv7x reaches 53.1 mAP at 1.610 ms per image on the RTX PRO 6000. EfficientDet-d7 reaches 53.7 mAP at 15.770 ms per image.
 
 ## Use Cases and Recommendations
 
@@ -102,7 +104,7 @@ Choosing between EfficientDet and YOLOv7 depends on your specific project requir
 For most new projects, Ultralytics YOLO26 offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26n's up to 43% faster CPU inference than YOLO11n provides a clear advantage.
+- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL significantly boost accuracy on tiny objects.
 
 ## The Ultralytics Advantage
@@ -138,7 +140,7 @@ While YOLOv7 and EfficientDet laid the groundwork for modern computer vision, th
 ### Key YOLO26 Innovations
 
 - **End-to-End NMS-Free Design:** Building on the foundations laid by [YOLOv10](https://docs.ultralytics.com/models/yolov10), YOLO26 offers a native [end-to-end head](https://docs.ultralytics.com/guides/end2end-detection) (`nms=False`). By eliminating NMS post-processing entirely, it delivers lower, more consistent latency, which is crucial for safety-critical systems like autonomous driving.
-- **Up to 43% Faster CPU Inference:** Thanks to the **removal of Distribution Focal Loss (DFL)**, YOLO26 has a simpler export process and fast inference on edge devices like the Raspberry Pi (YOLO26n is up to 43% faster on CPU than YOLO11n), making it a strong fit for edge computing.
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **MuSGD Optimizer:** YOLO26 incorporates the MuSGD Optimizer, a hybrid of SGD and Muon inspired by LLM training techniques from Moonshot AI. This leads to stable training dynamics and faster convergence.
 - **ProgLoss + STAL:** [Progressive Loss and Small-Target-Aware Label Assignment](https://www.ultralytics.com/blog/how-ultralytics-yolo26-trains-smarter-with-progloss-stal-and-musgd) improve the model's ability to detect tiny objects, a common pain point for drone imagery and [security alarm systems](https://docs.ultralytics.com/guides/security-alarm-system).
 - **Task-Specific Improvements:** YOLO26 is more than a detector. It features a semantic segmentation loss and multi-scale proto for higher-quality instance segmentation, Residual Log-Likelihood Estimation (RLE) for more accurate pose estimation, and specialized angle loss for resolving OBB boundary ambiguities.

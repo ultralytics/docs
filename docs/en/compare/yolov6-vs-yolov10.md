@@ -1,7 +1,7 @@
 ---
 title: YOLOv6-3.0 vs YOLOv10 Comparison
 comments: true
-description: Compare YOLOv6-3.0 and YOLOv10 for real-time object detection, including NMS-free design, COCO mAP, T4 TensorRT latency, parameter efficiency, and use cases.
+description: Compare YOLOv6-3.0 and YOLOv10 for real-time object detection, including NMS-free design, COCO mAP, RTX PRO 6000 TensorRT latency, parameter efficiency, and use cases.
 keywords: YOLOv10, YOLOv6-3.0, model comparison, object detection, Ultralytics, computer vision, AI models, real-time detection, edge AI, industrial AI
 ---
 
@@ -25,7 +25,7 @@ Developed to maximize throughput in server-side industrial applications, YOLOv6-
 
 The core of YOLOv6-3.0 lies in its hardware-friendly design. It incorporates a Bi-directional Concatenation (BiC) module within its neck architecture to enhance multi-scale feature fusion. Additionally, the network leverages an Anchor-Aided Training (AAT) strategy that combines the stability of [anchor-based detectors](https://www.ultralytics.com/glossary/anchor-based-detectors) during training with the inference speed of an anchor-free paradigm.
 
-Powered by an EfficientRep backbone, this model suits heavy-duty [manufacturing automation](https://www.ultralytics.com/blog/manufacturing-automation) tasks where batch processing on powerful NVIDIA hardware (such as T4 or A100 GPUs) is the norm. While it performs well in server clusters, its reliance on specific hardware optimizations can make it less efficient on low-power edge CPUs.
+Powered by an EfficientRep backbone, this model suits heavy-duty [manufacturing automation](https://www.ultralytics.com/blog/manufacturing-automation) tasks where batch processing on powerful NVIDIA hardware (such as RTX PRO 6000 or A100 GPUs) is the norm. While it performs well in server clusters, its reliance on specific hardware optimizations can make it less efficient on low-power edge CPUs.
 
 [Learn more about YOLOv6](https://docs.ultralytics.com/models/yolov6){ .md-button }
 
@@ -51,23 +51,25 @@ Furthermore, the model uses a holistic efficiency-accuracy driven design. By opt
 
 When benchmarking these models, performance is typically measured across accuracy, speed, and parameter efficiency. The table below illustrates how the different scales of these architectures perform.
 
-| Model       | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ----------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| YOLOv6-3.0n | 640                         | 37.5                              | -                                    | **1.17**                                  | 4.7                      | 11.4                    |
-| YOLOv6-3.0s | 640                         | 45.0                              | -                                    | 2.66                                      | 18.5                     | 45.3                    |
-| YOLOv6-3.0m | 640                         | 50.0                              | -                                    | 5.28                                      | 34.9                     | 85.8                    |
-| YOLOv6-3.0l | 640                         | 52.8                              | -                                    | 8.95                                      | 59.6                     | 150.7                   |
-|             |                             |                                   |                                      |                                           |                          |                         |
-| YOLOv10n    | 640                         | 38.5                              | -                                    | 1.84                                      | **2.3**                  | **6.7**                 |
-| YOLOv10s    | 640                         | 46.3                              | -                                    | 2.49                                      | 7.2                      | 21.6                    |
-| YOLOv10m    | 640                         | 51.1                              | -                                    | 4.74                                      | 15.4                     | 59.1                    |
-| YOLOv10b    | 640                         | 52.5                              | -                                    | 5.74                                      | 19.1                     | 92.0                    |
-| YOLOv10l    | 640                         | 53.2                              | -                                    | 7.28                                      | 24.4                     | 120.3                   |
-| YOLOv10x    | 640                         | **54.4**                          | -                                    | 10.70                                     | 29.5                     | 160.4                   |
+| Model       | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ----------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| YOLOv6-3.0n | 640                         | 37.5                              | **6.94**                       | **0.285**                      | 4.7                      | 11.4                    |
+| YOLOv6-3.0s | 640                         | 45.0                              | 24.38                          | 0.466                          | 18.5                     | 45.3                    |
+| YOLOv6-3.0m | 640                         | 50.0                              | 50.50                          | 0.844                          | 34.9                     | 85.8                    |
+| YOLOv6-3.0l | 640                         | 52.8                              | 88.72                          | 1.565                          | 59.6                     | 150.7                   |
+|             |                             |                                   |                                |                                |                          |                         |
+| YOLOv10n    | 640                         | 38.5                              | 9.08                           | 0.433                          | **2.3**                  | **6.7**                 |
+| YOLOv10s    | 640                         | 46.3                              | 17.32                          | 0.575                          | 7.2                      | 21.6                    |
+| YOLOv10m    | 640                         | 51.1                              | 41.81                          | 0.952                          | 15.4                     | 59.1                    |
+| YOLOv10b    | 640                         | 52.5                              | 64.40                          | 1.089                          | 19.1                     | 92.0                    |
+| YOLOv10l    | 640                         | 53.2                              | 83.23                          | 1.303                          | 24.4                     | 120.3                   |
+| YOLOv10x    | 640                         | **54.4**                          | 119.55                         | 1.705                          | 29.5                     | 160.4                   |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLOv10 uses its NMS-free head.
 
 ### Analysis
 
-YOLOv10 achieves higher [mean average precision (mAP)](https://www.ultralytics.com/glossary/mean-average-precision-map) than YOLOv6-3.0 at each comparable size. For instance, YOLOv10n reaches 38.5% mAP with only 2.3 million parameters, whereas YOLOv6-3.0n scores 37.5% using more than double the parameter count. However, YOLOv6-3.0n manages faster pure TensorRT inference latency on a T4 GPU (1.17ms), reflecting its optimization for parallel processing hardware.
+YOLOv6-3.0n reaches 37.5 mAP at 0.285 ms per image on the RTX PRO 6000. YOLOv10n reaches 38.5 mAP at 0.433 ms per image.
 
 !!! tip "Deployment Considerations"
 
@@ -94,7 +96,7 @@ Choosing between YOLOv6 and YOLOv10 depends on your specific project requirement
 For most new projects, [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26n runs up to 43% faster on CPU than YOLO11n.
+- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on tiny objects.
 
 ## The Ultralytics Advantage: Why Choose YOLO26
@@ -107,7 +109,7 @@ Released in January 2026, YOLO26 builds on innovations from earlier models withi
 
 - **End-to-End NMS-Free Design:** Building on the NMS-free training that YOLOv10 introduced to YOLO models, YOLO26's optional one-to-one head (`nms=False`) skips NMS post-processing, resulting in smoother, more predictable inference times that are [easier to ship to production](https://www.ultralytics.com/blog/exploring-why-ultralytics-yolo26-is-easier-to-ship-to-production).
 - **MuSGD Optimizer:** Inspired by large language model (LLM) optimizations like Moonshot AI's Kimi K2, this hybrid of SGD and Muon provides stable training and faster convergence.
-- **Up to 43% Faster CPU Inference:** Architectural simplifications let [YOLO26n](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n) run up to 43% faster on CPU than YOLO11n, which benefits deployment on IoT chips and consumer CPUs.
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **DFL Removal:** The removal of Distribution Focal Loss simplifies the head export, improving compatibility with low-power deployment engines like [OpenVINO](https://docs.ultralytics.com/integrations/openvino) or NCNN.
 - **ProgLoss + STAL:** The progressive loss and small-target-aware label assignment improve small-object recognition, which is critical for [drone UAV operations](https://www.ultralytics.com/blog/computer-vision-applications-ai-drone-uav-operations) and distant subject tracking.
 

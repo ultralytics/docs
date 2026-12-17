@@ -1,7 +1,7 @@
 ---
 title: DAMO-YOLO vs YOLOv7 Comparison
 comments: true
-description: "DAMO-YOLO vs YOLOv7: compare NAS backbones and distillation with E-ELAN and trainable bag-of-freebies on COCO mAP, T4 latency, size, and use cases."
+description: "DAMO-YOLO vs YOLOv7: compare NAS backbones and distillation with E-ELAN and trainable bag-of-freebies on COCO mAP, RTX PRO 6000 latency, size, and use cases."
 keywords: DAMO-YOLO, YOLOv7, object detection, model comparison, computer vision, deep learning, performance analysis, AI models
 ---
 
@@ -66,15 +66,17 @@ YOLOv7 took a structural engineering approach, focusing on gradient path optimiz
 
 When evaluating [mean Average Precision (mAP)](https://www.ultralytics.com/glossary/mean-average-precision-map), speed, and efficiency, both models perform well, though they target slightly different segments. YOLOv7 focuses on high-accuracy GPU deployment, while DAMO-YOLO's NAS-derived structures aim for low latency under tight GPU budgets.
 
-| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| DAMO-YOLOt | 640                         | 42.0                              | -                                    | **2.32**                                  | **8.5**                  | **18.1**                |
-| DAMO-YOLOs | 640                         | 46.0                              | -                                    | 3.45                                      | 16.3                     | 37.8                    |
-| DAMO-YOLOm | 640                         | 49.2                              | -                                    | 5.09                                      | 28.2                     | 61.8                    |
-| DAMO-YOLOl | 640                         | 50.8                              | -                                    | 7.18                                      | 42.1                     | 97.3                    |
-|            |                             |                                   |                                      |                                           |                          |                         |
-| YOLOv7l    | 640                         | 51.4                              | -                                    | 6.84                                      | 36.9                     | 104.7                   |
-| YOLOv7x    | 640                         | **53.1**                          | -                                    | 11.57                                     | 71.3                     | 189.9                   |
+| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| DAMO-YOLOt | 640                         | 42.0                              | **15.84**                      | **0.452**                      | **8.5**                  | **18.1**                |
+| DAMO-YOLOs | 640                         | 46.0                              | 27.06                          | 0.616                          | 16.3                     | 37.8                    |
+| DAMO-YOLOm | 640                         | 49.2                              | 39.82                          | 0.937                          | 28.2                     | 61.8                    |
+| DAMO-YOLOl | 640                         | 50.8                              | 59.50                          | 1.301                          | 42.1                     | 97.3                    |
+|            |                             |                                   |                                |                                |                          |                         |
+| YOLOv7l    | 640                         | 51.4                              | 69.16                          | 1.074                          | 36.9                     | 104.7                   |
+| YOLOv7x    | 640                         | **53.1**                          | 125.26                         | 1.610                          | 71.3                     | 189.9                   |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 As the metrics show, DAMO-YOLO provides lightweight variants (like the tiny model with just 8.5M parameters), while YOLOv7 reaches a higher overall accuracy peak, with YOLOv7x achieving 53.1 mAP on the COCO dataset.
 
@@ -112,7 +114,7 @@ YOLO26 improves both performance and usability:
 
 - **End-to-End NMS-Free Design:** YOLO26 offers a native [end-to-end head](https://docs.ultralytics.com/guides/end2end-detection) (`nms=False`). By eliminating Non-Maximum Suppression (NMS) post-processing, it delivers faster, simpler deployment logic, an approach first introduced by [YOLOv10](https://docs.ultralytics.com/models/yolov10).
 - **MuSGD Optimizer:** Inspired by large language model training techniques such as those used for Moonshot AI's Kimi K2, YOLO26 uses a hybrid of SGD and Muon for stable training dynamics and faster convergence.
-- **Up to 43% Faster CPU Inference:** With Distribution Focal Loss (DFL) removed and a streamlined architecture, YOLO26 is optimized for low-power edge computing, with YOLO26n running up to 43% faster than YOLO11n on CPU.
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **ProgLoss + STAL:** A new progressive loss and small-target-aware label assignment that explicitly target and improve small-object recognition, an essential capability for applications in aerial imagery, robotics, and [security monitoring](https://www.ultralytics.com/blog/real-time-security-monitoring-with-ai-and-ultralytics-yolo11).
 - **Task-Specific Improvements:** Beyond standard detection, YOLO26 features tailored enhancements for diverse tasks, including multi-scale prototyping for segmentation, RLE for pose estimation, and specific angle losses for [Oriented Bounding Boxes (OBB)](https://docs.ultralytics.com/tasks/obb).
 

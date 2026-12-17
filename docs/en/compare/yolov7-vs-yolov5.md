@@ -49,21 +49,23 @@ YOLOv7 introduced several structural re-parameterizations and the E-ELAN archite
 
 When comparing these models, developers must balance mAP<sup>val</sup><sub>50-95</sub>, inference speed, and computational complexity (FLOPs). The table below demonstrates the performance of both architectures evaluated on the [COCO dataset](https://docs.ultralytics.com/datasets/detect/coco).
 
-| Model   | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| YOLOv7l | 640                         | 51.4                              | -                                    | 6.84                                      | 36.9                     | 104.7                   |
-| YOLOv7x | 640                         | **53.1**                          | -                                    | 11.57                                     | 71.3                     | 189.9                   |
-|         |                             |                                   |                                      |                                           |                          |                         |
-| YOLOv5n | 640                         | 28.0                              | -                                    | **1.12**                                  | **1.9**                  | **4.5**                 |
-| YOLOv5s | 640                         | 37.4                              | -                                    | 1.92                                      | 7.2                      | 16.5                    |
-| YOLOv5m | 640                         | 45.4                              | -                                    | 4.03                                      | 21.2                     | 49.0                    |
-| YOLOv5l | 640                         | 49.0                              | -                                    | 6.61                                      | 46.5                     | 109.1                   |
-| YOLOv5x | 640                         | 50.7                              | -                                    | 11.89                                     | 86.7                     | 205.7                   |
+| Model   | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
+| YOLOv7l | 640                         | 51.4                              | 69.16                          | 1.074                          | 36.9                     | 104.7                   |
+| YOLOv7x | 640                         | **53.1**                          | 125.26                         | 1.610                          | 71.3                     | 189.9                   |
+|         |                             |                                   |                                |                                |                          |                         |
+| YOLOv5n | 640                         | 28.0                              | **4.53**                       | **0.266**                      | **1.9**                  | **4.5**                 |
+| YOLOv5s | 640                         | 37.4                              | 11.02                          | 0.367                          | 7.2                      | 16.5                    |
+| YOLOv5m | 640                         | 45.4                              | 30.16                          | 0.674                          | 21.2                     | 49.0                    |
+| YOLOv5l | 640                         | 49.0                              | 63.42                          | 1.104                          | 46.5                     | 109.1                   |
+| YOLOv5x | 640                         | 50.7                              | 123.80                         | 1.688                          | 86.7                     | 205.7                   |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 ### Key Takeaways
 
 - **Accuracy Ceiling:** YOLOv7x achieves the highest overall accuracy at 53.1 mAP<sup>val</sup><sub>50-95</sub>, making it highly competitive for scenarios where maximizing detection performance is the primary goal.
-- **Speed and Efficiency:** Ultralytics YOLOv5n is very efficient, with 1.12 ms [inference latency](https://www.ultralytics.com/glossary/inference-latency) on T4 TensorRT and just 1.9M parameters. This makes it a strong choice for highly constrained edge deployments.
+- **Speed and Efficiency:** YOLOv5n reaches 28.0 mAP at 0.266 ms per image on the RTX PRO 6000. YOLOv7l reaches 51.4 mAP at 1.074 ms per image.
 - **Performance Balance:** The YOLOv5 series provides a wide range of model sizes. YOLOv5l offers a good middle ground, trailing YOLOv7l by a small accuracy margin but offering a highly mature deployment pipeline.
 
 ## The Ultralytics Ecosystem Advantage
@@ -118,7 +120,7 @@ YOLO26 introduces several key features:
 
 - **End-to-End NMS-Free Design:** Building on the NMS-free training that [YOLOv10](https://docs.ultralytics.com/models/yolov10) introduced to YOLO models, YOLO26 offers an optional end-to-end head (`nms=False`) that skips [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing, reducing latency and simplifying deployment logic.
 - **MuSGD Optimizer:** Inspired by Moonshot AI's Kimi K2, this hybrid optimizer combines standard SGD with Muon, bringing LLM training ideas into computer vision for more stable training and faster convergence.
-- **Enhanced CPU Speed:** By removing the Distribution Focal Loss (DFL), YOLO26n achieves up to **43% faster CPU inference** than YOLO11n, making YOLO26 well suited to edge AI and low-power IoT device deployment.
+- **Enhanced CPU Speed:** YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **ProgLoss + STAL:** Progressive Loss and small-target-aware label assignment improve small-object recognition, which is critical for aerial imagery and precision robotics.
 - **Task-Specific Improvements:** Featuring a semantic segmentation loss for mask generation, Residual Log-Likelihood Estimation (RLE) for pose estimation, and specialized angle loss to resolve [Oriented Bounding Box (OBB)](https://docs.ultralytics.com/tasks/obb) boundary issues.
 
