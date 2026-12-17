@@ -104,7 +104,7 @@ Released in January 2026, YOLO26 builds upon the legacy of its predecessors, inc
 
 YOLO26 improves training stability and accuracy as well as speed. It introduces the **MuSGD Optimizer**, a hybrid of SGD and Muon inspired by LLM training, for faster convergence and more efficient training. Unlike heavier transformer-based alternatives such as [RT-DETR](https://docs.ultralytics.com/models/rtdetr), YOLO26 keeps memory requirements low, so it can be trained on consumer-grade hardware.
 
-YOLO26 also incorporates **ProgLoss + STAL**, which improves small-object recognition for use cases like [drone aerial imagery](https://www.ultralytics.com/blog/12-aerial-imagery-use-cases-powered-by-computer-vision) and robotics. To optimize for low-power devices, YOLO26 removed the Distribution Focal Loss (DFL). YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
+YOLO26 also incorporates **ProgLoss + STAL**, which improves small-object recognition for use cases like [drone aerial imagery](https://www.ultralytics.com/blog/12-aerial-imagery-use-cases-powered-by-computer-vision) and robotics. YOLO26 removes Distribution Focal Loss (DFL) to simplify deployment on low-power devices. YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 
 ### Ecosystem and Ease of Use
 
