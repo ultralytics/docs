@@ -80,7 +80,7 @@ The following table highlights the performance differences between the two model
 | [YOLOv8x](https://platform.ultralytics.com/ultralytics/yolov8/yolov8x) | 640                         | 53.9                              | 164.01                         | **1.744**                      | 68.2                     | 257.8                   |
 | [YOLO26x](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x) | 640                         | **57.5**                          | **125.82**                     | 1.859                          | **55.7**                 | **194.4**               |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLO26 uses its default detection head with external NMS.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS. YOLO26 uses its default head.
 
 ### Analyzing the Metrics
 

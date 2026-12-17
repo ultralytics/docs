@@ -45,7 +45,7 @@ When evaluating models for deployment, [performance metrics](https://docs.ultral
 | DAMO-YOLOm | 640                         | 49.2                              | 39.82                          | 0.937                          | 28.2                     | 61.8                    |
 | DAMO-YOLOl | 640                         | 50.8                              | 59.50                          | 1.301                          | 42.1                     | 97.3                    |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 ### Analysis of Results
 
@@ -95,7 +95,7 @@ Choosing between these architectures depends on your specific project requiremen
 
 While both RTDETRv2 and DAMO-YOLO have their merits, the field of computer vision advances rapidly. For new projects, the latest **Ultralytics YOLO26** combines speed, accuracy, and developer experience.
 
-YOLO26 adopts an [End-to-End NMS-Free Design](https://docs.ultralytics.com/guides/end2end-detection), capturing the primary benefit of transformers without their heavy computational overhead. It incorporates the **MuSGD Optimizer**, inspired by [Large Language Model](https://www.ultralytics.com/glossary/large-language-model-llm) training, for stable, fast convergence. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms). **[ProgLoss + STAL](https://www.ultralytics.com/blog/how-ultralytics-yolo26-trains-smarter-with-progloss-stal-and-musgd)** (Progressive Loss and small-target-aware label assignment) also yields notable improvements in small-object recognition, critical for IoT, robotics, and aerial imagery.
+YOLO26 adopts an [End-to-End NMS-Free Design](https://docs.ultralytics.com/guides/end2end-detection), capturing the primary benefit of transformers without their heavy computational overhead. It incorporates the **MuSGD Optimizer**, inspired by [Large Language Model](https://www.ultralytics.com/glossary/large-language-model-llm) training, for stable, fast convergence. YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores. **[ProgLoss + STAL](https://www.ultralytics.com/blog/how-ultralytics-yolo26-trains-smarter-with-progloss-stal-and-musgd)** (Progressive Loss and small-target-aware label assignment) also yields notable improvements in small-object recognition, critical for IoT, robotics, and aerial imagery.
 
 Unlike models limited strictly to bounding boxes, the YOLO26 family supports tasks ranging from [instance segmentation](https://docs.ultralytics.com/tasks/segment) and [pose estimation](https://docs.ultralytics.com/tasks/pose) to [oriented bounding boxes (OBB)](https://docs.ultralytics.com/tasks/obb), all managed through the Ultralytics Platform.
 

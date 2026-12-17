@@ -60,7 +60,7 @@ A direct comparison of these architectures reveals varying trade-offs between pa
 | [YOLOv8l](https://platform.ultralytics.com/ultralytics/yolov8/yolov8l) | 640                         | 52.9                              | 101.19                         | 1.295                          | 43.7                     | 165.1                   |
 | [YOLOv8x](https://platform.ultralytics.com/ultralytics/yolov8/yolov8x) | 640                         | 53.9                              | 164.01                         | 1.744                          | 68.2                     | 257.8                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 While the largest PP-YOLOE+x model slightly edges out YOLOv8x in mAP, it comes at the cost of nearly 100M parameters. **Ultralytics YOLOv8 models consistently demonstrate a better performance balance.** The YOLOv8 architectures require significantly less memory during training and inference than heavier counterparts, making them well suited to scaling in production.
 
@@ -117,7 +117,6 @@ YOLOv8 is recommended for:
 For most new projects, [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL significantly boost accuracy on tiny objects.
 
 ## Moving Beyond YOLOv8: The Dawn of YOLO26
@@ -127,7 +126,7 @@ While YOLOv8 remains a robust and reliable choice, developers looking for the la
 YOLO26 brings several innovations that improve on both PP-YOLOE+ and previous YOLO generations (including [YOLO11](https://platform.ultralytics.com/ultralytics/yolo11)):
 
 - **End-to-End NMS-Free Design:** Building on concepts from [YOLOv10](https://docs.ultralytics.com/models/yolov10), YOLO26 offers an optional [end-to-end head](https://docs.ultralytics.com/guides/end2end-detection) (`nms=False`). By eliminating [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing, it delivers consistent, low-latency inference regardless of how crowded the scene is.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **MuSGD Optimizer:** YOLO26 borrows techniques from Large Language Model (LLM) training. Its hybrid MuSGD optimizer brings improved stability and faster convergence during training.
 - **ProgLoss + STAL:** [A progressive loss and small-target-aware label assignment](https://www.ultralytics.com/blog/how-ultralytics-yolo26-trains-smarter-with-progloss-stal-and-musgd) significantly improve the detection of small and distant objects. This is a major benefit for drone operators analyzing aerial imagery or for defect detection on fast-moving manufacturing lines.
 

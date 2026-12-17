@@ -63,7 +63,7 @@ To gauge real-world viability, compare metrics such as [mean Average Precision (
 | YOLOv7l                                                                | 640                         | 51.4                              | 69.16                          | 1.074                          | 36.9                     | 104.7                   |
 | YOLOv7x                                                                | 640                         | 53.1                              | 125.26                         | 1.610                          | 71.3                     | 189.9                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 YOLO11l reaches 53.4 mAP at 1.269 ms per image on the RTX PRO 6000. YOLOv7x reaches 53.1 mAP at 1.610 ms per image.
 
@@ -123,7 +123,7 @@ Choosing between YOLOv7 and YOLO11 depends on the project scope and deployment c
 
 YOLO11 remains a reliable choice, but for engineers starting new projects today, **[Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26)** is the recommended model.
 
-Released in January 2026, YOLO26 introduces an optional end-to-end NMS-free design (`nms=False`) that removes the latency of [Non-Maximum Suppression](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing. YOLO26 also adds the **MuSGD Optimizer**, inspired by large language model (LLM) training methods, for faster convergence. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+Released in January 2026, YOLO26 introduces an optional end-to-end NMS-free design (`nms=False`) that removes the latency of [Non-Maximum Suppression](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing. YOLO26 also adds the **MuSGD Optimizer**, inspired by large language model (LLM) training methods, for faster convergence, and **ProgLoss + STAL** for small objects. YOLO26 removes DFL. YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 
 [Learn more about YOLO26](https://platform.ultralytics.com/ultralytics/yolo26){ .md-button }
 

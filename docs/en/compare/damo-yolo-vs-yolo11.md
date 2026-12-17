@@ -53,7 +53,7 @@ Evaluating performance requires looking beyond top-line accuracy to consider the
 | [YOLO11l](https://platform.ultralytics.com/ultralytics/yolo11/yolo11l) | 640                         | 53.4                              | 60.03                          | 1.269                          | 25.3                     | 87.2                    |
 | [YOLO11x](https://platform.ultralytics.com/ultralytics/yolo11/yolo11x) | 640                         | **54.7**                          | 127.95                         | 1.854                          | 56.9                     | 195.3                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 As the table shows, YOLO11 achieves a favorable performance balance. The `YOLO11s` variant, for example, surpasses the `DAMO-YOLOs` in accuracy while maintaining a significantly smaller parameter footprint. This reduction in memory requirements translates directly to lower deployment costs and more agile performance on edge devices.
 
@@ -129,7 +129,6 @@ YOLO11 is recommended for:
 For most new projects, [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing.
-- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL significantly boost accuracy on tiny objects.
 
 ## The Next Generation: Introducing YOLO26
@@ -139,7 +138,7 @@ While YOLO11 remains a powerful and reliable choice, the computer vision landsca
 Released in January 2026, YOLO26 introduces several advancements:
 
 - **End-to-End NMS-Free Design:** With its optional [one-to-one head](https://docs.ultralytics.com/guides/end2end-detection) (`nms=False`), YOLO26 skips Non-Maximum Suppression post-processing, delivering faster, more predictable inference times and simpler deployment pipelines.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **MuSGD Optimizer:** Bringing LLM training techniques (inspired by Moonshot AI) to vision, this hybrid optimizer provides stable, rapid convergence during training.
 - **Advanced Training Techniques:** With [ProgLoss + STAL](https://www.ultralytics.com/blog/how-ultralytics-yolo26-trains-smarter-with-progloss-stal-and-musgd), YOLO26 improves small-object recognition, which is crucial for aerial imagery and robotics.
 

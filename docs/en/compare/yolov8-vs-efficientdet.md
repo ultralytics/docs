@@ -52,7 +52,7 @@ When comparing object detectors, [mean Average Precision (mAP)](https://docs.ult
 | EfficientDet-d6                                                        | 1280                        | 52.6                              | 912.38                         | 11.694                         | 51.9                     | 226.0                   |
 | EfficientDet-d7                                                        | 1536                        | 53.7                              | 1400.23                        | 15.770                         | 51.9                     | 325.0                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 !!! tip "Performance Balance Analysis"
 
@@ -97,7 +97,7 @@ YOLO26 introduces a native **End-to-End NMS-Free Design**. Its optional one-to-o
 YOLO26 also includes several training and architecture improvements:
 
 - **MuSGD Optimizer:** Inspired by LLM training techniques, this hybrid of SGD and Muon provides stable training and faster convergence.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **ProgLoss + STAL:** Progressive Loss and Small-Target-Aware Label Assignment (STAL) improve small-object detection, which benefits aerial imagery and IoT camera applications.
 - **DFL Removal:** Removing Distribution Focal Loss simplifies export to formats like [OpenVINO](https://docs.ultralytics.com/integrations/openvino) and CoreML.
 

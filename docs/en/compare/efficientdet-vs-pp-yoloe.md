@@ -68,7 +68,7 @@ When selecting a model for [real-time inference](https://www.ultralytics.com/glo
 | PP-YOLOE+l      | 640                         | 52.9                              | 68.45                          | 1.470                          | 52.2                     | 110.07                  |
 | PP-YOLOE+x      | 640                         | **54.7**                          | 132.92                         | 2.183                          | 98.42                    | 206.59                  |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 As observed, PP-YOLOE+ generally achieves higher accuracy peaks at equivalent parameter counts, particularly in its larger variants (l and x). It is optimized for GPU throughput, making it a strong candidate for [batch processing server deployments](https://www.ultralytics.com/blog/using-ultralytics-yolo11-to-run-batch-inferences). The smaller EfficientDet models, by contrast, have very low parameter and FLOP counts, which can be advantageous in severely constrained memory environments.
 
@@ -92,7 +92,7 @@ While EfficientDet and PP-YOLOE+ are capable models, modern projects need soluti
 
 Released in January 2026, YOLO26 introduces a native [End-to-End NMS-Free Design](https://docs.ultralytics.com/guides/end2end-detection). By optionally skipping Non-Maximum Suppression (NMS) post-processing (`nms=False`), a persistent bottleneck in older models, YOLO26 offers simpler deployment and reduces inference latency jitter.
 
-YOLO26 is also optimized for edge deployments. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms). This makes it a strong fit for battery-powered IoT devices.
+YOLO26 is also optimized for edge deployments. The removal of Distribution Focal Loss (DFL) simplifies the export process to formats like ONNX and TensorRT, and YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 
 !!! success "Training Stability with MuSGD"
 

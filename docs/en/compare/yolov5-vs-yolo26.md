@@ -74,7 +74,7 @@ When comparing the models on the [COCO dataset](https://cocodataset.org/), YOLO2
 | [YOLO26l](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l) | 640                         | **55.0**                          | **59.54**                      | 1.251                          | **24.8**                 | **86.8**                |
 | [YOLO26x](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x) | 640                         | **57.5**                          | 125.82                         | 1.859                          | **55.7**                 | **194.4**               |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLO26 uses its default detection head with external NMS.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS. YOLO26 uses its default head.
 
 _Note: The YOLO26 Nano (YOLO26n) achieves 40.9 mAP compared to YOLOv5n's 28.0 mAP, a 12.9-point gain for only 0.5M additional parameters, while DFL removal and the NMS-free head simplify CPU and edge deployment._
 
@@ -138,7 +138,7 @@ yolo predict model=yolo26n.engine source=https://ultralytics.com/assets/solution
 
 For new computer vision projects, **YOLO26 is the recommended choice**.
 
-- **Edge AI and IoT:** YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **Edge AI and IoT:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **High-Speed Pipelines:** The optional NMS-free head provides more predictable latency, which matters for autonomous robotics and real-time [security alarm systems](https://docs.ultralytics.com/guides/security-alarm-system).
 - **Complex Scenarios:** If your application requires detecting small objects (e.g., [drone monitoring](https://docs.ultralytics.com/datasets/detect/visdrone)) or rotated objects (OBB), YOLO26's training improvements (ProgLoss + STAL, plus a dedicated angle loss for OBB) improve accuracy.
 

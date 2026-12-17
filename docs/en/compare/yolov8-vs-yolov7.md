@@ -68,7 +68,7 @@ When evaluating these models, the trade-off between speed, accuracy, and model s
 | YOLOv7l                                                                | 640                         | 51.4                              | 69.16                          | 1.074                          | 36.9                     | 104.7                   |
 | YOLOv7x                                                                | 640                         | 53.1                              | 125.26                         | 1.610                          | 71.3                     | 189.9                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 As seen in the data, YOLOv8x achieves the highest accuracy (**53.9 mAP**), while the nano variant (YOLOv8n) offers fast inference and a lightweight footprint. This range of sizes makes YOLOv8 more adaptable to constrained hardware environments.
 
@@ -130,6 +130,6 @@ The architectural differences between the two models dictate their ideal deploym
 
 YOLOv8 remains versatile, but the AI landscape moves rapidly. For teams starting new projects, Ultralytics recommends exploring the latest models in its lineup.
 
-The newest generation, **[YOLO26](https://platform.ultralytics.com/ultralytics/yolo26)**, is the current recommended Ultralytics model. It features an **End-to-End NMS-Free Design** option (`nms=False`) that skips Non-Maximum Suppression (NMS) post-processing for simpler, faster deployment. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms). **ProgLoss + STAL** (Progressive Loss and Small-Target-Aware Label Assignment) improve small-object detection, making it a strong choice for modern edge computing and aerial imagery.
+The newest generation, **[YOLO26](https://platform.ultralytics.com/ultralytics/yolo26)**, is the current recommended Ultralytics model. It features an **End-to-End NMS-Free Design** option (`nms=False`) that skips Non-Maximum Suppression (NMS) post-processing for simpler, faster deployment. YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores. **ProgLoss + STAL** (Progressive Loss and Small-Target-Aware Label Assignment) improve small-object detection, making it a strong choice for modern edge computing and aerial imagery.
 
 For users transitioning from older systems, **[YOLO11](https://platform.ultralytics.com/ultralytics/yolo11)** and the classic **[YOLOv5](https://platform.ultralytics.com/ultralytics/yolov5)** also remain fully supported within the unified Ultralytics ecosystem, so you can choose the model that fits your hardware constraints.

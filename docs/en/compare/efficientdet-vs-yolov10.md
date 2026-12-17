@@ -71,7 +71,7 @@ When deploying models in real-world scenarios, developers must weigh [mean Avera
 | YOLOv10l        | 640                         | 53.2                              | 83.23                          | 1.303                          | 24.4                     | 120.3                   |
 | YOLOv10x        | 640                         | **54.4**                          | 119.55                         | 1.705                          | 29.5                     | 160.4                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLOv10 uses its NMS-free head.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS. YOLOv10 uses its NMS-free head.
 
 YOLOv10n reaches 38.5 mAP at 0.433 ms per image on the RTX PRO 6000. EfficientDet-d1 reaches 40.5 mAP at 1.199 ms per image.
 
@@ -124,7 +124,6 @@ Choosing between EfficientDet and YOLOv10 depends on your specific project requi
 For most new projects, [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL significantly boost accuracy on tiny objects.
 
 ## The Future is Here: Enter Ultralytics YOLO26
@@ -138,7 +137,7 @@ While YOLOv10 introduced the NMS-free YOLO design, the technology has evolved. R
 **Key Innovations in YOLO26:**
 
 - **End-to-End NMS-Free Design:** Building on the foundations laid by YOLOv10, YOLO26 offers an optional [end-to-end one-to-one head](https://docs.ultralytics.com/guides/end2end-detection) (`nms=False`) that skips NMS, minimizing deployment logic.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **MuSGD Optimizer:** YOLO26 borrows techniques from Large Language Model (LLM) training. By combining the stability of SGD with the speed of Muon, it converges faster and more reliably.
 - **ProgLoss + STAL:** Progressive Loss and small-target-aware label assignment address long-standing issues with small-object detection, an area where EfficientDet traditionally struggled.
 

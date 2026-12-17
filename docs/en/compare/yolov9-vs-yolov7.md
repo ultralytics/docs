@@ -28,7 +28,7 @@ When comparing these models, raw performance and efficiency are critical factors
 | YOLOv7l | 640                         | 51.4                              | 69.16                          | 1.074                          | 36.9                     | 104.7                   |
 | YOLOv7x | 640                         | 53.1                              | 125.26                         | 1.610                          | 71.3                     | 189.9                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 !!! tip "Performance Balance"
 
@@ -83,7 +83,7 @@ With [Ultralytics Platform](https://platform.ultralytics.com), developers benefi
 If you are starting a new computer vision project, Ultralytics recommends **[YOLO26](https://platform.ultralytics.com/ultralytics/yolo26)**, released in January 2026, over both YOLOv9 and YOLOv7. YOLO26 brings several advancements:
 
 - **End-to-End NMS-Free Design:** An optional one-to-one head (`nms=False`) skips [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing, reducing deployment complexity and latency.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **MuSGD Optimizer:** A hybrid of SGD and Muon inspired by LLM training, delivering stable convergence and shorter training time.
 - **DFL Removal:** Simplified model export by removing Distribution Focal Loss, enhancing compatibility with low-power mobile devices.
 - **ProgLoss + STAL:** Progressive Loss and Small-Target-Aware Label Assignment (STAL) improve small-object detection, which benefits [aerial imagery](https://docs.ultralytics.com/datasets/detect/visdrone) and surveillance.

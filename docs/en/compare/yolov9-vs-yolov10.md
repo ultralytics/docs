@@ -62,7 +62,7 @@ When benchmarking these two model families on the standard MS COCO dataset, dist
 | YOLOv10l | 640                         | 53.2                              | 83.23                          | 1.303                          | 24.4                     | 120.3                   |
 | YOLOv10x | 640                         | 54.4                              | 119.55                         | 1.705                          | 29.5                     | 160.4                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLOv10 uses its NMS-free head.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS. YOLOv10 uses its NMS-free head.
 
 ### Analyzing the Data
 
@@ -119,7 +119,7 @@ YOLO26 builds on previous generations, combining YOLOv10's NMS-free efficiency w
 
 - **End-to-End NMS-Free Design:** Building on the foundations laid by YOLOv10, YOLO26's optional one-to-one head (`nms=False`) skips NMS post-processing for simpler deployment.
 - **MuSGD Optimizer:** A hybrid of SGD and Muon, bringing LLM training innovations to computer vision for stable training and fast convergence.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **DFL Removal:** Distribution Focal Loss was removed to simplify [model export](https://docs.ultralytics.com/modes/export) and boost low-power device compatibility.
 - **ProgLoss + STAL:** Progressive Loss and Small-Target-Aware Label Assignment (STAL) improve small-object detection.
 

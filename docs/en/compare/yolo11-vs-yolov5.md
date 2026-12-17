@@ -63,7 +63,7 @@ The table below contrasts key metrics across different model sizes. Both are Ult
 | YOLOv5l                                                                | 640                         | 49.0                              | 63.42                          | **1.104**                      | 46.5                     | 109.1                   |
 | YOLOv5x                                                                | 640                         | 50.7                              | **123.80**                     | **1.688**                      | 86.7                     | 205.7                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 YOLOv5m reaches 45.4 mAP at 0.674 ms per image on the RTX PRO 6000. YOLO11m reaches 51.5 mAP at 0.898 ms per image.
 
@@ -134,7 +134,7 @@ YOLO26 is designed for both edge optimization and enterprise scale. Key changes 
 - **End-to-End NMS-Free Design:** YOLO26 supports native end-to-end inference, skipping [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing with `nms=False` for faster, simpler deployment.
 - **DFL Removal:** Distribution Focal Loss has been removed for simplified model export and enhanced low-power device compatibility.
 - **MuSGD Optimizer:** A hybrid of SGD and Muon that brings large language model (LLM) training stability to computer vision for faster convergence.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **ProgLoss + STAL:** Progressive Loss and Small-Target-Aware Label Assignment (STAL) improve small-object recognition, which is vital for aerial drone imagery.
 
 [Learn more about YOLO26](https://platform.ultralytics.com/ultralytics/yolo26){ .md-button }

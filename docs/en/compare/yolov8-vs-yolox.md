@@ -64,7 +64,7 @@ When evaluating models for real-world deployment, balancing accuracy (mAP) with 
 | YOLOXl                                                                 | 640                         | 49.7                              | 87.49                          | 1.407                          | 54.2                     | 155.6                   |
 | YOLOXx                                                                 | 640                         | 51.1                              | 164.15                         | 2.074                          | 99.1                     | 281.9                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 As observed, YOLOv8 models consistently outperform their YOLOX counterparts at equivalent parameter counts. For instance, YOLOv8m achieves an mAP of 50.2% compared to YOLOXm's 46.9%, a 3.3-point gain in mAP while maintaining competitive GPU inference speeds using [TensorRT](https://developer.nvidia.com/tensorrt).
 
@@ -108,7 +108,7 @@ Choosing between these architectures depends on your project constraints, though
 
 YOLOv8 improves substantially on YOLOX, but the field moves quickly. For new projects, Ultralytics recommends [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26), released in January 2026.
 
-YOLO26 features an **End-to-End NMS-Free Design**, whose optional one-to-one head (`nms=False`) eliminates Non-Maximum Suppression (NMS) post-processing for simpler deployment pipelines. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms). It also introduces **ProgLoss + STAL** (Progressive Loss and Small-Target-Aware Label Assignment), improving small-object detection for aerial imagery and robotics.
+YOLO26 features an **End-to-End NMS-Free Design**, whose optional one-to-one head (`nms=False`) eliminates Non-Maximum Suppression (NMS) post-processing for simpler deployment pipelines. YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores. It also introduces **ProgLoss + STAL** (Progressive Loss and Small-Target-Aware Label Assignment), improving small-object detection for aerial imagery and robotics.
 
 Alternatively, users may also consider [YOLO11](https://platform.ultralytics.com/ultralytics/yolo11) as another strong, well-supported predecessor within the Ultralytics ecosystem, offering robust performance across diverse tasks.
 

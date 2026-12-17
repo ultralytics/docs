@@ -44,7 +44,7 @@ The differences between YOLO26 and YOLOX reflect the progress in deep learning d
 
 While YOLOX championed the anchor-free approach, it still relied on traditional Non-Maximum Suppression (NMS) to filter redundant bounding boxes. YOLO26 adds an optional **End-to-End NMS-Free** head (`nms=False`). This approach, introduced to YOLO models by [YOLOv10](https://docs.ultralytics.com/models/yolov10), skips NMS post-processing, resulting in faster and simpler deployment pipelines with lower latency variance.
 
-Furthermore, YOLO26 features **DFL Removal**. Removing Distribution Focal Loss simplifies the export process and improves compatibility with edge devices and low-power hardware. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+Furthermore, YOLO26 features **DFL Removal**. Removing Distribution Focal Loss simplifies the export process and improves compatibility with edge devices and low-power hardware. YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 
 Training stability is another critical differentiator. YOLO26 uses the **MuSGD Optimizer**, a hybrid of SGD and Muon inspired by LLM training innovations from [Moonshot AI](https://www.moonshot.cn/). This optimizer brings large language model training stability to computer vision, facilitating faster convergence.
 
@@ -71,7 +71,7 @@ YOLO26n reaches 40.9 mAP at 0.447 ms per image on the RTX PRO 6000. YOLOXs reach
 | YOLOXl                                                                 | 640                         | 49.7                              | 87.49                          | 1.407                          | 54.2                     | 155.6                   |
 | YOLOXx                                                                 | 640                         | 51.1                              | 164.15                         | 2.074                          | 99.1                     | 281.9                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLO26 uses its default detection head with external NMS.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS. YOLO26 uses its default head.
 
 _Note: YOLO26x achieves 57.5 mAP with 55.7M parameters, compared to 51.1 mAP with 99.1M parameters for YOLOXx._
 

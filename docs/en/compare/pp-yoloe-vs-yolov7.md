@@ -68,7 +68,7 @@ When balancing speed, parameters, and accuracy (mAP), each model leads in differ
 | YOLOv7l    | 640                         | 51.4                              | 69.16                          | 1.074                          | 36.9                     | 104.7                   |
 | YOLOv7x    | 640                         | 53.1                              | 125.26                         | 1.610                          | 71.3                     | 189.9                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 While the PP-YOLOE+x model achieves a slightly higher mAP, YOLOv7 variants offer a very strong parameter-to-accuracy ratio. The YOLOv7 architecture remains a favorite for raw [GPU](https://www.ultralytics.com/glossary/gpu-graphics-processing-unit) processing where TensorRT optimization provides very low latency.
 
@@ -105,7 +105,7 @@ While PP-YOLOE+ and YOLOv7 are milestones in object detection, the landscape of 
 
 - **End-to-End NMS-Free Design:** YOLO26 is [natively end-to-end](https://docs.ultralytics.com/guides/end2end-detection). By skipping Non-Maximum Suppression (NMS) post-processing with its optional one-to-one head (`nms=False`), it provides predictable inference latency, an approach first introduced in [YOLOv10](https://docs.ultralytics.com/models/yolov10).
 - **DFL Removal:** The removal of Distribution Focal Loss simplifies the export process and significantly improves compatibility for low-power edge devices.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **MuSGD Optimizer:** Inspired by advanced LLM training techniques (like Moonshot AI's Kimi K2), YOLO26 uses a hybrid of SGD and Muon for stable training and fast convergence.
 - **ProgLoss + STAL:** The progressive loss and small-target-aware label assignment bring notable gains in small-object detection, which is vital for use cases like [drone aerial imagery](https://www.ultralytics.com/blog/12-aerial-imagery-use-cases-powered-by-computer-vision) and manufacturing defect detection.
 

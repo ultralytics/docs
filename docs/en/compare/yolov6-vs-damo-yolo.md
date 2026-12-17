@@ -60,7 +60,7 @@ When evaluating object detection models, the balance between [mean average preci
 | DAMO-YOLOm  | 640                         | 49.2                              | 39.82                          | 0.937                          | 28.2                     | 61.8                    |
 | DAMO-YOLOl  | 640                         | 50.8                              | 59.50                          | 1.301                          | 42.1                     | 97.3                    |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 YOLOv6-3.0 demonstrates strong speed on NVIDIA GPUs utilizing [TensorRT](https://developer.nvidia.com/tensorrt) optimizations, especially in its nano and small variants. However, DAMO-YOLO's NAS-optimized backbones tend to require fewer FLOPs at the medium and large scales, resulting in slight latency advantages for larger deployments.
 
@@ -74,7 +74,7 @@ While YOLOv6-3.0 and DAMO-YOLO are powerful tools, developers often face challen
 
 - **End-to-End NMS-Free Design:** Building on the NMS-free training that [YOLOv10](https://docs.ultralytics.com/models/yolov10) introduced to YOLO models, YOLO26's optional one-to-one head (`nms=False`) removes Non-Maximum Suppression (NMS) post-processing. This reduces latency variance and simplifies deployment on edge devices via [CoreML](https://developer.apple.com/documentation/coreml/) or [LiteRT](https://developers.google.com/edge/litert).
 - **DFL Removal:** By removing Distribution Focal Loss, YOLO26 simplifies the export process and improves compatibility with low-power edge hardware.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **MuSGD Optimizer:** Inspired by LLM training techniques like Moonshot AI's Kimi K2, YOLO26 utilizes the MuSGD optimizer (a hybrid of SGD and Muon) for stable training and faster convergence.
 - **ProgLoss + STAL:** A progressive loss and a small-target-aware label assignment strategy improve small-object recognition, which benefits [drone operations](https://www.ultralytics.com/blog/computer-vision-applications-ai-drone-uav-operations) and distant target tracking.
 - **Multi-Task Versatility:** Unlike DAMO-YOLO, which is strictly a detector, YOLO26 provides out-of-the-box support for [instance segmentation](https://docs.ultralytics.com/tasks/segment), semantic segmentation, depth estimation, classification, [pose estimation](https://docs.ultralytics.com/tasks/pose) (via Residual Log-Likelihood Estimation), and [oriented bounding boxes (OBB)](https://docs.ultralytics.com/tasks/obb) within a single, unified API.
@@ -122,7 +122,7 @@ Choosing the right architecture depends on your deployment constraints:
 
 ### When to use Ultralytics YOLO26
 
-- **Edge and Mobile Deployments:** Use the CPU column to compare inference time at the listed input resolution.
+- **Edge and Mobile Deployments:** YOLO26 supports NMS-free inference on iOS, Android, and [Raspberry Pi](https://docs.ultralytics.com/guides/raspberry-pi).
 - **Rapid Prototyping to Production:** Integration with the [Ultralytics Platform](https://platform.ultralytics.com) enables teams to go from dataset annotation to global cloud deployment in days, not months.
 - **Complex Vision Pipelines:** When a project combines bounding boxes, human pose keypoints, and precise segmentation masks.
 

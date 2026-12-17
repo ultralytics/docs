@@ -63,7 +63,7 @@ When evaluating models for production, balancing accuracy (mAP) with inference s
 | YOLOv6-3.0m | 640                         | 50.0                              | 50.50                          | 0.844                          | 34.9                     | 85.8                    |
 | YOLOv6-3.0l | 640                         | 52.8                              | 88.72                          | 1.565                          | 59.6                     | 150.7                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 !!! info "Hardware Considerations"
 
@@ -122,7 +122,7 @@ If you are starting a new project, **YOLO26 is recommended** over previous gener
 
 - **End-to-End NMS-Free Design:** Building on the foundations laid by [YOLOv10](https://docs.ultralytics.com/models/yolov10), YOLO26's optional one-to-one head (`nms=False`) skips Non-Maximum Suppression (NMS). This reduces post-processing overhead, simplifying deployment to mobile applications and keeping inference latency low and consistent.
 - **MuSGD Optimizer:** Inspired by advanced LLM training techniques (such as those used in Moonshot AI's Kimi K2), YOLO26 utilizes a hybrid optimizer combining SGD and Muon. This gives more stable training and faster convergence.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **ProgLoss + STAL:** A progressive loss and small-target-aware label assignment designed to improve small-object recognition, a historic weakness of single-stage detectors.
 
 By combining these innovations with the [Ultralytics Platform](https://docs.ultralytics.com/platform), YOLO26 offers strong performance, multi-task versatility, and simple deployment for machine learning engineers.

@@ -71,7 +71,7 @@ When evaluating these models for production, balancing accuracy with computation
 | YOLOXl    | 640                         | 49.7                              | 87.49                          | 1.407                          | 54.2                     | 155.6                   |
 | YOLOXx    | 640                         | 51.1                              | 164.15                         | 2.074                          | 99.1                     | 281.9                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 As seen above, YOLOv7x achieves the highest mAP in this comparison, making it the most accurate option for complex datasets. YOLOX-Nano, by contrast, targets extremely resource-constrained devices. Both model families can require more training memory than newer Ultralytics architectures.
 
@@ -126,7 +126,7 @@ Key improvements include:
 - **End-to-End NMS-Free Design:** YOLO26's optional one-to-one head (`nms=False`) eliminates Non-Maximum Suppression (NMS) during post-processing. Introduced to YOLO models by [YOLOv10](https://docs.ultralytics.com/models/yolov10), this approach keeps latency consistently low and simplifies deployment on devices without efficient NMS support.
 - **DFL Removal:** Removing Distribution Focal Loss improves compatibility with low-power edge devices and simplifies ONNX export.
 - **MuSGD Optimizer:** Inspired by LLM training, YOLO26 uses MuSGD, a hybrid of SGD and Muon, for faster convergence and more stable training.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **ProgLoss + STAL:** Progressive Loss and Small-Target-Aware Label Assignment improve small-object detection, which is critical for aerial imagery such as the [VisDrone dataset](https://docs.ultralytics.com/datasets/detect/visdrone) and for IoT camera networks.
 
 For teams working across [object detection](https://docs.ultralytics.com/tasks/detect), segmentation, and other tasks, [Ultralytics Platform](https://platform.ultralytics.com) provides one place to annotate data, train, and deploy models.

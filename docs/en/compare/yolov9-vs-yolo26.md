@@ -67,7 +67,7 @@ YOLO26m reaches 53.1 mAP at 0.924 ms per image on the RTX PRO 6000. YOLOv9c reac
 | [YOLO26l](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l) | 640                         | 55.0                              | 59.54                          | 1.251                          | 24.8                     | 86.8                    |
 | [YOLO26x](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x) | 640                         | **57.5**                          | 125.82                         | 1.859                          | 55.7                     | 194.4                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLO26 uses its default detection head with external NMS.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS. YOLO26 uses its default head.
 
 ### Analysis of the Results
 
@@ -115,7 +115,7 @@ Choosing between these models often comes down to the environment in which they 
 
 ### IoT and Edge Robotics
 
-For robotics, autonomous drones, and smart home IoT devices, **YOLO26 is the stronger choice**. **ProgLoss + STAL** improve small-object detection, which is critical for [agricultural monitoring](https://www.ultralytics.com/solutions/computer-vision-in-agriculture) from high-altitude drones. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+For robotics, autonomous drones, and smart home IoT devices, **YOLO26 is the stronger choice**. **ProgLoss + STAL** improve small-object detection, which is critical for [agricultural monitoring](https://www.ultralytics.com/solutions/computer-vision-in-agriculture) from high-altitude drones. YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 
 ### Academic Research and Gradient Analysis
 
@@ -140,7 +140,6 @@ Choosing between YOLOv9 and YOLO26 depends on your specific project requirements
 YOLO26 is recommended for:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on tiny objects.
 
 ## Conclusion

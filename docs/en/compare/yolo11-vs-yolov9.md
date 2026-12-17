@@ -72,7 +72,7 @@ When selecting a model for production, weigh the trade-off between mean Average 
 | YOLOv9c                                                                | 640                         | 53.0                              | 73.07                          | 1.188                          | 25.5                     | 102.8                   |
 | YOLOv9e                                                                | 640                         | **55.6**                          | 174.56                         | 2.459                          | 58.1                     | 192.5                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 YOLO11m reaches 51.5 mAP at 0.898 ms per image on the RTX PRO 6000. YOLOv9m reaches 51.4 mAP at 1.107 ms per image.
 
@@ -122,7 +122,7 @@ YOLO26 combines recent advances into a production-ready model:
 - **End-to-End NMS-Free Design:** YOLO26's optional one-to-one head (`nms=False`) skips Non-Maximum Suppression (NMS) post-processing, resulting in simpler and faster deployment pipelines.
 - **DFL Removal:** The removal of Distribution Focal Loss improves compatibility with low-power devices and edge AI accelerators.
 - **MuSGD Optimizer:** Inspired by large language model (LLM) training methods, the MuSGD optimizer (a hybrid of SGD and Muon) offers stable training and faster convergence.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **ProgLoss + STAL:** Progressive Loss and Small-Target-Aware Label Assignment (STAL) improve small-object recognition, which is critical for [agricultural monitoring](https://www.ultralytics.com/blog/the-changing-landscape-of-ai-in-agriculture) and aerial imagery.
 
 Users interested in exploring diverse architectures might also want to look into [RT-DETR](https://docs.ultralytics.com/models/rtdetr) for transformer-based detection or [YOLO-World](https://docs.ultralytics.com/models/yolo-world) for zero-shot open-vocabulary detection.

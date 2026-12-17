@@ -70,7 +70,7 @@ Evaluating these models requires looking at the trade-off between mean Average P
 | YOLOv5l    | 640                         | 49.0                              | 63.42                          | 1.104                          | 46.5                     | 109.1                   |
 | YOLOv5x    | 640                         | 50.7                              | 123.80                         | 1.688                          | 86.7                     | 205.7                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 While PP-YOLOE+ achieves highly competitive mAP scores at the larger scales (such as the X variant), **YOLOv5 provides faster speed and lower parameter counts** at the smaller end of the spectrum. The YOLOv5 Nano (`YOLOv5n`) requires only 1.9 million parameters, making it highly suitable for constrained edge devices where memory requirements are strict. Furthermore, training YOLO models typically consumes less CUDA memory compared to heavy transformer-based alternatives like [RT-DETR](https://docs.ultralytics.com/models/rtdetr).
 
@@ -122,7 +122,7 @@ While YOLOv5 is a landmark model, computer vision has advanced. For all new deve
 **Key Innovations in YOLO26:**
 
 - **End-to-End NMS-Free Design:** YOLO26's optional [one-to-one head](https://docs.ultralytics.com/guides/end2end-detection) (`nms=False`) skips Non-Maximum Suppression (NMS) post-processing entirely. This reduces latency variability and greatly simplifies the deployment pipeline.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **MuSGD Optimizer:** Inspired by large language model (LLM) training techniques, this hybrid optimizer stabilizes training dynamics and allows for faster convergence on custom datasets.
 - **Task-Specific Enhancements:** Features ProgLoss and STAL (a progressive loss and small-target-aware label assignment), improving accuracy on tiny objects. It natively supports [Oriented Bounding Box (OBB)](https://docs.ultralytics.com/tasks/obb) detection for aerial imagery.
 

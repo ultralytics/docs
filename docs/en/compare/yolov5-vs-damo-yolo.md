@@ -76,7 +76,7 @@ Evaluating real-time object detectors requires looking at mAP (mean Average Prec
 | DAMO-YOLOm | 640                         | 49.2                              | 39.82                          | 0.937                          | 28.2                     | 61.8                    |
 | DAMO-YOLOl | 640                         | **50.8**                          | 59.50                          | 1.301                          | 42.1                     | 97.3                    |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 DAMO-YOLO achieves higher mAP than YOLOv5 at comparable parameter counts; for example, DAMO-YOLOs reaches 46.0 mAP with 16.3M parameters, versus 45.4 mAP for the 21.2M-parameter YOLOv5m. YOLOv5 offers the fastest [TensorRT](https://docs.ultralytics.com/integrations/tensorrt) speeds and the lowest parameter counts in its nano and small configurations, which suits latency-critical edge deployments.
 
@@ -135,7 +135,6 @@ YOLOv5 is a strong choice for:
 For most new projects, [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on tiny objects.
 
 ## The Next Evolution: YOLO26
@@ -149,7 +148,7 @@ If you are starting a new project, consider **Ultralytics YOLO26**, which builds
 Key innovations in YOLO26 include:
 
 - **MuSGD Optimizer:** Inspired by LLM training innovations, this hybrid of SGD and Muon provides stable training and fast convergence.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **ProgLoss + STAL:** A progressive loss and a small-target-aware label assignment strategy improve the recognition of small objects, which is critical for aerial drone imagery and robotics.
 - **Task-Specific Improvements:** From specialized angle loss for [Oriented Bounding Boxes (OBB)](https://docs.ultralytics.com/tasks/obb) to Residual Log-Likelihood Estimation (RLE) for accurate [pose estimation](https://docs.ultralytics.com/tasks/pose), YOLO26 includes improvements for each supported task.
 

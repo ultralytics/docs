@@ -63,7 +63,7 @@ To objectively evaluate these architectures, we examine their performance on the
 | RTDETRv2-l | 640                         | 53.4                              | 97.84                          | 1.416                          | 42                       | 136                     |
 | RTDETRv2-x | 640                         | **54.3**                          | 156.33                         | 1.999                          | 76                       | 259                     |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 RTDETRv2-x reaches 54.3 mAP at 1.999 ms per image on the RTX PRO 6000. YOLOXx reaches 51.1 mAP at 2.074 ms per image.
 
@@ -88,7 +88,6 @@ Choosing between YOLOX and RT-DETR depends on your specific project requirements
 For most new projects, Ultralytics YOLO26 offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on tiny objects.
 
 ## The Ultralytics Advantage: YOLO26
@@ -101,7 +100,7 @@ Taking inspiration from transformer models while retaining the efficiency of CNN
 
 ### 2. CPU inference
 
-Unlike transformer architectures like RTDETRv2, which typically rely on GPUs, YOLO26 is optimized for [edge computing environments](https://www.ultralytics.com/glossary/edge-computing). YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+Unlike transformer architectures like RTDETRv2, which typically rely on GPUs, YOLO26 is optimized for [edge computing environments](https://www.ultralytics.com/glossary/edge-computing). YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 
 ### 3. Training Efficiency with MuSGD
 

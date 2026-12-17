@@ -69,7 +69,7 @@ When evaluating these models, the **Performance Balance** between speed, accurac
 | YOLOv7l | 640                         | 51.4                              | 69.16                          | 1.074                          | 36.9                     | 104.7                   |
 | YOLOv7x | 640                         | **53.1**                          | 125.26                         | 1.610                          | 71.3                     | 189.9                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 While YOLOv7 achieves higher absolute mAP scores on larger variants, YOLOv5 offers a wider range of model sizes, from the lightweight Nano (YOLOv5n) for edge devices to the Extra-Large (YOLOv5x) for cloud inference.
 
@@ -126,7 +126,7 @@ YOLO26 offers several advantages over both YOLOv5 and YOLOv7:
 
 - **End-to-End NMS-Free Design:** By optionally skipping Non-Maximum Suppression post-processing (`nms=False`), YOLO26 offers simpler deployment and more consistent latency.
 - **MuSGD Optimizer:** Inspired by LLM innovations from Moonshot AI, this hybrid optimizer delivers stable training and faster convergence.
-- **Faster Edge Inference:** YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **Faster Edge Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **Higher Accuracy:** New training techniques like **ProgLoss + STAL** improve small-object recognition, which helps with drone footage and robotics.
 
 Whether you are maintaining an existing YOLOv5 pipeline or adopting YOLO26, the [Ultralytics Platform](https://platform.ultralytics.com) provides tools for annotation, training, and deployment.

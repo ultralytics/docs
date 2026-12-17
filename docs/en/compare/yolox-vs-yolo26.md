@@ -53,7 +53,7 @@ YOLO26 focuses on architectural efficiency. The removal of NMS not only cuts inf
 Key YOLO26 innovations include:
 
 - **MuSGD Optimizer:** Inspired by Large Language Model (LLM) training techniques, this hybrid of SGD and Muon provides stable training runs and faster convergence.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **ProgLoss + STAL:** Progressive Loss and Small-Target-Aware Label Assignment (STAL) improve small-object detection, which is critical for analyzing [aerial imagery](https://docs.ultralytics.com/datasets/detect/visdrone) and performing precise quality control in [manufacturing automation](https://www.ultralytics.com/blog/manufacturing-automation).
 
 !!! tip "Edge-First Optimization"
@@ -79,7 +79,7 @@ When evaluating models for production environments, analyzing the balance betwee
 | [YOLO26l](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l) | 640                         | 55.0                              | 59.54                          | 1.251                          | 24.8                     | 86.8                    |
 | [YOLO26x](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x) | 640                         | **57.5**                          | 125.82                         | 1.859                          | 55.7                     | 194.4                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLO26 uses its default detection head with external NMS.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS. YOLO26 uses its default head.
 
 YOLO26x reaches 57.5 mAP at 1.859 ms per image on the RTX PRO 6000. YOLOXx reaches 51.1 mAP at 2.074 ms per image.
 
@@ -123,7 +123,7 @@ YOLO26 is designed for modern industrial applications. Because it natively suppo
 
 - **Smart Retail and Inventory:** The NMS-free design helps automated checkout systems process video feeds with low latency, recognizing products without a post-processing bottleneck.
 - **Drone and Aerial Analytics:** The specialized angle loss for OBB and ProgLoss + STAL make YOLO26 well suited to detecting rotated objects and tiny artifacts in large satellite images.
-- **Edge Security Systems:** Use the CPU column to compare inference time at the listed input resolution.
+- **Edge Security Systems:** YOLO26n can process security camera feeds on a local CPU.
 
 ## Use Cases and Recommendations
 
@@ -140,7 +140,6 @@ Choosing between YOLOX and YOLO26 depends on your specific project requirements,
 YOLO26 is recommended for:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like aerial drone imagery or IoT sensor analysis where ProgLoss and STAL improve accuracy on tiny objects.
 
 ## Exploring Other Ultralytics Models

@@ -72,7 +72,7 @@ Evaluating models on standard benchmarks like the [COCO dataset](https://docs.ul
 | YOLOv5l         | 640                         | 49.0                              | 63.42                          | 1.104                          | 46.5                     | 109.1                   |
 | YOLOv5x         | 640                         | 50.7                              | 123.80                         | 1.688                          | 86.7                     | 205.7                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 ### Analyzing the Trade-Offs
 
@@ -125,7 +125,7 @@ YOLO26 improves the speed-accuracy trade-off with architectural changes that mak
 ### Key YOLO26 Advancements
 
 - **End-to-End NMS-Free Design:** YOLO26's optional [end-to-end head](https://docs.ultralytics.com/guides/end2end-detection) (`nms=False`) eliminates Non-Maximum Suppression (NMS) post-processing. This simplifies deployment logic and reduces latency variance, refining an approach first introduced in YOLOv10.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **MuSGD Optimizer:** Inspired by large language model training techniques (like those behind Moonshot AI's Kimi K2), this hybrid of SGD and Muon brings LLM training ideas to computer vision, enabling faster convergence and stable training dynamics.
 - **ProgLoss + STAL:** A progressive loss and a small-target-aware label assignment strategy yield notable improvements in small-object recognition, which is critical for aerial imagery and robotics.
 - **DFL Removal:** Removing Distribution Focal Loss simplifies the model head, improving compatibility when exporting to older or highly constrained edge hardware.

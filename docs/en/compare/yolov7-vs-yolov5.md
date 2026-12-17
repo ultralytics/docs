@@ -60,12 +60,12 @@ When comparing these models, developers must balance mAP<sup>val</sup><sub>50-95
 | YOLOv5l | 640                         | 49.0                              | 63.42                          | 1.104                          | 46.5                     | 109.1                   |
 | YOLOv5x | 640                         | 50.7                              | 123.80                         | 1.688                          | 86.7                     | 205.7                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 ### Key Takeaways
 
 - **Accuracy Ceiling:** YOLOv7x achieves the highest overall accuracy at 53.1 mAP<sup>val</sup><sub>50-95</sub>, making it highly competitive for scenarios where maximizing detection performance is the primary goal.
-- **Speed and Efficiency:** YOLOv5n reaches 28.0 mAP at 0.266 ms per image on the RTX PRO 6000. YOLOv7l reaches 51.4 mAP at 1.074 ms per image.
+- **Speed and Efficiency:** YOLOv5n has 1.9M parameters and the lowest [inference latency](https://www.ultralytics.com/glossary/inference-latency) in this table at 0.266 ms per image on RTX PRO 6000.
 - **Performance Balance:** The YOLOv5 series provides a wide range of model sizes. YOLOv5l offers a good middle ground, trailing YOLOv7l by a small accuracy margin but offering a highly mature deployment pipeline.
 
 ## The Ultralytics Ecosystem Advantage
@@ -120,7 +120,7 @@ YOLO26 introduces several key features:
 
 - **End-to-End NMS-Free Design:** Building on the NMS-free training that [YOLOv10](https://docs.ultralytics.com/models/yolov10) introduced to YOLO models, YOLO26 offers an optional end-to-end head (`nms=False`) that skips [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing, reducing latency and simplifying deployment logic.
 - **MuSGD Optimizer:** Inspired by Moonshot AI's Kimi K2, this hybrid optimizer combines standard SGD with Muon, bringing LLM training ideas into computer vision for more stable training and faster convergence.
-- **Enhanced CPU Speed:** YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **Enhanced CPU Speed:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **ProgLoss + STAL:** Progressive Loss and small-target-aware label assignment improve small-object recognition, which is critical for aerial imagery and precision robotics.
 - **Task-Specific Improvements:** Featuring a semantic segmentation loss for mask generation, Residual Log-Likelihood Estimation (RLE) for pose estimation, and specialized angle loss to resolve [Oriented Bounding Box (OBB)](https://docs.ultralytics.com/tasks/obb) boundary issues.
 

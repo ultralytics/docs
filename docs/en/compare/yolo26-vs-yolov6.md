@@ -44,11 +44,11 @@ Both models are designed for high-speed [object detection](https://docs.ultralyt
 
 Released in January 2026, YOLO26 focuses on model efficiency. The most significant architectural upgrade is its optional **End-to-End NMS-Free** head (`nms=False`). By eliminating the traditional [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing step—a concept introduced to YOLO models by [YOLOv10](https://docs.ultralytics.com/models/yolov10)—YOLO26 reduces latency variability, making it more predictable for real-time edge deployments.
 
-Additionally, YOLO26 features **DFL Removal**. Removing Distribution Focal Loss simplifies the export process and improves compatibility with low-power [edge computing](https://www.ultralytics.com/glossary/edge-computing) devices. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+Additionally, YOLO26 features **DFL Removal**. Removing Distribution Focal Loss simplifies the export process and improves compatibility with low-power [edge computing](https://www.ultralytics.com/glossary/edge-computing) devices. YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 
 ### YOLOv6-3.0: The Industrial Specialist
 
-Developed by the vision team at Meituan, YOLOv6-3.0 is an industrial-grade CNN optimized for [TensorRT](https://docs.ultralytics.com/integrations/tensorrt) deployment on NVIDIA hardware. It uses self-distillation techniques and hardware-aware neural architecture design. While very fast on RTX PRO 6000 or A100 GPUs, it relies on traditional NMS post-processing, which can introduce bottlenecks in constrained hardware environments.
+Developed by the vision team at Meituan, YOLOv6-3.0 is an industrial-grade CNN optimized for [TensorRT](https://docs.ultralytics.com/integrations/tensorrt) deployment on NVIDIA hardware. It uses self-distillation techniques and hardware-aware neural architecture design. While very fast on NVIDIA GPUs, it relies on traditional NMS post-processing, which can introduce bottlenecks in constrained hardware environments.
 
 ## Performance Balance and Benchmarks
 
@@ -67,7 +67,7 @@ The true test of any model is how it balances [mean average precision (mAP)](htt
 | YOLOv6-3.0m                                                            | 640                         | 50.0                              | 50.50                          | 0.844                          | 34.9                     | 85.8                    |
 | YOLOv6-3.0l                                                            | 640                         | 52.8                              | 88.72                          | 1.565                          | 59.6                     | 150.7                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLO26 uses its default detection head with external NMS.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS. YOLO26 uses its default head.
 
 YOLOv6-3.0s reaches 45.0 mAP at 0.466 ms per image on the RTX PRO 6000. YOLO26s reaches 48.6 mAP at 0.592 ms per image.
 

@@ -73,7 +73,7 @@ When evaluating models for production, balancing accuracy with computational ove
 | YOLOv10l  | 640                         | 53.2                              | 83.23                          | 1.303                          | 24.4                     | 120.3                   |
 | YOLOv10x  | 640                         | **54.4**                          | 119.55                         | 1.705                          | 29.5                     | 160.4                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLOv10 uses its NMS-free head.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS. YOLOv10 uses its NMS-free head.
 
 ### Analyzing the Data
 
@@ -128,7 +128,7 @@ YOLO26 builds on the ideas of its predecessors and offers a strong performance b
 Here is why YOLO26 is the recommended choice for modern computer vision pipelines:
 
 - **End-to-End NMS-Free Design:** Building on YOLOv10, YOLO26 supports native end-to-end inference (`nms=False`), delivering faster, more predictable inference times without NMS post-processing bottlenecks.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **MuSGD Optimizer:** Inspired by Large Language Model training (specifically Moonshot AI's Kimi K2), YOLO26 uses a hybrid of SGD and Muon for stable training and fast convergence.
 - **ProgLoss + STAL:** Progressive Loss and Small-Target-Aware Label Assignment (STAL) improve small-object detection, which is critical for demanding domains like aerial imagery and drone navigation.
 - **DFL Removal:** By removing Distribution Focal Loss, YOLO26 simplifies the model graph for simpler export to edge and low-power devices.

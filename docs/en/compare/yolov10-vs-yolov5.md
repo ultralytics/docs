@@ -61,12 +61,12 @@ Visualizing the relationship between speed and accuracy is essential for identif
 | YOLOv5l  | 640                         | 49.0                              | 63.42                          | 1.104                          | 46.5                     | 109.1                   |
 | YOLOv5x  | 640                         | 50.7                              | 123.80                         | 1.688                          | 86.7                     | 205.7                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLOv10 uses its NMS-free head.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS. YOLOv10 uses its NMS-free head.
 
 ### Technical Analysis
 
 1. **Accuracy (mAP):** YOLOv10 shows a clear generational advantage in accuracy. For instance, the YOLOv10-X model achieves 54.4% mAP<sup>val</sup><sub>50-95</sub>, outperforming YOLOv5x (50.7% mAP). This gain comes largely from YOLOv10's anchor-free head and accuracy-driven refinements such as large-kernel convolutions and partial self-attention.
-2. **Inference Latency:** YOLOv5n reaches 28.0 mAP at 0.266 ms per image on the RTX PRO 6000. YOLOv10n reaches 38.5 mAP at 0.433 ms per image.
+2. **Inference Latency:** On RTX PRO 6000, YOLOv5n takes 0.266 ms per image before NMS. YOLOv10n takes 0.433 ms and skips NMS, so its latency depends less on the number of detections.
 3. **Parameter Efficiency:** YOLOv10 models offer a strong **Performance Balance**. YOLOv10-S achieves 46.3% mAP with 7.2M parameters, the same count as YOLOv5s, which reaches 37.4% mAP.
 
 !!! tip "Deployment Tip"
@@ -96,7 +96,6 @@ YOLOv5 is recommended for:
 For most new projects, [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on tiny objects.
 
 ## The Ultralytics Advantage
@@ -138,7 +137,7 @@ If you are starting a new [machine learning](https://www.ultralytics.com/glossar
 
 YOLO26 incorporates YOLOv10's **[End-to-End NMS-Free Design](https://www.ultralytics.com/blog/why-ultralytics-yolo26-removes-nms-and-how-that-changes-deployment)** as an optional one-to-one head (`nms=False`), which simplifies deployment. YOLO26 also introduces several other improvements:
 
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **MuSGD Optimizer:** Inspired by Large Language Model (LLM) training techniques like Moonshot AI's Kimi K2, YOLO26 uses a hybrid of SGD and Muon. This provides more stable training and faster convergence than the standard SGD and AdamW optimizers used in earlier YOLO models.
 - **ProgLoss + STAL:** The progressive loss and small-target-aware label assignment improve small-object recognition, which is critical for drone imagery and aerial security applications.
 - **Task-Specific Improvements:** While YOLOv10 is strictly a bounding box detector, YOLO26 supports detection, instance segmentation, semantic segmentation, depth estimation, classification, pose estimation, and OBB, with task-specific improvements such as Residual Log-Likelihood Estimation (RLE) for pose and a specialized angle loss for Oriented Bounding Boxes (OBB).

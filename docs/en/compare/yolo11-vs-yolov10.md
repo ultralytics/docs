@@ -65,7 +65,7 @@ This comparison balances accuracy, parameter count, and speed. The following tab
 | YOLOv10l                                                               | 640                         | 53.2                              | 83.23                          | 1.303                          | 24.4                     | 120.3                   |
 | YOLOv10x                                                               | 640                         | 54.4                              | 119.55                         | 1.705                          | 29.5                     | 160.4                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLOv10 uses its NMS-free head.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS. YOLOv10 uses its NMS-free head.
 
 YOLO11l reaches 53.4 mAP at 1.269 ms per image on the RTX PRO 6000. YOLOv10l reaches 53.2 mAP at 1.303 ms per image.
 
@@ -125,14 +125,13 @@ YOLO11 is a strong choice for:
 For most new projects, [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on small objects.
 
 ## The Next Generation: YOLO26
 
 YOLOv10 introduced NMS-free YOLO detection and YOLO11 refined multi-task versatility. For developers starting new production deployments today, we recommend Ultralytics YOLO26.
 
-Released in January 2026, YOLO26 combines strengths of both. It offers YOLOv10's [end-to-end NMS-free design](https://www.ultralytics.com/blog/why-ultralytics-yolo26-removes-nms-and-how-that-changes-deployment) as an optional one-to-one head (`nms=False`), which simplifies the deployment pipeline and keeps latency consistent. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+Released in January 2026, YOLO26 combines strengths of both. It offers YOLOv10's [end-to-end NMS-free design](https://www.ultralytics.com/blog/why-ultralytics-yolo26-removes-nms-and-how-that-changes-deployment) as an optional one-to-one head (`nms=False`), which simplifies the deployment pipeline and keeps latency consistent. YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 
 YOLO26 also brings [large language model (LLM)](https://www.ultralytics.com/glossary/large-language-model-llm) training stability to computer vision with the **MuSGD Optimizer**, a hybrid of SGD and Muon. Together with **ProgLoss + STAL** (Progressive Loss and Small-Target-Aware Label Assignment), YOLO26 improves precision on small objects, which is essential for detailed [traffic video detection](https://www.ultralytics.com/blog/traffic-video-detection-at-nighttime-a-look-at-why-accuracy-is-key) and complex robotic automation.
 

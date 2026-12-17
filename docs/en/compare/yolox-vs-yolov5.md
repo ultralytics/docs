@@ -64,7 +64,7 @@ The trade-off between speed and accuracy is the key test for these architectures
 | YOLOv5l   | 640                         | 49.0                              | 63.42                          | 1.104                          | 46.5                     | 109.1                   |
 | YOLOv5x   | 640                         | 50.7                              | 123.80                         | 1.688                          | 86.7                     | 205.7                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 YOLOv5s reaches 37.4 mAP at 0.367 ms per image on the RTX PRO 6000. YOLOXs reaches 40.5 mAP at 0.515 ms per image.
 
@@ -140,6 +140,6 @@ YOLOv5 is a proven choice for practical deployment.
 
 While YOLOv5 remains widely used, the field of AI advances rapidly. If you are starting a new project today, Ultralytics recommends the latest generation of Ultralytics models.
 
-Released in January 2026, **Ultralytics YOLO26** features an optional **End-to-End NMS-Free Design** (`nms=False`), removing the need for [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing and simplifying deployment logic. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+Released in January 2026, **Ultralytics YOLO26** features an optional **End-to-End NMS-Free Design** (`nms=False`), removing the need for [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing and simplifying deployment logic. YOLO26 removes Distribution Focal Loss (DFL). YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores, while the **MuSGD Optimizer** improves training stability and ProgLoss + STAL (Progressive Loss and Small-Target-Aware Label Assignment) improve accuracy on small objects.
 
 Whether you choose YOLOv5 or YOLO26, [Ultralytics Platform](https://platform.ultralytics.com) provides tools to take computer vision solutions from concept to production, and the [Ultralytics documentation](https://docs.ultralytics.com) covers each step of the pipeline.

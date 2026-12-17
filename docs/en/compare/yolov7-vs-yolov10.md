@@ -51,7 +51,7 @@ When analyzing model performance, it is important to evaluate the trade-offs bet
 | YOLOv10l | 640                         | 53.2                              | 83.23                          | 1.303                          | 24.4                     | 120.3                   |
 | YOLOv10x | 640                         | **54.4**                          | 119.55                         | 1.705                          | 29.5                     | 160.4                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLOv10 uses its NMS-free head.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS. YOLOv10 uses its NMS-free head.
 
 ### Analyzing the Trade-Offs
 
@@ -119,7 +119,6 @@ Choosing between YOLOv7 and YOLOv10 depends on your specific project requirement
 For most new projects, [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on tiny objects.
 
 ## The Future: Introducing YOLO26
@@ -129,7 +128,7 @@ While YOLOv7 and YOLOv10 are impressive milestones, the frontier of AI is always
 If you are starting a new computer vision project today, YOLO26 is the recommended architecture. It builds on its predecessors with several innovations:
 
 - **End-to-End NMS-Free Design:** Taking inspiration from YOLOv10, YOLO26's optional one-to-one head (`nms=False`) skips NMS post-processing, giving lower and more consistent latency for real-time robotics.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **MuSGD Optimizer:** Inspired by recent large language model training innovations, YOLO26 incorporates a hybrid of SGD and Muon for more stable training and faster convergence.
 - **ProgLoss + STAL:** The progressive loss and small-target-aware label assignment improve small-object recognition, overcoming a historical weakness in older YOLO generations.
 - **Multi-Task Versatility:** YOLO26 covers detection, instance segmentation, semantic segmentation, depth estimation, classification, pose estimation, and OBB, with task-specific optimizations such as Residual Log-Likelihood Estimation (RLE) for pose estimation and specialized angle losses for precise OBB detection in aerial imagery.

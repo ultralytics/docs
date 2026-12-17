@@ -28,7 +28,7 @@ Developed by Ultralytics and released in January 2026, YOLO26 is the latest YOLO
 YOLO26 introduces several features that differentiate it not only from transformer models but also from earlier iterations like [YOLO11](https://docs.ultralytics.com/models/yolo11):
 
 - **End-to-End NMS-Free Design:** YOLO26's optional one-to-one head (`nms=False`) skips traditional Non-Maximum Suppression (NMS) during post-processing. Introduced to YOLO models by [YOLOv10](https://docs.ultralytics.com/models/yolov10), this end-to-end approach reduces inference latency variance and simplifies deployment logic, particularly on edge hardware.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **DFL Removal:** Removing Distribution Focal Loss (DFL) simplifies the export process and improves compatibility with low-power edge devices.
 - **MuSGD Optimizer:** Bringing large language model (LLM) training ideas to computer vision, YOLO26 uses the MuSGD optimizer. This hybrid of SGD and Muon, inspired by Moonshot AI's Kimi K2, provides more stable training and faster convergence.
 - **ProgLoss + STAL:** Progressive Loss and Small-Target-Aware Label Assignment (STAL) improve small-object recognition. This matters for industries relying on [aerial imagery analysis](https://www.ultralytics.com/blog/12-aerial-imagery-use-cases-powered-by-computer-vision) and Internet of Things (IoT) sensors.
@@ -82,7 +82,7 @@ The table below compares accuracy (mAP), speed, and model size on the COCO valid
 | RTDETRv2-l                                                             | 640                         | 53.4                              | 97.84                          | 1.416                          | 42                       | 136                     |
 | RTDETRv2-x                                                             | 640                         | 54.3                              | 156.33                         | 1.999                          | 76                       | 259                     |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLO26 uses its default detection head with external NMS.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS. YOLO26 uses its default head.
 
 YOLO26x reaches 57.5 mAP at 1.859 ms per image on the RTX PRO 6000. RTDETRv2-x reaches 54.3 mAP at 1.999 ms per image.
 
@@ -95,7 +95,6 @@ Choosing between YOLO26 and RT-DETR depends on your specific project requirement
 YOLO26 is a strong choice for:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on small objects.
 
 ### RT-DETR Use Cases

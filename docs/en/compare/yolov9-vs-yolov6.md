@@ -60,7 +60,7 @@ When evaluating these models on the standard [COCO dataset](https://docs.ultraly
 | YOLOv6-3.0m | 640                         | 50.0                              | 50.50                          | 0.844                          | 34.9                     | 85.8                    |
 | YOLOv6-3.0l | 640                         | 52.8                              | 88.72                          | 1.565                          | 59.6                     | 150.7                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 ### Technical Analysis
 
@@ -68,7 +68,7 @@ YOLOv6-3.0n reaches 37.5 mAP at 0.285 ms per image on the RTX PRO 6000. YOLOv9t 
 
 !!! tip "Future-Proof Your Project with YOLO26"
 
-    If you are starting a new computer vision project, Ultralytics recommends **[YOLO26](https://platform.ultralytics.com/ultralytics/yolo26)**. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+    If you are starting a new computer vision project, Ultralytics recommends **[YOLO26](https://platform.ultralytics.com/ultralytics/yolo26)**. YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 
 ## The Ultralytics Ecosystem Advantage
 
