@@ -28,7 +28,7 @@ Developed to address the latency bottlenecks of traditional object detectors, YO
 
 ### Architecture and Strengths
 
-YOLOv10n reaches 38.5 mAP at 0.433 ms per image on the RTX PRO 6000. YOLOv9t reaches 38.3 mAP at 0.767 ms per image.
+YOLOv10's most significant contribution to the field is its consistent dual-assignment strategy for NMS-free training. By eliminating NMS, the model reduces inference latency, especially on edge devices where post-processing can bottleneck the entire pipeline. It optimizes various components from both efficiency and accuracy perspectives, resulting in a strong [trade-off between speed and parameters](https://en.wikipedia.org/wiki/Pareto_efficiency).
 
 ### Weaknesses
 

@@ -33,7 +33,7 @@ Furthermore, YOLOv6-3.0 implements an **Anchor-Aided Training (AAT)** strategy. 
 
 !!! info "Hardware Considerations"
 
-    YOLOv6-3.0l reaches 52.8 mAP at 1.565 ms per image on the RTX PRO 6000. YOLOv7x reaches 53.1 mAP at 1.610 ms per image.
+    YOLOv6-3.0 uses structural re-parameterization to simplify its inference graph. Measure latency on your target CPU before deploying to an edge device.
 
 ## YOLOv7: The Bag-of-Freebies Pioneer
 

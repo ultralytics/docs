@@ -56,7 +56,7 @@ EfficientDet predicts axis-aligned bounding boxes. Ultralytics YOLO26 also suppo
 
 ## Performance and Metrics Comparison
 
-YOLO26n reaches 40.9 mAP at 0.447 ms per image on the RTX PRO 6000. EfficientDet-d1 reaches 40.5 mAP at 1.199 ms per image.
+The following table compares both architectures on the [COCO dataset](https://cocodataset.org/), showing differences in model size, accuracy, and latency, with CPU speeds measured using ONNX Runtime and GPU speeds using TensorRT on an NVIDIA RTX PRO 6000.
 
 | Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
 | ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |

@@ -75,10 +75,6 @@ When evaluating models for production, the trade-off between model size, inferen
 
 Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
-!!! note "Hardware and Metrics"
-
-    Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
-
 ## Use Cases and Recommendations
 
 Choosing between YOLOv8 and RT-DETR depends on your specific project requirements, deployment constraints, and ecosystem preferences.

@@ -31,7 +31,7 @@ The backbone is based on an EfficientRep design, optimized to be hardware-friend
 
 ### Strengths and Weaknesses
 
-YOLOv9c reaches 53.0 mAP at 1.188 ms per image on the RTX PRO 6000. YOLOv6-3.0l reaches 52.8 mAP at 1.565 ms per image.
+The primary strength of YOLOv6-3.0 lies in its high frame rate on GPUs, making it suitable for high-density [video understanding](https://www.ultralytics.com/glossary/video-understanding) streams. However, its heavy reliance on specific hardware optimizations can result in sub-optimal latency on CPU-only edge devices. Furthermore, setting up its training pipeline can be complex compared to more unified frameworks.
 
 [Learn more about YOLOv6](https://docs.ultralytics.com/models/yolov6){ .md-button }
 

@@ -53,7 +53,7 @@ YOLOv8 does rely on traditional NMS during its post-processing phase. While the 
 
 ## Performance and Metrics Comparison
 
-YOLOv8x reaches 53.9 mAP at 1.744 ms per image on the RTX PRO 6000. RTDETRv2-x reaches 54.3 mAP at 1.999 ms per image.
+The table below compares COCO validation accuracy ([mAP](https://www.ultralytics.com/glossary/mean-average-precision-map)), EPYC 9655 and RTX PRO 6000 latency, parameters, and FLOPs. The two families prioritize different parts of the deployment pipeline.
 
 | Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
 | ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |

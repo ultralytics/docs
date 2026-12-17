@@ -36,7 +36,7 @@ Developed by the Vision AI Department at Meituan, YOLOv6-3.0 is tailored specifi
 - **arXiv:** [2301.05586](https://arxiv.org/abs/2301.05586)
 - **GitHub:** [meituan/YOLOv6](https://github.com/meituan/YOLOv6)
 
-YOLOv6-3.0n reaches 37.5 mAP at 0.285 ms per image on the RTX PRO 6000. YOLOv5s reaches 37.4 mAP at 0.367 ms per image.
+YOLOv6 targets high-throughput GPU inference. It uses dedicated quantization schemes and specialized backbones to achieve its performance, making it a strong candidate for backend server processing where batch inference is heavily utilized.
 
 [Learn more about YOLOv6](https://docs.ultralytics.com/models/yolov6){ .md-button }
 

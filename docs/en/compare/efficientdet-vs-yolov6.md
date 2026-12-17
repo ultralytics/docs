@@ -34,7 +34,7 @@ EfficientDet achieves excellent [mean average precision (mAP)](https://www.ultra
 
 ## YOLOv6-3.0: Industrial Throughput Champion
 
-YOLOv6-3.0l reaches 52.8 mAP at 1.565 ms per image on the RTX PRO 6000. EfficientDet-d6 reaches 52.6 mAP at 11.694 ms per image.
+Built for high-volume industrial processing, YOLOv6-3.0 is a [convolutional neural network (CNN)](https://www.ultralytics.com/glossary/convolutional-neural-network-cnn) designed from the ground up to maximize throughput on hardware accelerators.
 
 - **Authors:** Chuyi Li, Lulu Li, Yifei Geng, et al.
 - **Organization:** [Meituan Vision AI](https://tech.meituan.com/)

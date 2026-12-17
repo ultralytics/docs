@@ -48,7 +48,7 @@ Originating from the Vision AI Department at Meituan, YOLOv6-3.0 was designed fo
 
 YOLOv6-3.0 relies on an **EfficientRep** backbone, designed to minimize memory access costs on hardware accelerators like NVIDIA GPUs. The neck architecture features a Bi-directional Concatenation (BiC) module to improve feature fusion across different scales.
 
-RTDETRv2-l reaches 53.4 mAP at 1.416 ms per image on the RTX PRO 6000. YOLOv6-3.0l reaches 52.8 mAP at 1.565 ms per image.
+During training, it employs an Anchor-Aided Training (AAT) strategy to benefit from anchor-based paradigms while maintaining an anchor-free inference mode for faster execution.
 
 [Learn more about YOLOv6](https://docs.ultralytics.com/models/yolov6){ .md-button }
 

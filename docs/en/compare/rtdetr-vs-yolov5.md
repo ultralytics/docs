@@ -26,7 +26,7 @@ Building upon the original Real-Time Detection Transformer (RT-DETR), RTDETRv2 i
 
 RTDETRv2 uses a hybrid CNN-Transformer architecture. A CNN backbone extracts fine-grained visual features, while the transformer encoder-decoder layers process the entire feature map to capture global context. A hallmark of RTDETRv2 is its end-to-end design, which removes the need for [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing.
 
-RTDETRv2-s reaches 48.1 mAP at 0.770 ms per image on the RTX PRO 6000. YOLOv5l reaches 49.0 mAP at 1.104 ms per image.
+RTDETRv2 achieves strong accuracy, particularly in complex, dense scenes where objects overlap, but it comes with trade-offs. The [attention mechanism](https://www.ultralytics.com/glossary/attention-mechanism) inherent to transformers requires more CUDA memory during training than standard CNNs.
 
 ## Ultralytics YOLOv5: The Industry Standard for Efficiency
 

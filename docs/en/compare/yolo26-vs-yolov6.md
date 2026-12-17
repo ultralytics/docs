@@ -123,7 +123,7 @@ YOLO26 is the stronger choice for edge devices, [Internet of Things (IoT)](https
 
 ### When to use YOLOv6-3.0
 
-On the RTX PRO 6000, the fastest variants are YOLOv6-3.0n (0.285 ms) and YOLO26n (0.447 ms).
+YOLOv6-3.0 suits industrial applications such as manufacturing line defect detection, where servers run optimized TensorRT pipelines and can accommodate variations in NMS latency.
 
 ## Exploring Other Models
 
