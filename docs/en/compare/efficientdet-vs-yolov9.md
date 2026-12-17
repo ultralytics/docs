@@ -11,7 +11,7 @@ Computer vision has been shaped by steady advances in neural network design. Fin
 
 This guide provides a technical comparison of these two models and introduces [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26), which offers a robust, end-to-end solution optimized for production environments.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["EfficientDet", "YOLOv9"]'></canvas>
+<benchmark-chart models="EfficientDet,YOLOv9"></benchmark-chart>
 
 ## Model Architectures and Innovations
 

@@ -9,7 +9,7 @@ keywords: YOLOv5, YOLO11, object detection, Ultralytics, YOLO comparison, perfor
 
 When choosing the right computer vision architecture for a new project, understanding how state-of-the-art models have evolved is important. The progression from earlier architectures to modern unified frameworks highlights significant leaps in both algorithmic efficiency and developer experience. This guide provides a technical comparison between two widely used models developed by Ultralytics: YOLOv5 and its successor YOLO11.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv5", "YOLO11"]'></canvas>
+<benchmark-chart models="YOLOv5,YOLO11"></benchmark-chart>
 
 ## Introduction to the Models
 

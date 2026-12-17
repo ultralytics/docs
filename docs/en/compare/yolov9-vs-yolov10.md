@@ -11,7 +11,7 @@ The landscape of real-time computer vision has advanced rapidly as researchers c
 
 This technical comparison explores their architectures, performance metrics, and ideal deployment scenarios to help you choose the right [object detection](https://docs.ultralytics.com/tasks/detect) model.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv9", "YOLOv10"]'></canvas>
+<benchmark-chart models="YOLOv9,YOLOv10"></benchmark-chart>
 
 ## Model Origins and Architecture
 

@@ -11,7 +11,7 @@ The landscape of computer vision has been shaped by continuous architectural adv
 
 This technical guide explores their architectural differences, performance benchmarks, and ideal use cases, and shows how [Ultralytics Platform](https://platform.ultralytics.com) and the [YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) model offer stronger options for production deployments.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOX", "YOLOv9"]'></canvas>
+<benchmark-chart models="YOLOX,YOLOv9"></benchmark-chart>
 
 ## YOLOX: Pioneering the Anchor-Free Paradigm
 

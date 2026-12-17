@@ -9,7 +9,7 @@ keywords: YOLOv5, YOLOv7, object detection, model comparison, AI, deep learning,
 
 The landscape of computer vision has evolved rapidly over the last few years, driven by the need for faster, more accurate real-time object detection. When choosing the right architecture for your project, understanding the differences between popular models like [Ultralytics YOLOv5](https://platform.ultralytics.com/ultralytics/yolov5) and YOLOv7 is important. This technical comparison covers their architectures, training methodologies, performance metrics, and ideal deployment scenarios to help you make an informed decision.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv5", "YOLOv7"]'></canvas>
+<benchmark-chart models="YOLOv5,YOLOv7"></benchmark-chart>
 
 ## At a Glance: Model Origins
 

@@ -9,7 +9,7 @@ keywords: DAMO-YOLO, YOLOv5, object detection, model comparison, deep learning, 
 
 The evolution of [computer vision](https://www.ultralytics.com/glossary/computer-vision-cv) has been marked by continuous innovation in real-time object detection. Developers and researchers now face many architectural choices when designing vision pipelines. This technical comparison examines **DAMO-YOLO** and **Ultralytics YOLOv5**, covering their architectures, training methods, performance metrics, and best-fit deployment scenarios.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["DAMO-YOLO", "YOLOv5"]'></canvas>
+<benchmark-chart models="DAMO-YOLO,YOLOv5"></benchmark-chart>
 
 ## Introduction to DAMO-YOLO
 

@@ -11,7 +11,7 @@ The evolution of real-time computer vision has brought steady gains in speed, ac
 
 This guide analyzes their architectural innovations, [performance metrics](https://docs.ultralytics.com/guides/yolo-performance-metrics), and ideal use cases to help developers and researchers choose the right model for their computer vision tasks.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv10", "YOLOv9"]'></canvas>
+<benchmark-chart models="YOLOv10,YOLOv9"></benchmark-chart>
 
 ## YOLOv10: NMS-Free Real-Time Detection
 

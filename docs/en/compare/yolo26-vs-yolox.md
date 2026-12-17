@@ -9,7 +9,7 @@ keywords: YOLO26, YOLOX, Ultralytics, object detection, real-time detection, edg
 
 In 2021, YOLOX introduced an influential anchor-free design that bridged the gap between academic research and industrial application for real-time [object detection](https://www.ultralytics.com/glossary/object-detection). In January 2026, [Ultralytics YOLO](https://www.ultralytics.com/yolo) released YOLO26. This comparison explores how YOLO26 builds on earlier innovations and where it differs in performance, versatility, and ease of use.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLO26", "YOLOX"]'></canvas>
+<benchmark-chart models="YOLO26,YOLOX"></benchmark-chart>
 
 ## Model Overviews
 

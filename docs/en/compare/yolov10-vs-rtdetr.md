@@ -9,7 +9,7 @@ keywords: YOLOv10, RTDETRv2, object detection, model comparison, AI, computer vi
 
 [Computer vision](https://www.ultralytics.com/glossary/computer-vision-cv) moves quickly, and new architectures regularly raise the state of the art in real-time [object detection](https://www.ultralytics.com/glossary/object-detection). Two notable milestones are YOLOv10 and RTDETRv2. Both models remove a bottleneck in traditional detection pipelines by eliminating the need for [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing, but they approach this challenge with entirely different architectures.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv10", "RTDETRv2"]'></canvas>
+<benchmark-chart models="YOLOv10,RTDETRv2"></benchmark-chart>
 
 This technical comparison analyzes their architectures, training methodologies, and ideal deployment scenarios to help developers and researchers choose the right tool for their next vision AI project.
 

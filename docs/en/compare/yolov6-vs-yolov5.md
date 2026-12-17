@@ -9,7 +9,7 @@ keywords: YOLOv5, YOLOv6-3.0, object detection, model comparison, computer visio
 
 The evolution of real-time object detection has seen multiple architectures optimized for different deployment scenarios. This comparison covers two prominent models: the industry-focused **YOLOv6-3.0** and the foundational, highly versatile **Ultralytics YOLOv5**. Understanding the architectural choices, performance metrics, and ecosystem support of each will help you select the optimal [computer vision](https://www.ultralytics.com/glossary/computer-vision-cv) framework for your real-world applications.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv6-3.0", "YOLOv5"]'></canvas>
+<benchmark-chart models="YOLOv6-3.0,YOLOv5"></benchmark-chart>
 
 ## YOLOv6-3.0: Industrial Throughput and Hardware Optimization
 

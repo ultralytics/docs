@@ -9,7 +9,7 @@ keywords: YOLOX, DAMO-YOLO, object detection, model comparison, YOLO models, dee
 
 The evolution of real-time object detection has gone through several shifts, from anchor-based to [anchor-free](https://www.ultralytics.com/glossary/anchor-free-detectors) architectures, and from manually designed backbones to automated neural architecture search (NAS). This technical comparison analyzes two significant milestones in this journey, **YOLOX** and **DAMO-YOLO**, covering their architectural innovations, training methodologies, and performance trade-offs, and explains why [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) is the recommended alternative for new projects.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOX", "DAMO-YOLO"]'></canvas>
+<benchmark-chart models="YOLOX,DAMO-YOLO"></benchmark-chart>
 
 ## YOLOX: Pioneering the Anchor-Free Paradigm
 

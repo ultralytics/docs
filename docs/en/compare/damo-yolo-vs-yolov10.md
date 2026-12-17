@@ -9,7 +9,7 @@ keywords: YOLOv10, DAMO-YOLO, object detection comparison, YOLO models, DAMO-YOL
 
 Real-time [object detection](https://docs.ultralytics.com/tasks/detect) architectures have evolved rapidly in computer vision. **DAMO-YOLO** and **YOLOv10** represent two distinct design philosophies: automated architecture search versus end-to-end NMS-free optimization. While both improve accuracy and speed, their underlying structures and best use cases differ significantly.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["DAMO-YOLO", "YOLOv10"]'></canvas>
+<benchmark-chart models="DAMO-YOLO,YOLOv10"></benchmark-chart>
 
 ## DAMO-YOLO: Neural Architecture Search at Scale
 

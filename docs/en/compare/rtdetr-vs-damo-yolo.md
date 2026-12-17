@@ -11,7 +11,7 @@ Computer vision keeps evolving as researchers and engineers build models that ba
 
 This technical comparison covers their architectures, training methods, and real-world deployment capabilities. It also explains how these models compare with the broader ecosystem, particularly the [Ultralytics Platform](https://platform.ultralytics.com) and the [YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) model family.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["RTDETRv2", "DAMO-YOLO"]'></canvas>
+<benchmark-chart models="RTDETRv2,DAMO-YOLO"></benchmark-chart>
 
 ## Architectural Innovations
 

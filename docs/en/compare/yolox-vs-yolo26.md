@@ -9,7 +9,7 @@ keywords: YOLOX, YOLO26, object detection, model comparison, performance metrics
 
 The field of computer vision has changed significantly over the past decade. Two milestones in this journey are the release of YOLOX, which popularized [anchor-free](https://www.ultralytics.com/glossary/anchor-free-detectors) architectures, and the introduction of [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26), which brings a natively end-to-end, NMS-free design to real-time detection. This comparison explores their architectures, performance metrics, and ideal deployment scenarios to help developers make informed decisions for their next AI project.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOX", "YOLO26"]'></canvas>
+<benchmark-chart models="YOLOX,YOLO26"></benchmark-chart>
 
 ## Model Overviews
 

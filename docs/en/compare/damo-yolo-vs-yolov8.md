@@ -11,7 +11,7 @@ Real-time computer vision keeps evolving as researchers and engineers improve sp
 
 This technical comparison covers their underlying architectures, training methods, and practical deployments to help you choose the right tool for your next AI project.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["DAMO-YOLO", "YOLOv8"]'></canvas>
+<benchmark-chart models="DAMO-YOLO,YOLOv8"></benchmark-chart>
 
 ## Model Lineage and Specifications
 

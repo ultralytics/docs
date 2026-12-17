@@ -11,7 +11,7 @@ The landscape of real-time [computer vision](https://www.ultralytics.com/glossar
 
 This guide analyzes their architectures, performance metrics, and ideal use cases, helping machine learning engineers and researchers choose the right tool for their next [object detection](https://docs.ultralytics.com/tasks/detect) project.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv8", "YOLOv6-3.0"]'></canvas>
+<benchmark-chart models="YOLOv8,YOLOv6-3.0"></benchmark-chart>
 
 ## Model Lineage and Details
 

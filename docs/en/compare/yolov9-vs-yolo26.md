@@ -9,7 +9,7 @@ keywords: YOLOv9, YOLO26, object detection, model comparison, real-time detectio
 
 The landscape of real-time [object detection](https://www.ultralytics.com/glossary/object-detection) has evolved significantly over the past few years. As machine learning practitioners look to deploy models across a variety of hardware, choosing the right architecture is critical. This technical guide compares two major milestones in the computer vision field: [YOLOv9](https://arxiv.org/abs/2402.13616), introduced in early 2024 with a focus on gradient path optimizations, and **[Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26)**, the latest Ultralytics model, released in January 2026 with a focus on edge inference and training stability.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv9", "YOLO26"]'></canvas>
+<benchmark-chart models="YOLOv9,YOLO26"></benchmark-chart>
 
 ## Executive Summary: Model Lineage and Authorship
 

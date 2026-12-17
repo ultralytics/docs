@@ -9,7 +9,7 @@ keywords: YOLO11, YOLOv7, object detection, model comparison, YOLO benchmarks, c
 
 [Computer vision](https://www.ultralytics.com/glossary/computer-vision-cv) continues to evolve quickly, and real-time [object detection](https://www.ultralytics.com/glossary/object-detection) remains one of its most widely deployed applications. Choosing the right architecture means balancing speed, accuracy, and ease of deployment. This guide provides a technical comparison between two prominent architectures: **Ultralytics YOLO11** and **YOLOv7**.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLO11", "YOLOv7"]'></canvas>
+<benchmark-chart models="YOLO11,YOLOv7"></benchmark-chart>
 
 ## Model Background and Technical Details
 

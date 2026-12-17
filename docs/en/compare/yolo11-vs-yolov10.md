@@ -9,7 +9,7 @@ keywords: YOLO11, YOLOv10, Ultralytics comparison, object detection models, real
 
 Real-time [computer vision](https://www.ultralytics.com/glossary/computer-vision-cv) architectures keep improving on both edge devices and cloud infrastructure. This technical analysis compares two influential models: [Ultralytics YOLO11](https://platform.ultralytics.com/ultralytics/yolo11) and [YOLOv10](https://docs.ultralytics.com/models/yolov10). Both advanced [object detection](https://docs.ultralytics.com/tasks/detect) in 2024, but they take different architectural approaches to reach their performance.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLO11", "YOLOv10"]'></canvas>
+<benchmark-chart models="YOLO11,YOLOv10"></benchmark-chart>
 
 ## Unpacking the YOLO11 Architecture
 

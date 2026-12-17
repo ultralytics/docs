@@ -11,7 +11,7 @@ The landscape of real-time computer vision has evolved quickly over the last few
 
 This guide compares the two models, analyzing their architectural innovations, performance metrics, and ideal deployment scenarios to help you choose the right model for your next artificial intelligence project.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv9", "YOLOv8"]'></canvas>
+<benchmark-chart models="YOLOv9,YOLOv8"></benchmark-chart>
 
 ## Technical Specifications and Authorship
 

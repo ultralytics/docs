@@ -11,7 +11,7 @@ Computer vision research has produced many specialized architectures for real-ti
 
 This guide provides a technical analysis of PP-YOLOE+ and DAMO-YOLO, covering their architectures, training methods, and deployment strengths. It also examines how these frameworks compare with modern solutions like [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) to help you choose the right tool for your specific deployment constraints.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["PP-YOLOE+", "DAMO-YOLO"]'></canvas>
+<benchmark-chart models="PP-YOLOE+,DAMO-YOLO"></benchmark-chart>
 
 ## PP-YOLOE+: Refined Industrial Object Detection
 

@@ -30,7 +30,7 @@ Understanding the origins of these architectures provides valuable context regar
 
 [Learn more about YOLO26](https://platform.ultralytics.com/ultralytics/yolo26){ .md-button }
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["EfficientDet", "YOLO26"]'></canvas>
+<benchmark-chart models="EfficientDet,YOLO26"></benchmark-chart>
 
 ## Architectural Innovations
 

@@ -11,7 +11,7 @@ The evolution of real-time object detection has been driven by continuous innova
 
 This technical guide compares two capable models: **YOLOv9**, known for preserving information through deep networks, and **YOLOv6-3.0**, a model tailored for industrial applications.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv9", "YOLOv6-3.0"]'></canvas>
+<benchmark-chart models="YOLOv9,YOLOv6-3.0"></benchmark-chart>
 
 ## YOLOv9 Overview: Maximizing Feature Retention
 

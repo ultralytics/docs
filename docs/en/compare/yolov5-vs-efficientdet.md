@@ -11,7 +11,7 @@ When starting a new [computer vision](https://www.ultralytics.com/glossary/compu
 
 While EfficientDet introduced novel concepts in compound scaling and feature fusion, [YOLOv5](https://platform.ultralytics.com/ultralytics/yolov5) made high-performance object detection widely accessible through its intuitive [PyTorch](https://pytorch.org/) implementation, streamlined user experience, and strong balance of speed and accuracy.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv5", "EfficientDet"]'></canvas>
+<benchmark-chart models="YOLOv5,EfficientDet"></benchmark-chart>
 
 ## Ultralytics YOLOv5: The Industry Standard for Accessibility
 

@@ -11,7 +11,7 @@ Choosing the right neural network architecture is critical for the success of an
 
 Whether your deployment targets high-throughput cloud servers or latency-constrained [edge AI](https://www.ultralytics.com/glossary/edge-ai) devices, understanding the differences between these architectures helps you balance speed, accuracy, and efficiency.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLO26", "EfficientDet"]'></canvas>
+<benchmark-chart models="YOLO26,EfficientDet"></benchmark-chart>
 
 ## Architectural Overview: YOLO26
 

@@ -11,7 +11,7 @@ The evolution of real-time computer vision has seen numerous milestones, with di
 
 This guide provides a technical analysis of these two models, comparing their architectures, performance metrics, training methodologies, and ideal deployment scenarios to help developers and researchers choose the right tool for their vision AI projects.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv5", "YOLOX"]'></canvas>
+<benchmark-chart models="YOLOv5,YOLOX"></benchmark-chart>
 
 ## Model Overviews and Architectural Differences
 

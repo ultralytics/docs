@@ -9,7 +9,7 @@ keywords: YOLOv7, EfficientDet, object detection, model comparison, computer vis
 
 Selecting the right neural network architecture is the foundation of any successful [computer vision](https://www.ultralytics.com/glossary/computer-vision-cv) project. This guide provides a detailed technical comparison between two pivotal models in the history of [object detection architectures](https://www.ultralytics.com/glossary/object-detection-architectures): **YOLOv7** and **EfficientDet**. By examining their architectural innovations, training methodologies, and ideal deployment scenarios, developers can make informed decisions. The guide also covers how [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) improves on both.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv7", "EfficientDet"]'></canvas>
+<benchmark-chart models="YOLOv7,EfficientDet"></benchmark-chart>
 
 ## Model Origins and Technical Details
 

@@ -9,7 +9,7 @@ keywords: YOLOv10, YOLOv6-3.0, model comparison, object detection, Ultralytics, 
 
 As computer vision has matured, selecting an optimal model has become a critical decision for developers and machine learning engineers. When evaluating the [evolution of object detection and Ultralytics YOLO models](https://www.ultralytics.com/blog/the-evolution-of-object-detection-and-ultralytics-yolo-models), it is important to understand the trade-offs between different architectural approaches. This guide provides a comprehensive technical comparison between YOLOv6-3.0 and YOLOv10, two models that offer distinct advantages for industrial and edge deployments.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv6-3.0", "YOLOv10"]'></canvas>
+<benchmark-chart models="YOLOv6-3.0,YOLOv10"></benchmark-chart>
 
 ## Unpacking YOLOv6-3.0: Built for Industrial Throughput
 

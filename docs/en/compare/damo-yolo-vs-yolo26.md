@@ -11,7 +11,7 @@ Computer vision architectures continue to evolve, driven by the need to balance 
 
 Whether you are deploying vision models to edge devices or building high-throughput cloud pipelines, understanding how these models differ helps you make informed architectural decisions.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["DAMO-YOLO", "YOLO26"]'></canvas>
+<benchmark-chart models="DAMO-YOLO,YOLO26"></benchmark-chart>
 
 ## DAMO-YOLO: Neural Architecture Search at Scale
 

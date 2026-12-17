@@ -11,7 +11,7 @@ The rapid evolution of computer vision has continuously expanded what is possibl
 
 This technical comparison analyzes their architectures, performance metrics, memory requirements, and ideal deployment scenarios to help you select the right model for your next AI project.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv9", "YOLO11"]'></canvas>
+<benchmark-chart models="YOLOv9,YOLO11"></benchmark-chart>
 
 !!! tip "Future-Proof Your Project with YOLO26"
 

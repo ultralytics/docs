@@ -9,7 +9,7 @@ keywords: YOLOv10, YOLOv6, YOLO comparison, object detection models, computer vi
 
 In [computer vision](https://www.ultralytics.com/glossary/computer-vision-cv), selecting the right [object detection](https://docs.ultralytics.com/tasks/detect) architecture is crucial for balancing inference speed, model accuracy, and deployment feasibility. This guide provides an in-depth technical comparison between two models: the academic **YOLOv10** and the industrially focused **YOLOv6-3.0**. Both bring unique architectural innovations to the table, solving distinct challenges in the deployment of real-time vision systems.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv10", "YOLOv6-3.0"]'></canvas>
+<benchmark-chart models="YOLOv10,YOLOv6-3.0"></benchmark-chart>
 
 ## YOLOv10 Overview: NMS-Free Real-Time Detection
 

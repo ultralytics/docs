@@ -9,7 +9,7 @@ keywords: EfficientDet, YOLOX, object detection, model comparison, EfficientDet 
 
 When architecting a modern [computer vision](https://www.ultralytics.com/glossary/computer-vision-cv) pipeline, selecting the right model is a critical decision that determines both accuracy and real-time viability. This technical guide compares two important object detection architectures: Google's EfficientDet and Megvii's YOLOX. It analyzes their architectural approaches, evaluates their benchmark performance, and explains how they compare with the newly released [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26).
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["EfficientDet", "YOLOX"]'></canvas>
+<benchmark-chart models="EfficientDet,YOLOX"></benchmark-chart>
 
 ## EfficientDet Overview
 

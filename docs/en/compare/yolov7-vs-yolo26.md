@@ -9,7 +9,7 @@ keywords: YOLOv7, YOLO26, object detection, model comparison, computer vision, d
 
 The evolution of computer vision has been marked by significant milestones, and comparing legacy architectures with modern models provides valuable insights for ML engineers. This technical comparison examines the differences between the influential [YOLOv7](https://github.com/WongKinYiu/yolov7) and [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26), highlighting advancements in architecture, training methodologies, and deployment efficiency.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv7", "YOLO26"]'></canvas>
+<benchmark-chart models="YOLOv7,YOLO26"></benchmark-chart>
 
 ## YOLOv7: The "Bag-of-Freebies" Pioneer
 

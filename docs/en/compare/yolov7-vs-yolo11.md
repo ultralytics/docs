@@ -9,7 +9,7 @@ keywords: YOLO11, YOLOv7, object detection, model comparison, YOLO models, deep 
 
 Computer vision has evolved rapidly over the past few years. For developers and researchers choosing an object detection framework, understanding the architectural and practical differences between model generations is important. This guide provides a detailed technical comparison between the academic [YOLOv7](https://docs.ultralytics.com/models/yolov7) and the production-ready [Ultralytics YOLO11](https://platform.ultralytics.com/ultralytics/yolo11).
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv7", "YOLO11"]'></canvas>
+<benchmark-chart models="YOLOv7,YOLO11"></benchmark-chart>
 
 ## Model Origins and Architectural Philosophies
 

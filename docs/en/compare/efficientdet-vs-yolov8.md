@@ -11,7 +11,7 @@ The field of [computer vision](https://www.ultralytics.com/glossary/computer-vis
 
 Whether your goal is deploying models on highly constrained [edge computing](https://www.ultralytics.com/glossary/edge-computing) devices or running large-scale analytics on cloud servers, understanding how these models differ will guide you toward the right choice.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["EfficientDet", "YOLOv8"]'></canvas>
+<benchmark-chart models="EfficientDet,YOLOv8"></benchmark-chart>
 
 ## Model Overview and Origins
 

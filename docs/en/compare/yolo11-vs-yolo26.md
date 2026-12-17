@@ -11,7 +11,7 @@ Each [Ultralytics](https://www.ultralytics.com) YOLO generation aims to improve 
 
 Whether you are building [drone delivery systems](https://www.ultralytics.com/blog/computer-vision-applications-ai-drone-uav-operations) or optimizing a global [smart manufacturing pipeline](https://www.ultralytics.com/solutions/computer-vision-in-manufacturing), understanding the differences between these two models will help you pick the right one.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLO11", "YOLO26"]'></canvas>
+<benchmark-chart models="YOLO11,YOLO26"></benchmark-chart>
 
 ## Model Lineage and Ecosystem
 

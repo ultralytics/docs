@@ -9,7 +9,7 @@ keywords: YOLO26, DAMO-YOLO, Ultralytics, object detection, real-time detection,
 
 Choosing a computer vision model means balancing inference speed, accuracy, and ease of deployment. This page compares [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) and [DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO). Both target real-time object detection, but their design philosophies and intended use cases differ.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLO26", "DAMO-YOLO"]'></canvas>
+<benchmark-chart models="YOLO26,DAMO-YOLO"></benchmark-chart>
 
 ## Architectural Innovations and Design
 

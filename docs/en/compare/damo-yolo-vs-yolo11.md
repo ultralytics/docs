@@ -26,7 +26,7 @@ When choosing a real-time object detection architecture for your next computer v
 - **GitHub:** [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics)
 - **Docs:** [YOLO11 Documentation](https://docs.ultralytics.com/models/yolo11)
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["DAMO-YOLO", "YOLO11"]'></canvas>
+<benchmark-chart models="DAMO-YOLO,YOLO11"></benchmark-chart>
 
 ## Architectural Design Philosophy
 

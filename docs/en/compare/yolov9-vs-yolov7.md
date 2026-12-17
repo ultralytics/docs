@@ -11,7 +11,7 @@ The evolution of real-time [object detection](https://www.ultralytics.com/glossa
 
 This technical comparison explores the architectural differences, [performance metrics](https://docs.ultralytics.com/guides/yolo-performance-metrics), and ideal deployment scenarios for both models, helping ML engineers and researchers choose the right tool for their computer vision pipelines.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv9", "YOLOv7"]'></canvas>
+<benchmark-chart models="YOLOv9,YOLOv7"></benchmark-chart>
 
 ## Performance and Metrics Comparison
 

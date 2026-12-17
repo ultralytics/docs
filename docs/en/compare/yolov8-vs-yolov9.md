@@ -11,7 +11,7 @@ The evolution of real-time object detection has been characterized by a constant
 
 This guide breaks down the technical differences, architectural innovations, and practical deployment considerations to help you choose the right model for your next artificial intelligence project.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv8", "YOLOv9"]'></canvas>
+<benchmark-chart models="YOLOv8,YOLOv9"></benchmark-chart>
 
 ## Model Lineage and Core Philosophies
 

@@ -11,7 +11,7 @@ Real-time [computer vision](https://www.ultralytics.com/glossary/computer-vision
 
 Before diving into the detailed architectural breakdowns, explore the chart below to visualize how these models perform relative to one another in terms of speed and accuracy.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["PP-YOLOE+", "YOLOv6-3.0"]'></canvas>
+<benchmark-chart models="PP-YOLOE+,YOLOv6-3.0"></benchmark-chart>
 
 ## PP-YOLOE+: Architectural Strengths and Weaknesses
 

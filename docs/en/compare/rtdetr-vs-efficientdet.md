@@ -9,7 +9,7 @@ keywords: RTDETRv2, EfficientDet, object detection, model comparison, Vision Tra
 
 Selecting the optimal neural network architecture is a defining choice for any [computer vision](https://www.ultralytics.com/glossary/computer-vision-cv) project. This technical comparison examines two influential object detection models: RTDETRv2, a real-time transformer-based detector, and EfficientDet, a highly scalable convolutional neural network. It evaluates their architectures, [performance metrics](https://docs.ultralytics.com/guides/yolo-performance-metrics), training methods, and best-fit deployment scenarios to help you make data-driven decisions for your AI pipelines.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["RTDETRv2", "EfficientDet"]'></canvas>
+<benchmark-chart models="RTDETRv2,EfficientDet"></benchmark-chart>
 
 ## RTDETRv2: The Real-Time Detection Transformer
 

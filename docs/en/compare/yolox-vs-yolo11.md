@@ -11,7 +11,7 @@ The evolution of computer vision has been driven by the pursuit of real-time obj
 
 This technical comparison explores their architectures, performance metrics, training methodologies, and ideal deployment scenarios to help you make an informed decision for your next artificial intelligence project.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOX", "YOLO11"]'></canvas>
+<benchmark-chart models="YOLOX,YOLO11"></benchmark-chart>
 
 ## YOLOX Overview
 

@@ -11,7 +11,7 @@ Computer vision research has produced several architectural approaches to [real-
 
 This guide compares their architectures, performance metrics, and ecosystem support to help developers and researchers choose the right model for their deployment needs.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["RTDETRv2", "PP-YOLOE+"]'></canvas>
+<benchmark-chart models="RTDETRv2,PP-YOLOE+"></benchmark-chart>
 
 ## Model Overviews
 

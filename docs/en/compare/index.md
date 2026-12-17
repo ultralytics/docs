@@ -14,7 +14,7 @@ For [edge AI](https://www.ultralytics.com/glossary/edge-ai), start with your dev
 
 Each point represents one model size. Higher points have better [COCO](https://docs.ultralytics.com/datasets/detect/coco) mAP50–95. Points farther left have lower latency on RTX PRO 6000 (TensorRT 11.5 FP16). Tables also show CPU latency on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32). Timings use batch size 1 at each model’s listed resolution and exclude preprocessing and external NMS. Select a model name in the legend to show or hide its family.
 
-<canvas id="modelComparisonChart" width="1024" height="400"></canvas>
+<benchmark-chart></benchmark-chart>
 
 These [performance metrics](https://docs.ultralytics.com/guides/yolo-performance-metrics) describe the benchmark hardware and dataset. [Benchmark](https://docs.ultralytics.com/modes/benchmark) shortlisted models on your device with the same image size, batch size, and precision.
 

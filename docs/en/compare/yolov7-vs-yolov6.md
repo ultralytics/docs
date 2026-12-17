@@ -9,7 +9,7 @@ keywords: YOLOv7, YOLOv6-3.0, object detection, model comparison, computer visio
 
 The field of computer vision is constantly evolving, with new object detection models steadily improving speed and accuracy. Two significant milestones in this journey are YOLOv7 and YOLOv6-3.0. Both models introduced unique architectural innovations designed to maximize throughput and precision for real-world applications. This page provides an in-depth technical analysis of both architectures, comparing their performance, training methodologies, and ideal use cases to help you make an informed decision for your next artificial intelligence project.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv7", "YOLOv6-3.0"]'></canvas>
+<benchmark-chart models="YOLOv7,YOLOv6-3.0"></benchmark-chart>
 
 ## YOLOv7: The Bag-of-Freebies Pioneer
 

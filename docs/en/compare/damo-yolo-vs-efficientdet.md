@@ -9,7 +9,7 @@ keywords: DAMO-YOLO, EfficientDet, object detection, model comparison, performan
 
 Computer vision research has produced many architectures tailored to different real-world demands. Some frameworks prioritize scalability, while others focus on real-time inference speed. This comparison covers **DAMO-YOLO** and **EfficientDet**, two influential models that take distinct approaches to object detection. It examines their architectures, compares their benchmark performance, and explains why Ultralytics YOLO26 is a strong choice for modern production deployments.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["DAMO-YOLO", "EfficientDet"]'></canvas>
+<benchmark-chart models="DAMO-YOLO,EfficientDet"></benchmark-chart>
 
 ## Architectural Overview
 

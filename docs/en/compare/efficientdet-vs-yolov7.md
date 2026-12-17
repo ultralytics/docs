@@ -11,7 +11,7 @@ Selecting the most effective neural network architecture is critical to the succ
 
 This technical analysis covers the architectural details, [performance metrics](https://docs.ultralytics.com/guides/yolo-performance-metrics), and best-fit deployment scenarios for both models. It also explains why the integrated Ultralytics ecosystem, including the latest [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26), is a strong alternative for modern computer vision tasks.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["EfficientDet", "YOLOv7"]'></canvas>
+<benchmark-chart models="EfficientDet,YOLOv7"></benchmark-chart>
 
 ## Understanding EfficientDet
 

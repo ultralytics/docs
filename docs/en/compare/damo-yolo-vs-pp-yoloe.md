@@ -9,7 +9,7 @@ keywords: DAMO-YOLO, PP-YOLOE+, object detection, model comparison, computer vis
 
 Choosing the right architecture for a deployment is a key decision in real-time computer vision. This guide provides a technical comparison of **DAMO-YOLO** and **PP-YOLOE+**, covering their architectural designs, training methods, and performance metrics. It also examines how both models compare with Ultralytics YOLO26, released in January 2026.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["DAMO-YOLO", "PP-YOLOE+"]'></canvas>
+<benchmark-chart models="DAMO-YOLO,PP-YOLOE+"></benchmark-chart>
 
 ## Model Overviews
 

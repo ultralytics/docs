@@ -11,7 +11,7 @@ keywords: YOLO11, YOLOv8, object detection, model comparison, performance benchm
 
 This guide analyzes their architectures, training methodologies, and ideal use cases to help you select the right model for your [artificial intelligence](https://www.ultralytics.com/glossary/artificial-intelligence-ai) projects.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLO11", "YOLOv8"]'></canvas>
+<benchmark-chart models="YOLO11,YOLOv8"></benchmark-chart>
 
 ## Architectural Innovations
 

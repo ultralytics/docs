@@ -9,7 +9,7 @@ keywords: YOLO26, YOLOv9, Ultralytics, NMS-free, MuSGD, ProgLoss, STAL, edge inf
 
 This technical comparison examines the differences between **YOLO26** and **YOLOv9**, two influential models for real-time object detection. Both offer distinct architectural innovations, and understanding their performance trade-offs, deployment capabilities, and hardware requirements is crucial for selecting the right tool for your next vision project.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLO26", "YOLOv9"]'></canvas>
+<benchmark-chart models="YOLO26,YOLOv9"></benchmark-chart>
 
 ## YOLO26: Edge-Optimized Detection
 

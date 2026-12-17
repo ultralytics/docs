@@ -11,7 +11,7 @@ Computer vision practitioners often choose between optimized convolutional neura
 
 This guide compares their structures, performance metrics, and ideal use cases to help you choose the best foundation for your next computer vision project.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLO26", "RTDETRv2"]'></canvas>
+<benchmark-chart models="YOLO26,RTDETRv2"></benchmark-chart>
 
 ## Ultralytics YOLO26: Edge-First Vision AI
 

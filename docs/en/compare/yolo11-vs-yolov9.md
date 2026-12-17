@@ -11,7 +11,7 @@ Real-time [object detection](https://www.ultralytics.com/glossary/object-detecti
 
 This guide compares YOLO11 and YOLOv9, analyzing their architectures, performance metrics, and ideal deployment scenarios to help you choose the right model for your next computer vision project.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLO11", "YOLOv9"]'></canvas>
+<benchmark-chart models="YOLO11,YOLOv9"></benchmark-chart>
 
 ## Model Overview
 

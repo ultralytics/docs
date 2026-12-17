@@ -11,7 +11,7 @@ The landscape of [computer vision](https://www.ultralytics.com/glossary/computer
 
 This guide provides a technical comparison between two influential models in these categories: [Ultralytics YOLOv5](https://platform.ultralytics.com/ultralytics/yolov5), a highly efficient and widely adopted CNN-based model, and RTDETRv2, a transformer-based real-time object detector.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv5", "RTDETRv2"]'></canvas>
+<benchmark-chart models="YOLOv5,RTDETRv2"></benchmark-chart>
 
 ## Ultralytics YOLOv5: The Industry Standard for Efficiency
 

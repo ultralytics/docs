@@ -11,7 +11,7 @@ Choosing the right neural network architecture is the cornerstone of any success
 
 While both architectures were major advances when released, AI has since produced more versatile, edge-optimized solutions. This guide compares the performance, training methods, and architectural details of EfficientDet and YOLOv6-3.0, and explains why many developers now choose modern ecosystems like [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) for deployment.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["EfficientDet", "YOLOv6-3.0"]'></canvas>
+<benchmark-chart models="EfficientDet,YOLOv6-3.0"></benchmark-chart>
 
 ## EfficientDet: Scalable AutoML Architecture
 

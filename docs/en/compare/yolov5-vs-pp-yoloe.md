@@ -9,7 +9,7 @@ keywords: YOLOv5, PP-YOLOE+, object detection, computer vision, machine learning
 
 Choosing the right neural network architecture is essential for any modern computer vision project. When developers and researchers evaluate models for real-time object detection, the decision often comes down to balancing accuracy, inference speed, and deployment ease. This technical comparison examines **YOLOv5** and **PP-YOLOE+**, exploring their architectures, performance metrics, and training methodologies to help you select the right model for your application.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv5", "PP-YOLOE+"]'></canvas>
+<benchmark-chart models="YOLOv5,PP-YOLOE+"></benchmark-chart>
 
 ## Understanding the Architectures
 

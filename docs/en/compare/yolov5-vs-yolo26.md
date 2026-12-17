@@ -11,7 +11,7 @@ The evolution of computer vision has been defined by the continuous push for fas
 
 This guide provides a comprehensive technical breakdown of both architectures, highlighting their performance metrics, structural differences, and ideal deployment scenarios.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv5", "YOLO26"]'></canvas>
+<benchmark-chart models="YOLOv5,YOLO26"></benchmark-chart>
 
 ## Model Overviews
 

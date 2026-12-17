@@ -11,7 +11,7 @@ The evolution of real-time [object detection](https://docs.ultralytics.com/tasks
 
 This page provides a technical analysis of YOLOX and YOLOv7, comparing their architectures, performance metrics, and ideal use cases to help developers choose the right tool for their computer vision deployments.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOX", "YOLOv7"]'></canvas>
+<benchmark-chart models="YOLOX,YOLOv7"></benchmark-chart>
 
 ## YOLOX: Pioneering Anchor-Free Detection
 

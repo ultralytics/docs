@@ -30,7 +30,7 @@ Before comparing their structural differences, it is important to understand the
 - **arXiv:** [EfficientDet: Scalable and Efficient Object Detection](https://arxiv.org/abs/1911.09070)
 - **GitHub & Docs:** [Google AutoML EfficientDet](https://github.com/google/automl/tree/master/efficientdet)
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOX", "EfficientDet"]'></canvas>
+<benchmark-chart models="YOLOX,EfficientDet"></benchmark-chart>
 
 ## Architectural Comparison
 

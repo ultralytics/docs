@@ -9,7 +9,7 @@ keywords: PP-YOLOE+, YOLOv8, object detection, computer vision, model comparison
 
 The demand for high-performance, real-time [computer vision](https://www.ultralytics.com/glossary/computer-vision-cv) models has driven rapid innovation across the AI industry. Selecting the right architecture can be the deciding factor between an efficient deployment and a cumbersome, resource-heavy pipeline. This technical guide compares **PP-YOLOE+** and **[Ultralytics YOLOv8](https://platform.ultralytics.com/ultralytics/yolov8)**, exploring their underlying architectures, training efficiencies, and ideal deployment scenarios.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["PP-YOLOE+", "YOLOv8"]'></canvas>
+<benchmark-chart models="PP-YOLOE+,YOLOv8"></benchmark-chart>
 
 ## Introduction to the Architectures
 

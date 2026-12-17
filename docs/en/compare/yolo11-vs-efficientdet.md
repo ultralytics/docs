@@ -9,7 +9,7 @@ keywords: YOLO11, EfficientDet, object detection, model comparison, YOLO vs Effi
 
 Selecting the right neural network for [computer vision](https://www.ultralytics.com/glossary/computer-vision-cv) projects requires understanding the available architectures. This guide compares [Ultralytics YOLO11](https://platform.ultralytics.com/ultralytics/yolo11) and Google's EfficientDet, covering their architectural differences, [performance metrics](https://docs.ultralytics.com/guides/yolo-performance-metrics), training efficiency, and ideal deployment scenarios to help you choose the right model for your [machine learning](https://www.ultralytics.com/glossary/machine-learning-ml) workloads.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLO11", "EfficientDet"]'></canvas>
+<benchmark-chart models="YOLO11,EfficientDet"></benchmark-chart>
 
 ## Model Backgrounds and Specifications
 

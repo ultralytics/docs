@@ -11,7 +11,7 @@ The field of [computer vision](https://www.ultralytics.com/glossary/computer-vis
 
 This guide compares their architectures, performance metrics, and ideal deployment scenarios to help you make an informed decision for your next AI project.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLO11", "YOLOv6-3.0"]'></canvas>
+<benchmark-chart models="YOLO11,YOLOv6-3.0"></benchmark-chart>
 
 ## Model Overviews
 

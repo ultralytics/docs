@@ -11,7 +11,7 @@ The landscape of [computer vision](https://www.ultralytics.com/glossary/computer
 
 Whether you are deploying to constrained edge devices, researching high-fidelity feature extraction, or building complex [object detection](https://docs.ultralytics.com/tasks/detect) pipelines, understanding the architectural differences, performance metrics, and ecosystem support of these models is important.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv5", "YOLOv9"]'></canvas>
+<benchmark-chart models="YOLOv5,YOLOv9"></benchmark-chart>
 
 ## Model Overviews
 

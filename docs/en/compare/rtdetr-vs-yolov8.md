@@ -9,7 +9,7 @@ keywords: RTDETRv2, YOLOv8, object detection, computer vision, model comparison,
 
 Computer vision models for object detection increasingly fall into two camps: [Convolutional Neural Networks (CNNs)](https://www.ultralytics.com/glossary/convolutional-neural-network-cnn) and newer transformer-based architectures. This technical comparison examines how **RTDETRv2**, a real-time detection transformer, compares with **Ultralytics YOLOv8**, one of the most widely adopted CNN models. Both models are capable, but their architectures lead to distinct differences in training, deployment constraints, and performance.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["RTDETRv2", "YOLOv8"]'></canvas>
+<benchmark-chart models="RTDETRv2,YOLOv8"></benchmark-chart>
 
 ## Model Overview: RTDETRv2
 

@@ -9,7 +9,7 @@ keywords: RTDETRv2, YOLOv9, object detection, Ultralytics models, transformer vi
 
 Computer vision architectures have split into two main approaches: Convolutional Neural Networks (CNNs) and transformer-based models. Comparing RTDETRv2 and YOLOv9 means weighing global attention against programmable gradient information. Both are strong representatives of their approaches to real-time [object detection](https://www.ultralytics.com/glossary/object-detection).
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["RTDETRv2", "YOLOv9"]'></canvas>
+<benchmark-chart models="RTDETRv2,YOLOv9"></benchmark-chart>
 
 ## Introduction to the Models
 

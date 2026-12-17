@@ -11,7 +11,7 @@ The landscape of real-time [computer vision](https://www.ultralytics.com/glossar
 
 This guide provides an in-depth technical analysis of their architectures, performance metrics, and training methodologies to help you choose the right model for your next deployment.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv5", "DAMO-YOLO"]'></canvas>
+<benchmark-chart models="YOLOv5,DAMO-YOLO"></benchmark-chart>
 
 ## Model Backgrounds
 

@@ -11,7 +11,7 @@ Choosing the right architecture is a critical step in building robust [computer 
 
 While both models have made significant contributions to the field, this guide also discusses how modern alternatives like [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offer better memory efficiency, faster inference, and a streamlined developer experience.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["PP-YOLOE+", "EfficientDet"]'></canvas>
+<benchmark-chart models="PP-YOLOE+,EfficientDet"></benchmark-chart>
 
 ## Architectural Overview: PP-YOLOE+
 

@@ -9,7 +9,7 @@ keywords: DAMO-YOLO, YOLOv6-3.0, object detection, model comparison, real-time d
 
 Computer vision research has produced specialized architectures tailored for industrial applications. Two models stand out for their focus on real-time performance and deployment efficiency: **DAMO-YOLO** and **YOLOv6-3.0**. This page provides a technical comparison of their architectures, performance metrics, and training methods to help you choose between them.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["DAMO-YOLO", "YOLOv6-3.0"]'></canvas>
+<benchmark-chart models="DAMO-YOLO,YOLOv6-3.0"></benchmark-chart>
 
 ## DAMO-YOLO: Neural Architecture Search Meets Object Detection
 

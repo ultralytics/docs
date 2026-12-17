@@ -11,7 +11,7 @@ Developers building real-time object detection systems can choose from many arch
 
 This guide covers the architecture, performance metrics, and ideal deployment scenarios for both models, and shows how [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) builds on these foundations for higher accuracy, efficiency, and ease of use.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["RTDETRv2", "YOLOX"]'></canvas>
+<benchmark-chart models="RTDETRv2,YOLOX"></benchmark-chart>
 
 ## RTDETRv2: Real-Time Detection Transformers
 

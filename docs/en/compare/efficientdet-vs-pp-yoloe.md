@@ -11,7 +11,7 @@ Computer vision has been shaped by the steady evolution of object detection mode
 
 This guide examines their architectures, training methods, and real-world deployment scenarios to help you select the right neural network for your next [computer vision](https://www.ultralytics.com/glossary/computer-vision-cv) application.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["EfficientDet", "PP-YOLOE+"]'></canvas>
+<benchmark-chart models="EfficientDet,PP-YOLOE+"></benchmark-chart>
 
 ## Architectural Innovations and Design Philosophies
 

@@ -11,7 +11,7 @@ Selecting the right neural network architecture is critical when deploying [comp
 
 The interactive chart below plots the speed-accuracy trade-off of both models to help you identify the best fit for your hardware constraints.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLO11", "PP-YOLOE+"]'></canvas>
+<benchmark-chart models="YOLO11,PP-YOLOE+"></benchmark-chart>
 
 ## Model Origins and Technical Lineage
 

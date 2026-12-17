@@ -11,7 +11,7 @@ The landscape of real-time object detection continues to advance rapidly, offeri
 
 This technical comparison explores their architectures, training methodologies, performance metrics, and ideal real-world applications. It also explains how the broader [Ultralytics ecosystem](https://www.ultralytics.com) helps developers who prioritize ease of use, memory efficiency, and versatile deployment.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv9", "PP-YOLOE+"]'></canvas>
+<benchmark-chart models="YOLOv9,PP-YOLOE+"></benchmark-chart>
 
 ## Model Origins and Technical Specifications
 

@@ -11,7 +11,7 @@ The field of [computer vision](https://www.ultralytics.com/glossary/computer-vis
 
 By analyzing their architectures, training methodologies, and deployment capabilities, developers can make informed decisions when selecting the right framework for their artificial intelligence projects.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOX", "YOLOv8"]'></canvas>
+<benchmark-chart models="YOLOX,YOLOv8"></benchmark-chart>
 
 ## YOLOX: Bridging Research and Industry
 

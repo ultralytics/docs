@@ -11,7 +11,7 @@ Selecting the right neural network architecture is the foundation of any success
 
 Whether you are targeting millisecond latency on [edge AI](https://www.ultralytics.com/glossary/edge-ai) devices or require scalable accuracy for cloud-based inference, it helps to understand how these models differ.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["EfficientDet", "YOLO11"]'></canvas>
+<benchmark-chart models="EfficientDet,YOLO11"></benchmark-chart>
 
 ## Model Profiles and Technical Details
 

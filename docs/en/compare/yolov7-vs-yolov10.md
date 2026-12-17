@@ -9,7 +9,7 @@ keywords: YOLOv7, YOLOv10, object detection, model comparison, performance bench
 
 The field of computer vision has advanced quickly over the past few years, with the YOLO (You Only Look Once) family of models leading progress in real-time object detection. Choosing the right architecture for your computer vision projects requires a clear understanding of the available options. This technical comparison covers the key differences between two landmark architectures: **YOLOv7** and **YOLOv10**.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv7", "YOLOv10"]'></canvas>
+<benchmark-chart models="YOLOv7,YOLOv10"></benchmark-chart>
 
 ## Introduction to the Models
 

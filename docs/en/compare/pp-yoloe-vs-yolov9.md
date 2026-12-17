@@ -11,7 +11,7 @@ Real-time computer vision keeps advancing as researchers and developers improve 
 
 This technical comparison analyzes their architectural innovations, performance metrics, training methodologies, and ideal use cases to help you choose the right [object detection](https://docs.ultralytics.com/tasks/detect) model for your next deployment.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["PP-YOLOE+", "YOLOv9"]'></canvas>
+<benchmark-chart models="PP-YOLOE+,YOLOv9"></benchmark-chart>
 
 ## Model Lineage and Technical Foundations
 

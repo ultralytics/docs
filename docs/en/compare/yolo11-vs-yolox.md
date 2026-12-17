@@ -9,7 +9,7 @@ keywords: YOLO11, YOLOX, object detection, machine learning, computer vision, mo
 
 Real-time [object detection](https://www.ultralytics.com/glossary/object-detection) models have advanced quickly over the last few years. When choosing an architecture for production or academic research, developers often weigh established milestones against newer designs. This comparison covers the differences between [Ultralytics YOLO11](https://platform.ultralytics.com/ultralytics/yolo11) and Megvii's YOLOX, including their architectures, performance metrics, and ideal deployment scenarios.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLO11", "YOLOX"]'></canvas>
+<benchmark-chart models="YOLO11,YOLOX"></benchmark-chart>
 
 ## Architectural Overview
 
