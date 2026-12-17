@@ -76,7 +76,7 @@ When evaluating [mean Average Precision (mAP)](https://www.ultralytics.com/gloss
 | YOLOv7l    | 640                         | 51.4                              | 69.16                          | 1.074                          | 36.9                     | 104.7                   |
 | YOLOv7x    | 640                         | **53.1**                          | 125.26                         | 1.610                          | 71.3                     | 189.9                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 As the metrics show, DAMO-YOLO provides lightweight variants (like the tiny model with just 8.5M parameters), while YOLOv7 reaches a higher overall accuracy peak, with YOLOv7x achieving 53.1 mAP on the COCO dataset.
 
@@ -114,7 +114,7 @@ YOLO26 improves both performance and usability:
 
 - **End-to-End NMS-Free Design:** YOLO26 offers a native [end-to-end head](https://docs.ultralytics.com/guides/end2end-detection) (`nms=False`). By eliminating Non-Maximum Suppression (NMS) post-processing, it delivers faster, simpler deployment logic, an approach first introduced by [YOLOv10](https://docs.ultralytics.com/models/yolov10).
 - **MuSGD Optimizer:** Inspired by large language model training techniques such as those used for Moonshot AI's Kimi K2, YOLO26 uses a hybrid of SGD and Muon for stable training dynamics and faster convergence.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **ProgLoss + STAL:** A new progressive loss and small-target-aware label assignment that explicitly target and improve small-object recognition, an essential capability for applications in aerial imagery, robotics, and [security monitoring](https://www.ultralytics.com/blog/real-time-security-monitoring-with-ai-and-ultralytics-yolo11).
 - **Task-Specific Improvements:** Beyond standard detection, YOLO26 features tailored enhancements for diverse tasks, including multi-scale prototyping for segmentation, RLE for pose estimation, and specific angle losses for [Oriented Bounding Boxes (OBB)](https://docs.ultralytics.com/tasks/obb).
 

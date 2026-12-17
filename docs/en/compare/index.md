@@ -12,7 +12,7 @@ For [edge AI](https://www.ultralytics.com/glossary/edge-ai), start with your dev
 
 ## Interactive Performance Benchmarks
 
-Each point represents one model size. Higher points have better [COCO](https://docs.ultralytics.com/datasets/detect/coco) mAP50–95. Points farther left have lower GPU latency. The chart shows batch-one TensorRT 11.5 FP16 inference on an NVIDIA RTX PRO 6000 at each model’s listed resolution. The tables also report ONNX Runtime 1.32 FP32 latency on eight AMD EPYC 9655 CPU cores. Both timings exclude preprocessing and external NMS. Select model names in the legend to show or hide families. The chart adjusts to the visible models.
+Each point represents one model size. Higher points have better [COCO](https://docs.ultralytics.com/datasets/detect/coco) mAP50–95. Points farther left have lower latency on RTX PRO 6000 (TensorRT 11.5 FP16). Tables also show CPU latency on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32). Timings use batch size 1 at each model’s listed resolution and exclude preprocessing and external NMS. Select a model name in the legend to show or hide its family.
 
 <canvas id="modelComparisonChart" width="1024" height="400"></canvas>
 
@@ -39,7 +39,7 @@ Object detection moves rapidly. While older models remain relevant for existing 
 
 ### Ultralytics YOLO26
 
-Released in January 2026, **[YOLO26](../models/yolo26.md)** is the latest Ultralytics model and the recommended starting point for all new projects. It introduces architectural innovations including an optional [End-to-End NMS-Free Design](../guides/end2end-detection.md) (`nms=False`) that eliminates the need for [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing, resulting in faster and more predictable inference times. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+Released in January 2026, **[YOLO26](../models/yolo26.md)** is the latest Ultralytics model and the recommended starting point for all new projects. It introduces architectural innovations including an optional [End-to-End NMS-Free Design](../guides/end2end-detection.md) (`nms=False`) that eliminates the need for [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing, resulting in faster and more predictable inference times. YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 
 Key innovations include:
 

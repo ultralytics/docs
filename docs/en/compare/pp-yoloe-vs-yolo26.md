@@ -50,7 +50,7 @@ Key YOLO26 innovations include:
 
 - **End-to-End NMS-Free Design:** YOLO26 supports [native end-to-end inference](https://docs.ultralytics.com/guides/end2end-detection) (`nms=False`), removing the need for Non-Maximum Suppression ([NMS](https://www.ultralytics.com/glossary/non-maximum-suppression-nms)) post-processing. This approach, first introduced in [YOLOv10](https://docs.ultralytics.com/models/yolov10), keeps inference latency consistent regardless of scene crowding, making deployment significantly simpler.
 - **DFL Removal:** By removing Distribution Focal Loss (DFL), YOLO26 simplifies its output head, improving compatibility with low-power edge devices.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **MuSGD Optimizer:** Inspired by advanced LLM training techniques like those from [Moonshot AI](https://www.moonshot.ai/), YOLO26 introduces a hybrid of SGD and Muon. This brings stable training and faster convergence to computer vision tasks.
 - **ProgLoss + STAL:** Progressive Loss and small-target-aware label assignment specifically target and improve small-object recognition, which is critical for IoT edge sensors and for drone imagery like the [VisDrone](https://docs.ultralytics.com/datasets/detect/visdrone) dataset.
 
@@ -76,14 +76,14 @@ The table below provides a comprehensive look at how PP-YOLOE+ compares against 
 | [YOLO26l](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l) | 640                         | **55.0**                          | **59.54**                      | **1.251**                      | **24.8**                 | **86.8**                |
 | [YOLO26x](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x) | 640                         | **57.5**                          | **125.82**                     | **1.859**                      | **55.7**                 | **194.4**               |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLO26 uses its default detection head with external NMS.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS. YOLO26 uses its default head.
 
 _Note: Bold values highlight the better metric within each size-matched pair of models._
 
 ### Analysis
 
 - **Memory Requirements and Efficiency:** YOLO26 requires significantly fewer parameters and FLOPs to achieve higher mAP scores. For example, the YOLO26n (Nano) model achieves a 40.9 mAP with only 2.4M parameters, outperforming the PP-YOLOE+t model while being roughly half the size. This translates to lower memory usage during both [training](https://docs.ultralytics.com/modes/train) and deployment.
-- **Inference Speed:** On the RTX PRO 6000, the fastest variants are YOLO26n (0.447 ms) and PP-YOLOE+s (0.537 ms).
+- **Inference Speed:** With [TensorRT](https://docs.ultralytics.com/integrations/tensorrt) on RTX PRO 6000, YOLO26 has lower latency at four of the five sizes. PP-YOLOE+s takes 0.537 ms per image compared with 0.592 ms for YOLO26s.
 
 ## The Ultralytics Advantage: Ecosystem and Ease of Use
 
@@ -130,7 +130,7 @@ print(f"Model successfully exported to: {export_path}")
 
 ### When to Choose YOLO26
 
-- **Edge Computing and IoT:** Use the CPU column to compare inference time at the listed input resolution.
+- **Edge Computing and IoT:** Removing DFL simplifies YOLO26 export for embedded devices.
 - **Crowded Scenes and Smart Cities:** The **End-to-End NMS-Free** architecture keeps latency stable in dense environments like [parking management](https://docs.ultralytics.com/guides/parking-management) and traffic monitoring, where traditional NMS would cause bottlenecks.
 - **Multi-Task Projects:** If your pipeline requires tracking objects, estimating human poses, or generating precise segmentation masks, YOLO26 handles it all within a single, unified Python package.
 

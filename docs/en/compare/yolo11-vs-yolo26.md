@@ -67,7 +67,7 @@ YOLO26 incorporates **ProgLoss + STAL** (Progressive Loss and Small-Target-Aware
 
 ## Performance Comparison
 
-The balance between accuracy (mAP), parameter count, computational complexity (FLOPs), and speed drives hardware selection. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+The balance between accuracy (mAP), parameter count, computational complexity (FLOPs), and speed drives hardware selection. YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 
 | Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
 | ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
@@ -83,7 +83,7 @@ The balance between accuracy (mAP), parameter count, computational complexity (F
 | [YOLO26l](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l) | 640                         | **55.0**                          | **59.54**                      | **1.251**                      | **24.8**                 | **86.8**                |
 | [YOLO26x](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x) | 640                         | **57.5**                          | **125.82**                     | 1.859                          | **55.7**                 | **194.4**               |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLO26 uses its default detection head with external NMS.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS. YOLO26 uses its default head.
 
 YOLO11n reaches 39.5 mAP at 0.399 ms per image on the RTX PRO 6000. YOLO26n reaches 40.9 mAP at 0.447 ms per image.
 
@@ -97,7 +97,7 @@ Choosing between YOLO11 and YOLO26 largely depends on your specific infrastructu
 
 ### Edge Computing and IoT
 
-For applications constrained by power and hardware, such as smart agriculture monitoring via drones or local [security alarm systems](https://docs.ultralytics.com/guides/security-alarm-system), **YOLO26** is the better fit. Use the CPU column to compare inference time at the listed input resolution.
+For applications constrained by power and hardware, such as smart agriculture monitoring via drones or local [security alarm systems](https://docs.ultralytics.com/guides/security-alarm-system), **YOLO26** is the better fit. Removing DFL simplifies deployment on embedded devices.
 
 ### Cloud and Enterprise Scale
 

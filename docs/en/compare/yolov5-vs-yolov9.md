@@ -48,7 +48,7 @@ The core of YOLOv9 relies on two major theoretical innovations: Programmable Gra
 
 !!! tip "Future-Proof Your Deployments"
 
-    While YOLOv5 and YOLOv9 are powerful, the newer [YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offers a strong balance of speed and accuracy. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+    While YOLOv5 and YOLOv9 are powerful, the newer [YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offers a strong balance of speed and accuracy. YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 
 ## Architectural and Technical Differences
 
@@ -82,7 +82,7 @@ The table below compares their performance on the COCO dataset, including mAP (M
 | YOLOv9c | 640                         | 53.0                              | 73.07                          | 1.188                          | 25.5                     | 102.8                   |
 | YOLOv9e | 640                         | **55.6**                          | 174.56                         | 2.459                          | 58.1                     | 192.5                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 YOLOv5n reaches 28.0 mAP at 0.266 ms per image on the RTX PRO 6000. YOLOv9t reaches 38.3 mAP at 0.767 ms per image.
 
@@ -127,6 +127,6 @@ YOLOv5 is a mature model that suits deployments prioritizing stability, low memo
 
 ## Expanding Your Horizons
 
-While comparing YOLOv5 and YOLOv9 offers a clear view of how architectures have evolved from 2020 to 2024, the field continues to move quickly. For developers who want the latest performance, the [YOLO26 models](https://platform.ultralytics.com/ultralytics/yolo26) are the recommended choice. By offering a native **End-to-End NMS-Free Design** (`nms=False`) as an alternative to traditional Non-Maximum Suppression and utilizing the advanced **MuSGD Optimizer**, YOLO26 bridges the gap between research-level accuracy and production-level speed. Use the CPU column to compare inference time at the listed input resolution. Additionally, **ProgLoss + STAL** pairs a progressive loss with small-target-aware label assignment for notable improvements in small-object recognition, critical for IoT, robotics, and aerial imagery.
+While comparing YOLOv5 and YOLOv9 offers a clear view of how architectures have evolved from 2020 to 2024, the field continues to move quickly. For developers who want the latest performance, the [YOLO26 models](https://platform.ultralytics.com/ultralytics/yolo26) are the recommended choice. By offering a native **End-to-End NMS-Free Design** (`nms=False`) as an alternative to traditional Non-Maximum Suppression and utilizing the advanced **MuSGD Optimizer**, YOLO26 bridges the gap between research-level accuracy and production-level speed. Removing Distribution Focal Loss (DFL) simplifies export. Additionally, **ProgLoss + STAL** pairs a progressive loss with small-target-aware label assignment for notable improvements in small-object recognition, critical for IoT, robotics, and aerial imagery.
 
 You might also be interested in comparing these architectures against other models, such as [YOLOv5 vs RT-DETR](https://docs.ultralytics.com/compare/yolov5-vs-rtdetr) or [YOLOv5 vs YOLO11](https://docs.ultralytics.com/compare/yolov5-vs-yolo11). The unified Ultralytics framework keeps your development pipeline consistent whichever model you choose.

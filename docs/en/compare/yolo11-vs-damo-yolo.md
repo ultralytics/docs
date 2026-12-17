@@ -42,7 +42,7 @@ DAMO-YOLO is built around re-parameterization and automated search. Using MAE-NA
 
 !!! note "Other Models to Consider"
 
-    While comparing YOLO11 and DAMO-YOLO, consider checking out the newer [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26). YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms). You might also explore the [YOLOX vs DAMO-YOLO](https://docs.ultralytics.com/compare/yolox-vs-damo-yolo) and [YOLOv8 vs DAMO-YOLO](https://docs.ultralytics.com/compare/yolov8-vs-damo-yolo) comparisons.
+    While comparing YOLO11 and DAMO-YOLO, consider checking out the newer [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26). YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores. You might also explore the [YOLOX vs DAMO-YOLO](https://docs.ultralytics.com/compare/yolox-vs-damo-yolo) and [YOLOv8 vs DAMO-YOLO](https://docs.ultralytics.com/compare/yolov8-vs-damo-yolo) comparisons.
 
 ## Performance and Architecture Comparison
 
@@ -61,7 +61,7 @@ YOLO11s reaches 47.0 mAP at 0.523 ms per image on the RTX PRO 6000. DAMO-YOLOs r
 | DAMO-YOLOm                                                             | 640                         | 49.2                              | 39.82                          | 0.937                          | 28.2                     | 61.8                    |
 | DAMO-YOLOl                                                             | 640                         | 50.8                              | 59.50                          | 1.301                          | 42.1                     | 97.3                    |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 ### Architectural Deep Dive
 
@@ -113,7 +113,6 @@ YOLO11 is a strong choice for:
 For most new projects, Ultralytics YOLO26 offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing.
-- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on small objects.
 
 ## Real-World Applications and Use Cases

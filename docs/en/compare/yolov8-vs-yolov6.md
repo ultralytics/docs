@@ -75,7 +75,7 @@ When evaluated on the [COCO validation dataset](https://cocodataset.org/), both 
 | YOLOv6-3.0m                                                            | 640                         | 50.0                              | 50.50                          | 0.844                          | 34.9                     | 85.8                    |
 | YOLOv6-3.0l                                                            | 640                         | 52.8                              | 88.72                          | 1.565                          | 59.6                     | 150.7                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 YOLOv6-3.0s reaches 45.0 mAP at 0.466 ms per image on the RTX PRO 6000. YOLOv8s reaches 44.9 mAP at 0.492 ms per image.
 
@@ -133,14 +133,13 @@ YOLOv8 is a strong choice for:
 For most new projects, [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing.
-- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on tiny objects.
 
 ## Looking Forward: Upgrading to YOLO26
 
 While YOLOv8 and YOLOv6-3.0 are both solid choices, developers beginning new projects should explore the next-generation Ultralytics YOLO26 model. Released in January 2026, YOLO26 is designed for [edge-first vision AI](https://www.ultralytics.com/blog/ultralytics-yolo26-the-new-standard-for-edge-first-vision-ai).
 
-YOLO26 introduces an optional **End-to-End NMS-Free Design** (`nms=False`) that removes the need for Non-Maximum Suppression during post-processing. This natively end-to-end approach enables faster, simpler deployment logic, particularly in edge environments. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+YOLO26 introduces an optional **End-to-End NMS-Free Design** (`nms=False`) that removes the need for Non-Maximum Suppression during post-processing. This natively end-to-end approach enables faster, simpler deployment logic, particularly in edge environments. YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 
 Training stability and convergence speed also improve with the **MuSGD Optimizer**, a hybrid of SGD and Muon inspired by LLM training methodologies. **ProgLoss + STAL** (Progressive Loss and Small-Target-Aware Label Assignment) improve small-object detection, which is critical for drone imagery and dense industrial inspection.
 

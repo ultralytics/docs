@@ -60,17 +60,17 @@ When choosing between architectures, AI engineers must balance accuracy, [infere
 | YOLOv9c | 640                         | 53.0                              | 73.07                          | 1.188                          | 25.5                     | 102.8                   |
 | YOLOv9e | 640                         | **55.6**                          | 174.56                         | 2.459                          | 58.1                     | 192.5                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 ### Key Takeaways
 
 - **Parameter Efficiency:** YOLOv9m matches the accuracy of YOLOv7l (51.4% mAP) while utilizing roughly **45% fewer parameters** (20.1M vs 36.9M). This reduction makes YOLOv9m easier to deploy on memory-constrained [edge AI](https://www.ultralytics.com/glossary/edge-ai) devices.
-- **Micro-Deployments:** YOLOv9t reaches 38.3 mAP at 0.767 ms per image on the RTX PRO 6000. YOLOv7l reaches 51.4 mAP at 1.074 ms per image.
+- **Micro-Deployments:** YOLOv9t has 2.0M parameters and runs in 0.767 ms per image on RTX PRO 6000 with [TensorRT](https://docs.ultralytics.com/integrations/tensorrt).
 - **Maximum Accuracy:** For applications where accuracy matters most, YOLOv9e reaches 55.6% mAP, 2.5 points higher than YOLOv7x.
 
 !!! tip "Future-Proofing Your Computer Vision Projects"
 
-    While YOLOv7 and YOLOv9 are capable models, [YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) is the current recommended Ultralytics model for new projects. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms). The **MuSGD optimizer** improves training stability, while **ProgLoss + STAL** (Progressive Loss and Small-Target-Aware Label Assignment) improves small-object detection.
+    While YOLOv7 and YOLOv9 are capable models, [YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) is the current recommended Ultralytics model for new projects. YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores. The **MuSGD optimizer** improves training stability, while **ProgLoss + STAL** (Progressive Loss and Small-Target-Aware Label Assignment) improves small-object detection.
 
 ## The Ultralytics Advantage
 

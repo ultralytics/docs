@@ -44,7 +44,7 @@ YOLO26 is designed for modern deployment needs. Its architecture brings several 
 
 - **End-to-End NMS-Free Design:** YOLO26 offers an optional one-to-one head (`nms=False`) that skips NMS post-processing, an approach first introduced in [YOLOv10](https://docs.ultralytics.com/models/yolov10). This results in a faster, simpler deployment pipeline that avoids the variable latency typically caused by crowded scenes.
 - **DFL Removal:** By removing the Distribution Focal Loss (DFL), the model is simplified for export, improving compatibility with edge devices and low-power IoT hardware.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **MuSGD Optimizer:** Inspired by large language model training techniques (specifically Moonshot AI's Kimi K2), YOLO26 uses the MuSGD optimizer—a hybrid of [Stochastic Gradient Descent](https://www.ultralytics.com/glossary/stochastic-gradient-descent-sgd) and Muon. This brings more stable training and faster convergence to computer vision tasks.
 - **ProgLoss + STAL:** A progressive loss and a small-target-aware label assignment strategy improve small-object recognition, which is critical for [aerial imagery](https://docs.ultralytics.com/datasets/detect/visdrone), robotics, and automated quality inspection.
 - **Task-Specific Improvements:** Beyond standard [object detection](https://docs.ultralytics.com/tasks/detect), YOLO26 introduces multi-scale proto and specialized semantic segmentation loss for [segmentation tasks](https://docs.ultralytics.com/tasks/segment), Residual Log-Likelihood Estimation (RLE) for [pose estimation](https://docs.ultralytics.com/tasks/pose), and specialized angle loss algorithms to resolve boundary issues in [Oriented Bounding Boxes (OBB)](https://docs.ultralytics.com/tasks/obb).
@@ -70,7 +70,7 @@ When comparing the computational footprint, YOLO26 shows a better balance of acc
 | [YOLO26l](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l) | 640                         | 55.0                              | 59.54                          | 1.251                          | 24.8                     | 86.8                    |
 | [YOLO26x](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x) | 640                         | **57.5**                          | 125.82                         | 1.859                          | 55.7                     | 194.4                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLO26 uses its default detection head with external NMS.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS. YOLO26 uses its default head.
 
 YOLO26m reaches 53.1 mAP at 0.924 ms per image on the RTX PRO 6000. YOLOv7x reaches 53.1 mAP at 1.610 ms per image.
 

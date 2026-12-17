@@ -19,7 +19,7 @@ Both models achieve strong results, but they cater to different deployment const
 
 - **YOLOv9** uses a convolutional architecture. For edge devices, measure inference time and memory use on the target hardware.
 - **RTDETRv2** uses attention to model relationships across the image. Compare recall on occluded objects and measure peak memory.
-- **Choose YOLO26 (Recommended) if:** You want NMS-free inference with CNN efficiency. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **Choose YOLO26 (Recommended) if:** You want NMS-free inference with CNN efficiency. YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 
 ## Technical Specifications and Authorship
 
@@ -80,7 +80,7 @@ When evaluating models for production, the trade-off between [accuracy](https://
 | RTDETRv2-l | 640                         | 53.4                              | 97.84                          | 1.416                          | 42                       | 136                     |
 | RTDETRv2-x | 640                         | 54.3                              | 156.33                         | 1.999                          | 76                       | 259                     |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 ### Analysis
 
@@ -146,7 +146,6 @@ Choosing between YOLOv9 and RT-DETR depends on your specific project requirement
 For most new projects, Ultralytics YOLO26 offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on tiny objects.
 
 ## The Future: Enter YOLO26
@@ -155,4 +154,4 @@ While YOLOv9 and RTDETRv2 are significant achievements, the computer vision fiel
 
 Released in January 2026, YOLO26 combines CNN efficiency with DETR-style end-to-end inference. It features an optional **End-to-End NMS-Free Design** (`nms=False`) that [eliminates NMS post-processing](https://www.ultralytics.com/blog/why-ultralytics-yolo26-removes-nms-and-how-that-changes-deployment), an approach introduced to YOLO models by [YOLOv10](https://docs.ultralytics.com/models/yolov10). YOLO26 also removes Distribution Focal Loss (DFL) for better edge compatibility and introduces the **MuSGD Optimizer**. Inspired by large language model training (specifically Moonshot AI's Kimi K2), this hybrid of SGD and Muon improves training stability and convergence speed.
 
-Use the CPU column to compare inference time at the listed input resolution.
+ProgLoss and STAL (Progressive Loss and Small-Target-Aware Label Assignment) improve small-object detection.

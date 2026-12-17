@@ -73,11 +73,11 @@ The table below contrasts the performance of both model families across various 
 | [YOLO11l](https://platform.ultralytics.com/ultralytics/yolo11/yolo11l) | 640                         | 53.4                              | 60.03                          | 1.269                          | 25.3                     | 87.2                    |
 | [YOLO11x](https://platform.ultralytics.com/ultralytics/yolo11/yolo11x) | 640                         | **54.7**                          | 127.95                         | 1.854                          | 56.9                     | 195.3                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 ### Balanced Analysis: Strengths and Weaknesses
 
-YOLO11m reaches 51.5 mAP at 0.898 ms per image on the RTX PRO 6000. EfficientDet-d5 reaches 51.5 mAP at 7.503 ms per image.
+YOLO11m and EfficientDet-d5 both reach 51.5 mAP. On RTX PRO 6000 with [TensorRT](https://developer.nvidia.com/tensorrt), YOLO11m takes 0.898 ms per image and EfficientDet-d5 takes 7.503 ms.
 
 ## Training Methodology and Ecosystem
 
@@ -120,7 +120,7 @@ While YOLO11 is very capable, developers starting new projects should evaluate t
 
 - **End-to-End NMS-Free Design:** Building on [YOLOv10](https://docs.ultralytics.com/models/yolov10), YOLO26 can skip Non-Maximum Suppression (NMS) post-processing entirely with its optional [one-to-one head](https://docs.ultralytics.com/guides/end2end-detection) (`nms=False`), reducing latency and simplifying deployment pipelines.
 - **MuSGD Optimizer:** A hybrid optimizer blending standard SGD with Muon (inspired by large language model training), improving training stability.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **ProgLoss + STAL:** Progressive Loss and small-target-aware label assignment improve small-object detection, critical for aerial imagery and robotics.
 
 Explore the broader landscape of vision architectures, including transformer-based detectors like [RT-DETR](https://docs.ultralytics.com/models/rtdetr), in the Ultralytics Docs.

@@ -74,7 +74,7 @@ When evaluating these models, the trade-off between mean Average Precision (mAP)
 | RTDETRv2-l | 640                         | 53.4                              | 97.84                          | 1.416                          | 42                       | 136                     |
 | RTDETRv2-x | 640                         | 54.3                              | 156.33                         | 1.999                          | 76                       | 259                     |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 While RTDETRv2 shows strong mAP at the cost of higher parameter counts and FLOPs, developers looking to deploy on constrained edge devices often face bottlenecks due to the heavy memory requirements typical of transformer layers.
 
@@ -99,7 +99,6 @@ Choosing between PP-YOLOE+ and RT-DETR depends on your specific project requirem
 For most new projects, Ultralytics YOLO26 offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL significantly boost accuracy on tiny objects.
 
 ## The Ultralytics Advantage: Introducing YOLO26
@@ -113,7 +112,7 @@ Released in January 2026, YOLO26 is built for edge-first vision AI. It addresses
 YOLO26 introduces several enhancements over traditional CNNs and heavy transformers:
 
 - **End-to-End NMS-Free Design:** Like RTDETRv2, YOLO26 supports [native end-to-end inference](https://docs.ultralytics.com/guides/end2end-detection). By skipping NMS post-processing with its optional one-to-one head (`nms=False`), it delivers faster, simpler deployment with reduced latency jitter, ideal for real-time [robotics](https://www.ultralytics.com/glossary/robotics) and autonomous systems.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **MuSGD Optimizer:** Inspired by LLM training innovations, YOLO26 employs a hybrid of SGD and Muon. This delivers more stable training and faster convergence, substantially reducing GPU training hours.
 - **ProgLoss + STAL:** The progressive loss and small-target-aware label assignment yield notable improvements in small-object recognition, an area where models like PP-YOLOE+ historically struggle, proving critical for [aerial imagery](https://www.ultralytics.com/blog/12-aerial-imagery-use-cases-powered-by-computer-vision) and drone applications.
 - **DFL Removal:** The removal of Distribution Focal Loss simplifies the export process, improving compatibility across various edge and low-power devices.

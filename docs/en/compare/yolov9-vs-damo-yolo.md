@@ -62,7 +62,7 @@ When selecting an [object detection](https://docs.ultralytics.com/tasks/detect) 
 | DAMO-YOLOm | 640                         | 49.2                              | 39.82                          | 0.937                          | 28.2                     | 61.8                    |
 | DAMO-YOLOl | 640                         | 50.8                              | 59.50                          | 1.301                          | 42.1                     | 97.3                    |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 ### Analysis
 
@@ -125,7 +125,6 @@ Choosing between YOLOv9 and DAMO-YOLO depends on your specific project requireme
 For most new projects, Ultralytics YOLO26 offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing.
-- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on tiny objects.
 
 ## The Future: Moving to YOLO26
@@ -138,7 +137,7 @@ Released in January 2026, YOLO26 builds on its predecessors, improving both accu
 
 - **End-to-End NMS-Free Design:** YOLO26's optional one-to-one head (`nms=False`) [eliminates Non-Maximum Suppression (NMS) post-processing](https://www.ultralytics.com/blog/why-ultralytics-yolo26-removes-nms-and-how-that-changes-deployment) entirely. This creates a streamlined, natively end-to-end deployment pipeline, an approach introduced to YOLO models by [YOLOv10](https://docs.ultralytics.com/models/yolov10).
 - **DFL Removal:** Distribution Focal Loss removed for simplified export and better edge/low-power device compatibility.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **MuSGD Optimizer:** Inspired by LLM training innovations, YOLO26 uses a hybrid of SGD and Muon (MuSGD) for more stable training and faster convergence.
 - **ProgLoss + STAL:** Progressive Loss and Small-Target-Aware Label Assignment (STAL) improve small-object detection, making YOLO26 well suited to high-altitude aerial imagery and IoT devices.
 

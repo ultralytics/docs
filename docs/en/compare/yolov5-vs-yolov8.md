@@ -93,7 +93,7 @@ Below is the detailed comparison of their performance metrics on the COCO datase
 | [YOLOv8l](https://platform.ultralytics.com/ultralytics/yolov8/yolov8l) | 640                         | **52.9**                          | 101.19                         | 1.295                          | **43.7**                 | 165.1                   |
 | [YOLOv8x](https://platform.ultralytics.com/ultralytics/yolov8/yolov8x) | 640                         | **53.9**                          | 164.01                         | 1.744                          | **68.2**                 | 257.8                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 The data reveals that YOLOv8 provides a substantial boost in accuracy. For instance, `YOLOv8s` achieves a 44.9 mAP compared to `YOLOv5s` at 37.4 mAP, a 7.5-point gain that helps in dense scenes and with small objects. However, for highly constrained environments, `YOLOv5n` remains the most efficient option, with the lowest parameter count and FLOPs.
 
@@ -115,7 +115,7 @@ For new projects, Ultralytics recommends **[Ultralytics YOLO26](https://platform
 
 - **End-to-End NMS-Free Design:** Building on the NMS-free training that [YOLOv10](https://docs.ultralytics.com/models/yolov10) introduced to YOLO models, YOLO26's optional one-to-one head (`nms=False`) removes Non-Maximum Suppression post-processing, leading to simpler and faster deployment pipelines.
 - **MuSGD Optimizer:** Inspired by the LLM training innovations seen in models like Kimi K2, YOLO26 utilizes a hybrid optimizer for more stable training and faster convergence.
-- **Edge Computing:** YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **Edge Computing:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **Enhanced Accuracy:** Utilizing the new progressive loss and small-target-aware label assignment (ProgLoss + STAL), it improves small-object recognition, which is critical for [robotics](https://www.ultralytics.com/glossary/robotics) and aerial drone imagery.
 
 Whether maintaining a legacy system with YOLOv5, scaling a versatile application with YOLOv8, or adopting YOLO26 for new projects, the Ultralytics ecosystem provides the tooling to train, deploy, and maintain modern vision AI.

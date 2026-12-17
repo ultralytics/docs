@@ -69,11 +69,11 @@ The table below outlines the performance metrics of both architectures when eval
 | YOLOv5l     | 640                         | 49.0                              | 63.42                          | 1.104                          | 46.5                     | 109.1                   |
 | YOLOv5x     | 640                         | 50.7                              | 123.80                         | 1.688                          | 86.7                     | 205.7                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 ### Analysis
 
-YOLOv6-3.0 achieves higher mAP at comparable sizes and is heavily optimized for TensorRT pipelines on RTX PRO 6000 GPUs. However, YOLOv5 offers a **Well-Maintained Ecosystem** that supports direct export to multiple formats, including [ONNX](https://onnx.ai/), CoreML, and LiteRT. This **Performance Balance** lets YOLOv5 run reliably not just on dedicated servers, but also on mobile devices and edge computing environments like the [Raspberry Pi](https://www.raspberrypi.org/).
+YOLOv6-3.0 achieves higher mAP at comparable sizes and is heavily optimized for TensorRT pipelines on NVIDIA GPUs. However, YOLOv5 offers a **Well-Maintained Ecosystem** that supports direct export to multiple formats, including [ONNX](https://onnx.ai/), CoreML, and LiteRT. This **Performance Balance** lets YOLOv5 run reliably not just on dedicated servers, but also on mobile devices and edge computing environments like the [Raspberry Pi](https://www.raspberrypi.org/).
 
 ## Code Example: Training with Ultralytics
 
@@ -112,7 +112,7 @@ YOLO26 is designed for edge-first vision AI and introduces an optional **End-to-
 Key innovations in YOLO26 include:
 
 - **MuSGD Optimizer:** A hybrid of SGD and Muon, bringing large language model (LLM) training stability to computer vision for faster, more reliable convergence.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **DFL Removal:** The removal of Distribution Focal Loss simplifies the export process and enhances compatibility with low-power edge devices.
 - **ProgLoss + STAL:** Progressive Loss and small-target-aware label assignment improve small-object recognition, crucial for aerial imagery and smart city IoT sensors.
 

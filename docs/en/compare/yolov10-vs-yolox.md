@@ -61,7 +61,7 @@ YOLOv10 also features a holistic efficiency-accuracy driven model design. It inc
 
 ## Performance Comparison
 
-Evaluating these models on hardware like the NVIDIA RTX PRO 6000 GPU reveals distinct advantages depending on scale. The table below compares both model families.
+The table below compares both model families at each scale.
 
 | Model     | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | CPU latency<br><sup>(ms)</sup> | GPU latency<br><sup>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
 | --------- | --------------------------- | --------------------------------- | ------------------------------ | ------------------------------ | ------------------------ | ----------------------- |
@@ -79,7 +79,7 @@ Evaluating these models on hardware like the NVIDIA RTX PRO 6000 GPU reveals dis
 | YOLOXl    | 640                         | 49.7                              | 87.49                          | 1.407                          | 54.2                     | 155.6                   |
 | YOLOXx    | 640                         | 51.1                              | 164.15                         | 2.074                          | 99.1                     | 281.9                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLOv10 uses its NMS-free head.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS. YOLOv10 uses its NMS-free head.
 
 As seen above, YOLOv10 scales well. The `YOLOv10x` variant achieves the highest accuracy (**54.4 mAP**), while the `YOLOv10n` variant delivers the fastest reported [TensorRT](https://docs.ultralytics.com/integrations/tensorrt) inference. Conversely, the YOLOX-Nano model has the smallest footprint (0.91M parameters at 416 pixels) for heavily constrained environments.
 
@@ -134,7 +134,6 @@ Choosing between YOLOv10 and YOLOX depends on your specific project requirements
 For most new projects, [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on tiny objects.
 
 ## The Future of Vision AI: Enter YOLO26
@@ -145,7 +144,7 @@ Released in January 2026, Ultralytics YOLO26 builds on the **end-to-end NMS-free
 
 YOLO26 also introduces several other improvements:
 
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **MuSGD Optimizer:** Inspired by LLM training, this hybrid of SGD and Muon provides faster convergence and stable training runs.
 - **ProgLoss + STAL:** Progressive Loss and small-target-aware label assignment improve small-object recognition, a critical factor for aerial imagery and IoT sensors.
 - **Versatility:** Unlike YOLOX, which is strictly an object detector, YOLO26 natively supports [instance segmentation](https://docs.ultralytics.com/tasks/segment), semantic segmentation, depth estimation, [image classification](https://docs.ultralytics.com/tasks/classify), [pose estimation](https://docs.ultralytics.com/tasks/pose), and [OBB detection](https://docs.ultralytics.com/tasks/obb) within a single, unified library.

@@ -66,7 +66,7 @@ When evaluating [YOLO performance metrics](https://docs.ultralytics.com/guides/y
 | PP-YOLOE+l | 640                         | 52.9                              | 68.45                          | 1.470                          | 52.2                     | 110.07                  |
 | PP-YOLOE+x | 640                         | **54.7**                          | 132.92                         | 2.183                          | 98.42                    | 206.59                  |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 RTDETRv2-x reaches 54.3 mAP at 1.999 ms per image on the RTX PRO 6000. PP-YOLOE+x reaches 54.7 mAP at 2.183 ms per image.
 
@@ -78,7 +78,7 @@ YOLO26 brings the end-to-end inference of detection transformers to a CNN. It of
 
 !!! note "Optimized for the Edge"
 
-    YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+    Unlike heavy transformer models that demand substantial CUDA memory, YOLO26 features **DFL Removal** (Distribution Focal Loss) and is optimized for edge computing. YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 
 YOLO26 also goes beyond object detection, supporting [instance segmentation](https://docs.ultralytics.com/tasks/segment), semantic segmentation, depth estimation, image classification, [pose estimation](https://docs.ultralytics.com/tasks/pose), and [oriented bounding boxes (OBB)](https://docs.ultralytics.com/tasks/obb) out of the box, whereas PP-YOLOE+ focuses on bounding box detection.
 
@@ -143,7 +143,6 @@ Choosing between RT-DETR and PP-YOLOE+ depends on your specific project requirem
 For most new projects, Ultralytics YOLO26 offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on small objects.
 
 ## Conclusion

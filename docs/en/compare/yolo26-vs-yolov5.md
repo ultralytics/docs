@@ -65,7 +65,7 @@ When evaluating models, the balance between mean Average Precision (mAP) and inf
 | YOLOv5l                                                                | 640                         | 49.0                              | 63.42                          | **1.104**                      | 46.5                     | 109.1                   |
 | YOLOv5x                                                                | 640                         | 50.7                              | **123.80**                     | **1.688**                      | 86.7                     | 205.7                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLO26 uses its default detection head with external NMS.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS. YOLO26 uses its default head.
 
 YOLOv5n reaches 28.0 mAP at 0.266 ms per image on the RTX PRO 6000. YOLO26n reaches 40.9 mAP at 0.447 ms per image.
 
@@ -107,7 +107,7 @@ YOLO26 is the recommended choice for new computer vision projects, and it covers
 
 YOLO26 introduces **Task-Specific Improvements**, such as a specialized semantic segmentation loss, Residual Log-Likelihood Estimation (RLE) for more precise pose keypoints, and a specialized angle loss for OBB that resolves boundary issues.
 
-- **Edge IoT and Robotics:** YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **Edge IoT and Robotics:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **Aerial Imagery:** The ProgLoss + STAL enhancements make detecting tiny objects from drones—like vehicles in parking lots or crops in agricultural fields—more reliable.
 - **Real-Time Video Analytics:** Whether tracking athletes in sports broadcasts or monitoring traffic flows, YOLO26 balances accuracy and speed for real-time video.
 

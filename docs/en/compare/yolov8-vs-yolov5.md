@@ -96,7 +96,7 @@ When evaluating these models, achieving a favorable trade-off between speed and 
 | YOLOv5l                                                                | 640                         | 49.0                              | **63.42**                      | **1.104**                      | 46.5                     | **109.1**               |
 | YOLOv5x                                                                | 640                         | 50.7                              | **123.80**                     | **1.688**                      | 86.7                     | **205.7**               |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 While YOLOv5 has lower GPU latency and fewer FLOPs at every size in this table, YOLOv8 delivers substantially higher mAP across the board (for example, 37.3 versus 28.0 for the Nano models), providing a stronger accuracy-speed balance for demanding real-world deployments.
 
@@ -135,7 +135,7 @@ Between the two, YOLOv8 is the better choice for new projects. Its architecture 
 
     *   **End-to-End NMS-Free Design:** An optional one-to-one head (`nms=False`) eliminates NMS post-processing for faster, simpler deployment, an approach introduced to YOLO models by YOLOv10.
     *   **MuSGD Optimizer:** A hybrid of SGD and Muon that brings LLM training innovations to computer vision, enabling more stable training and faster convergence.
-    YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+    *   **37% Lower CPU Latency:** YOLO26n takes 5.49 ms per image versus 8.66 ms for YOLO11n on 8 EPYC 9655 cores.
     *   **DFL Removal:** Distribution Focal Loss has been removed for simplified export and enhanced edge device compatibility.
     *   **ProgLoss + STAL:** Progressive Loss and Small-Target-Aware Label Assignment drive notable improvements in small-object recognition, which is critical for aerial imagery and IoT.
 

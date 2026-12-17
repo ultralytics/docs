@@ -37,7 +37,7 @@ Released on January 14, 2026, by Glenn Jocher and Jing Qiu at [Ultralytics](http
 Ultralytics YOLO26 introduces several features aimed at modern computer vision applications:
 
 - **End-to-End NMS-Free Design:** YOLO26's native [one-to-one head](https://docs.ultralytics.com/guides/end2end-detection) (`nms=False`) eliminates Non-Maximum Suppression (NMS) post-processing. Building on YOLOv10's NMS-free training, this end-to-end approach simplifies deployment pipelines and provides predictable, low-latency inference.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **MuSGD Optimizer:** Inspired by LLM training (like Moonshot AI's Kimi K2), YOLO26 incorporates a hybrid of SGD and Muon. This brings large language model training stability to computer vision, resulting in faster and more reliable convergence.
 - **DFL Removal:** By removing Distribution Focal Loss, the model graph is simplified, simplifying export to formats like [ONNX](https://docs.ultralytics.com/integrations/onnx) and [TensorRT](https://docs.ultralytics.com/integrations/tensorrt).
 - **ProgLoss + STAL:** A progressive loss and a small-target-aware label assignment strategy provide notable improvements in small-object recognition, a critical feature for [drone operations](https://www.ultralytics.com/blog/computer-vision-applications-ai-drone-uav-operations) and [agriculture](https://www.ultralytics.com/solutions/computer-vision-in-agriculture).
@@ -65,7 +65,7 @@ When evaluating these models, the balance between accuracy (mAP) and computation
 | [YOLO26l](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l) | 640                         | 55.0                              | 59.54                          | 1.251                          | 24.8                     | 86.8                    |
 | [YOLO26x](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x) | 640                         | **57.5**                          | 125.82                         | 1.859                          | 55.7                     | 194.4                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLO26 uses its default detection head with external NMS.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS. YOLO26 uses its default head.
 
 As seen above, YOLO26 consistently delivers higher accuracy with significantly fewer parameters and FLOPs, resulting in a more efficient architecture for both training and inference.
 
@@ -113,7 +113,7 @@ For high-speed [manufacturing automation](https://www.ultralytics.com/blog/manuf
 
 ### Edge AI and Mobile Devices
 
-Deploying computer vision on battery-powered devices requires high efficiency. While DAMO-YOLO relies on specific RepGFPN necks, **YOLO26n** (Nano) is optimized for edge computing. Use the CPU column to compare inference time at the listed input resolution.
+Deploying computer vision on battery-powered devices requires high efficiency. While DAMO-YOLO relies on specific RepGFPN necks, **YOLO26n** (Nano) is optimized for edge computing. Removing Distribution Focal Loss (DFL) simplifies export.
 
 ### Multi-Task Project Requirements
 
@@ -134,13 +134,12 @@ Choosing between DAMO-YOLO and YOLO26 depends on your specific project requireme
 YOLO26 is recommended for:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL significantly boost accuracy on tiny objects.
 
 ## Conclusion
 
 Both architectures represent significant achievements in deep learning. **DAMO-YOLO** shows what Neural Architecture Search and distillation techniques can achieve when tailored for specific hardware benchmarks.
 
-However, for developers, researchers, and enterprises looking for a production-ready solution, **Ultralytics YOLO26** is the stronger choice. Use the CPU column to compare inference time at the listed input resolution.
+However, for developers, researchers, and enterprises looking for a production-ready solution, **Ultralytics YOLO26** is the stronger choice.
 
 For users interested in exploring other models within the Ultralytics ecosystem, pretrained [YOLO11](https://platform.ultralytics.com/ultralytics/yolo11) and [YOLOv8](https://platform.ultralytics.com/ultralytics/yolov8) models are available on Ultralytics Platform, and the transformer-based [RT-DETR](https://docs.ultralytics.com/models/rtdetr) is documented in the Ultralytics docs.

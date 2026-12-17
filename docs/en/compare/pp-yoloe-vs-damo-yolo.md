@@ -77,7 +77,7 @@ When evaluating these models, the trade-off between latency, computational compl
 | DAMO-YOLOm | 640                         | 49.2                              | 39.82                          | 0.937                          | 28.2                     | 61.8                    |
 | DAMO-YOLOl | 640                         | 50.8                              | 59.50                          | 1.301                          | 42.1                     | 97.3                    |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 DAMO-YOLOt achieves lower TensorRT latency than PP-YOLOE+t, and DAMO-YOLO is more accurate at the tiny and small scales, making it highly competitive for high-throughput video streams. However, PP-YOLOE+ scales well into its extra-large (`x`) variant, achieving top-tier accuracy for complex imagery where inference time is a secondary concern.
 
@@ -93,7 +93,7 @@ Released in January 2026, YOLO26 builds on [YOLO11](https://platform.ultralytics
 
 - **End-to-End NMS-Free Design:** YOLO26 can skip [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing entirely with its optional [one-to-one head](https://docs.ultralytics.com/guides/end2end-detection) (`nms=False`). This means simpler deployment logic and consistent, predictable inference latency.
 - **MuSGD Optimizer:** Inspired by large language model training techniques, YOLO26 uses a hybrid MuSGD optimizer for stable training and rapid convergence, saving GPU hours.
-- **Faster CPU Inference:** YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **Faster CPU Inference:** YOLO26 removes Distribution Focal Loss (DFL) from the detection head. YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **ProgLoss + STAL:** A progressive loss and a small-target-aware label assignment strategy yield notable improvements in small-object recognition, which is critical for [drone operations](https://www.ultralytics.com/blog/computer-vision-applications-ai-drone-uav-operations) and remote sensing.
 - **Multi-Task Versatility:** Unlike PP-YOLOE+, which focuses strictly on detection, YOLO26 natively supports [instance segmentation](https://docs.ultralytics.com/tasks/segment), [image classification](https://docs.ultralytics.com/tasks/classify), [pose estimation](https://docs.ultralytics.com/tasks/pose), and [oriented bounding boxes (OBB)](https://docs.ultralytics.com/tasks/obb).
 

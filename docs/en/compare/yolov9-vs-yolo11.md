@@ -15,7 +15,7 @@ This technical comparison analyzes their architectures, performance metrics, mem
 
 !!! tip "Future-Proof Your Project with YOLO26"
 
-    While YOLOv9 and YOLO11 are capable models, [YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) is the current recommended Ultralytics model. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+    While YOLOv9 and YOLO11 are capable models, [YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) is the current recommended Ultralytics model. It offers optional NMS-free inference and uses the MuSGD optimizer for training. YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 
 ## Technical Specifications and Authorship
 
@@ -74,13 +74,13 @@ The table below compares key [YOLO performance metrics](https://docs.ultralytics
 | [YOLO11l](https://platform.ultralytics.com/ultralytics/yolo11/yolo11l) | 640                         | 53.4                              | 60.03                          | 1.269                          | 25.3                     | 87.2                    |
 | [YOLO11x](https://platform.ultralytics.com/ultralytics/yolo11/yolo11x) | 640                         | 54.7                              | 127.95                         | 1.854                          | 56.9                     | 195.3                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 ### Analysis of the Results
 
 1. **Speed and Hardware Efficiency:** YOLO11n reaches 39.5 mAP at 0.399 ms per image on the RTX PRO 6000. YOLOv9t reaches 38.3 mAP at 0.767 ms per image.
 2. **Compute Requirements:** YOLO11 models generally require fewer FLOPs (e.g., 68.1B for YOLO11m vs 76.8B for YOLOv9m), translating to lower power draw on battery-operated edge devices like a [Raspberry Pi](https://www.raspberrypi.org/) or mobile hardware.
-3. **Accuracy Parity:** On the RTX PRO 6000, the fastest variants are YOLO11n (0.399 ms) and YOLOv9t (0.767 ms).
+3. **Accuracy:** YOLO11m and YOLOv9m have 20.1M parameters each and reach 51.5 and 51.4 mAP, respectively.
 
 ## Ecosystem and Ease of Use
 
@@ -132,4 +132,4 @@ For developers, engineers, and production teams choosing between these two, **YO
 
 YOLO11 was state-of-the-art for its generation, but the computer vision landscape continues to advance. For new projects, consider **YOLO26**, the current recommended Ultralytics model.
 
-Building on the end-to-end NMS-free design first explored in [YOLOv10](https://docs.ultralytics.com/models/yolov10), YOLO26 introduces the MuSGD optimizer (a hybrid of SGD and Muon) for more stable training. Use the CPU column to compare inference time at the listed input resolution. Teams upgrading from older models like [Ultralytics YOLOv8](https://platform.ultralytics.com/ultralytics/yolov8) can move to YOLO26 or YOLO11 with minimal code changes thanks to the unified Ultralytics API.
+Building on the end-to-end NMS-free design first explored in [YOLOv10](https://docs.ultralytics.com/models/yolov10), YOLO26 introduces the MuSGD optimizer (a hybrid of SGD and Muon) for more stable training. It also removes Distribution Focal Loss (DFL) to simplify export, and ProgLoss and STAL (Progressive Loss and Small-Target-Aware Label Assignment) improve small-object detection. Teams upgrading from older models like [Ultralytics YOLOv8](https://platform.ultralytics.com/ultralytics/yolov8) can move to YOLO26 or YOLO11 with minimal code changes thanks to the unified Ultralytics API.

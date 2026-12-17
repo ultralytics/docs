@@ -75,7 +75,7 @@ Evaluating the performance metrics provides a clearer picture of where each mode
 | RTDETRv2-l | 640                         | 53.4                              | 97.84                          | 1.416                          | 42                       | 136                     |
 | RTDETRv2-x | 640                         | 54.3                              | 156.33                         | 1.999                          | 76                       | 259                     |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLOv10 uses its NMS-free head.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS. YOLOv10 uses its NMS-free head.
 
 YOLOv10x reaches 54.4 mAP at 1.705 ms per image on the RTX PRO 6000. RTDETRv2-x reaches 54.3 mAP at 1.999 ms per image.
 
@@ -100,7 +100,6 @@ Choosing between YOLOv10 and RT-DETR depends on your specific project requiremen
 For most new projects, [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on small objects.
 
 ## The Ultralytics Advantage: Ecosystem and Innovation
@@ -113,7 +112,7 @@ For developers seeking the best performance, Ultralytics YOLO26 brings together 
 
 !!! tip "Why Choose YOLO26?"
 
-    YOLO26 brings large language model (LLM) training methods to computer vision via the **MuSGD Optimizer** (a hybrid of SGD and Muon), resulting in more stable training and faster convergence. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+    YOLO26 brings large language model (LLM) training methods to computer vision via the **MuSGD Optimizer** (a hybrid of SGD and Muon), resulting in more stable training and faster convergence. YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 
 Furthermore, YOLO26 introduces **ProgLoss + STAL** for notable improvements in small-object recognition, and unlike the detection-only YOLOv10, it supports [object detection](https://docs.ultralytics.com/tasks/detect), instance segmentation, semantic segmentation, depth estimation, image classification, pose estimation, and [oriented bounding boxes (OBB)](https://docs.ultralytics.com/tasks/obb), with task-specific improvements like a semantic segmentation loss and Residual Log-Likelihood Estimation (RLE) for pose. The removal of Distribution Focal Loss (DFL) also simplifies export and improves low-power device compatibility.
 

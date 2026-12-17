@@ -68,7 +68,7 @@ The table below compares accuracy (mAP), inference speed, and computational cost
 | YOLOv6-3.0m | 640                         | 50.0                              | 50.50                          | 0.844                          | 34.9                     | 85.8                    |
 | YOLOv6-3.0l | 640                         | 52.8                              | 88.72                          | 1.565                          | 59.6                     | 150.7                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 On the RTX PRO 6000, the fastest variants are YOLOv6-3.0n (0.285 ms) and RTDETRv2-s (0.770 ms).
 
@@ -93,7 +93,6 @@ Choosing between RT-DETR and YOLOv6 depends on your specific project requirement
 For most new projects, Ultralytics YOLO26 offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on small objects.
 
 ## The Ultralytics Advantage
@@ -117,7 +116,7 @@ YOLO26 combines strengths of industrial CNNs and modern transformers:
 
 - **End-to-End NMS-Free Design:** Building on the approach introduced in [YOLOv10](https://docs.ultralytics.com/models/yolov10), YOLO26 offers an optional NMS-free head (`nms=False`) that skips NMS post-processing, giving predictable latency similar to RTDETRv2 with a lower memory footprint.
 - **MuSGD Optimizer:** Inspired by large language model (LLM) training techniques such as Moonshot AI's Kimi K2, this hybrid of SGD and Muon provides more stable training and faster convergence.
-- **Optimized for Edge:** YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **Optimized for Edge:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **ProgLoss + STAL:** Progressive Loss and Small-Target-Aware Label Assignment (STAL) improve small-object recognition, a long-standing challenge for CNNs, which helps in aerial imagery and robotics.
 
 ### Training Example

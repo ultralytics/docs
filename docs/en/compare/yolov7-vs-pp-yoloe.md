@@ -62,13 +62,13 @@ Choosing the right model often comes down to the specific constraints of your ha
 | PP-YOLOE+l | 640                         | 52.9                              | 68.45                          | 1.470                          | 52.2                     | 110.07                  |
 | PP-YOLOE+x | 640                         | **54.7**                          | 132.92                         | 2.183                          | 98.42                    | 206.59                  |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 ### Analysis of Results
 
 - **High Accuracy Scenarios:** YOLOv7x demonstrates strong performance, achieving a high mAP that is competitive for complex detection tasks. While PP-YOLOE+x scales slightly higher in mAP, it does so with a substantial increase in parameters and FLOPs.
 - **Efficiency and Speed:** The smaller variants of PP-YOLOE+ (t and s) offer very low TensorRT latency, making them well suited for edge deployments where hardware constraints are strict.
-- **The Sweet Spot:** YOLOv7l reaches 51.4 mAP at 1.074 ms per image on the RTX PRO 6000. PP-YOLOE+l reaches 52.9 mAP at 1.470 ms per image.
+- **The Sweet Spot:** YOLOv7l reaches 51.4 mAP at 1.074 ms per image on RTX PRO 6000.
 
 !!! tip "Optimizing for Production"
 
@@ -110,7 +110,7 @@ As computer vision evolves, newer architectures continue to raise the bar for sp
 **Key YOLO26 Innovations:**
 
 - **End-to-End NMS-Free Design:** YOLO26's optional one-to-one head (`nms=False`) skips Non-Maximum Suppression (NMS) post-processing. This end-to-end option simplifies deployment logic and reduces variable latency, building on an approach first introduced in [YOLOv10](https://docs.ultralytics.com/models/yolov10).
-- **Faster Edge Performance:** YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **Faster Edge Performance:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **Advanced Training Dynamics:** The integration of the **MuSGD Optimizer**—inspired by LLM innovations like Moonshot AI's Kimi K2—ensures more stable training and faster convergence.
 - **Improved Small Object Detection:** Enhanced training techniques, specifically **ProgLoss + STAL**, address historical weaknesses in recognizing small objects, crucial for applications like [aerial imagery](https://www.ultralytics.com/blog/12-aerial-imagery-use-cases-powered-by-computer-vision).
 

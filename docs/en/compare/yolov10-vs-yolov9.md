@@ -78,7 +78,7 @@ The table below illustrates the core metrics for both models. Notice how YOLOv10
 | YOLOv9c  | 640                         | 53.0                              | 73.07                          | 1.188                          | 25.5                     | 102.8                   |
 | YOLOv9e  | 640                         | **55.6**                          | 174.56                         | 2.459                          | 58.1                     | 192.5                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLOv10 uses its NMS-free head.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS. YOLOv10 uses its NMS-free head.
 
 ## The Next Generation: Why YOLO26 Is Recommended
 
@@ -89,7 +89,7 @@ While YOLOv9 and YOLOv10 are important milestones, the machine learning field mo
 ### Key Innovations in YOLO26
 
 - **End-to-End NMS-Free Design:** Building on YOLOv10, YOLO26 supports optional end-to-end inference, skipping NMS post-processing with `nms=False` for simpler deployment and more predictable latency.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **MuSGD Optimizer:** A hybrid of SGD and Muon (inspired by large language model optimizations) that provides stable training and fast convergence.
 - **DFL Removal:** By removing Distribution Focal Loss, YOLO26 simplifies the model export process, improving compatibility with low-power devices and various edge deployment frameworks.
 - **Task-Specific Enhancements:** Unlike single-task detectors, YOLO26 supports detection, instance segmentation, semantic segmentation, depth estimation, classification, pose estimation, and OBB. It uses a semantic segmentation loss to improve instance segmentation, Residual Log-Likelihood Estimation (RLE) for more accurate pose estimation, and a specialized angle loss to resolve OBB (Oriented Bounding Box) boundary issues.
@@ -139,7 +139,6 @@ Choosing between YOLOv10 and YOLOv9 depends on your specific project requirement
 For most new projects, Ultralytics YOLO26 offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on tiny objects.
 
 ## Conclusion

@@ -77,7 +77,7 @@ Evaluating these models requires looking at mean Average Precision (mAP), infere
 | YOLOXl     | 640                         | 49.7                              | 87.49                          | 1.407                          | 54.2                     | 155.6                   |
 | YOLOXx     | 640                         | **51.1**                          | 164.15                         | 2.074                          | 99.1                     | 281.9                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 While YOLOXx achieves the highest absolute mAP at 51.1, DAMO-YOLOl delivers a competitive 50.8 mAP with less than half the parameters (42.1M vs 99.1M) and significantly faster TensorRT execution.
 
@@ -103,7 +103,7 @@ While DAMO-YOLO and YOLOX are important milestones, developers today need more c
 Released in January 2026, YOLO26 is the recommended Ultralytics model across supported computer vision tasks. It introduces several improvements over older architectures:
 
 - **End-to-End NMS-Free Design:** YOLO26's optional [one-to-one head](https://docs.ultralytics.com/guides/end2end-detection) (`nms=False`) skips Non-Maximum Suppression (NMS) post-processing. This allows for significantly simpler and faster deployment, avoiding the latency bottlenecks inherent in traditional detection heads.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **MuSGD Optimizer:** Inspired by large language model (LLM) training techniques, YOLO26 introduces the MuSGD optimizer (a hybrid of SGD and Muon), resulting in stable training runs and faster convergence than the older training setup in YOLOX.
 - **ProgLoss + STAL:** Progressive Loss and small-target-aware label assignment yield notable improvements in small-object recognition, making YOLO26 better suited to drone footage and robotics.
 - **Versatility:** Unlike DAMO-YOLO, which is strictly for object detection, YOLO26 natively handles [instance segmentation](https://docs.ultralytics.com/tasks/segment), [classification](https://docs.ultralytics.com/tasks/classify), [pose estimation](https://docs.ultralytics.com/tasks/pose), and [Oriented Bounding Boxes (OBB)](https://docs.ultralytics.com/tasks/obb) within the same well-maintained ecosystem.

@@ -31,7 +31,7 @@ YOLOv6-3.0 adopts a hardware-friendly **EfficientRep** backbone specifically tai
 
 **Strengths:**
 
-- High throughput on server-grade hardware such as the NVIDIA RTX PRO 6000.
+- High throughput on server-grade NVIDIA GPUs.
 - Provides specialized [quantization tutorials](https://github.com/meituan/YOLOv6/tree/main/tools/qat) for INT8 deployment using RepOpt.
 - Favorable parameter-to-speed ratio for large-scale video analytics.
 
@@ -87,7 +87,7 @@ The following table benchmarks YOLOv6-3.0 and RTDETRv2 across key performance in
 | RTDETRv2-l  | 640                         | 53.4                              | 97.84                          | 1.416                          | 42                       | 136                     |
 | RTDETRv2-x  | 640                         | **54.3**                          | 156.33                         | 1.999                          | 76                       | 259                     |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 !!! tip "Deployment Tip"
 
@@ -114,7 +114,6 @@ Choosing between YOLOv6 and RT-DETR depends on your specific project requirement
 For most new projects, [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on tiny objects.
 
 ## The Ultralytics Advantage: Enter YOLO26
@@ -127,7 +126,7 @@ Released in January 2026, Ultralytics YOLO26 is the recommended Ultralytics mode
 
 1. **End-to-End NMS-Free Design:** Building on the NMS-free training that [YOLOv10](https://docs.ultralytics.com/models/yolov10) introduced to YOLO models, YOLO26 offers an optional NMS-free one-to-one head (`nms=False`) that skips NMS post-processing. This provides the deployment simplicity of RTDETRv2 while keeping the speed of an optimized CNN.
 2. **MuSGD Optimizer:** Inspired by large language model (LLM) training (such as Moonshot AI's Kimi K2), YOLO26 utilizes a hybrid of SGD and Muon. This provides stable training dynamics and faster convergence, reducing the time and compute resources required for custom datasets.
-3. **Edge Performance:** Removing Distribution Focal Loss (DFL) simplifies export. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+3. **Edge Performance:** Removing Distribution Focal Loss (DFL) simplifies export. YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 4. **Enhanced Small Object Detection:** The ProgLoss objective and STAL assignment strategy improve small-object detection, a critical requirement for drone analytics and aerial imagery.
 5. **Task Versatility:** Unlike YOLOv6, which focuses strictly on detection, YOLO26 supports multi-task workflows including [Instance Segmentation](https://docs.ultralytics.com/tasks/segment), Semantic Segmentation, Depth Estimation, [Image Classification](https://docs.ultralytics.com/tasks/classify), [Pose Estimation](https://docs.ultralytics.com/tasks/pose), and [Oriented Bounding Box (OBB)](https://docs.ultralytics.com/tasks/obb), all from a single, unified API.
 

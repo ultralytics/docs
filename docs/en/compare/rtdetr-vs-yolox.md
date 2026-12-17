@@ -69,7 +69,7 @@ The table below compares speed, accuracy (mAP), and parameter efficiency across 
 | YOLOXl     | 640                         | 49.7                              | 87.49                          | 1.407                          | 54.2                     | 155.6                   |
 | YOLOXx     | 640                         | 51.1                              | 164.15                         | 2.074                          | 99.1                     | 281.9                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 RTDETRv2-x reaches 54.3 mAP at 1.999 ms per image on the RTX PRO 6000. YOLOXx reaches 51.1 mAP at 2.074 ms per image.
 
@@ -81,7 +81,7 @@ Many projects need a single model that combines high accuracy, fast inference, a
 
 - **End-to-End NMS-Free Design:** Building on the NMS-free training that [YOLOv10](https://docs.ultralytics.com/models/yolov10) introduced to YOLO models, YOLO26 offers an optional NMS-free head (`nms=False`). It provides the end-to-end inference of RTDETRv2 without the high memory requirements of transformers.
 - **MuSGD Optimizer:** Inspired by large language model (LLM) training, the hybrid MuSGD optimizer (combining SGD and Muon) stabilizes training and speeds up convergence.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **ProgLoss + STAL:** Progressive Loss and Small-Target-Aware Label Assignment (STAL) improve small-object recognition, a common pain point in aerial imagery and [robotics applications](https://www.ultralytics.com/solutions/computer-vision-in-robotics).
 
 ### Versatility and Ecosystem
@@ -125,7 +125,7 @@ For older mobile phones or heavily constrained embedded hardware where minimal F
 
 ### The Modern Standard: AIoT and Robotics
 
-For most modern use cases, including [smart city infrastructure](https://www.ultralytics.com/blog/computer-vision-ai-in-smart-cities), [retail analytics](https://www.ultralytics.com/solutions/computer-vision-in-retail), and autonomous navigation, **Ultralytics YOLO26** is the recommended choice. Use the CPU column to compare inference time at the listed input resolution. Together with the Ultralytics documentation and active community, it helps teams move from dataset annotation to deployment quickly.
+For most modern use cases, including [smart city infrastructure](https://www.ultralytics.com/blog/computer-vision-ai-in-smart-cities), [retail analytics](https://www.ultralytics.com/solutions/computer-vision-in-retail), and autonomous navigation, **Ultralytics YOLO26** is the recommended choice. Together with the Ultralytics documentation and active community, it helps teams move from dataset annotation to deployment quickly.
 
 !!! tip "Streamline Your Workflow"
 

@@ -49,7 +49,7 @@ One of the most significant upgrades in YOLO26 is native end-to-end inference. U
 
 ### DFL Removal for Edge Efficiency
 
-YOLO11 uses Distribution Focal Loss (DFL) to refine bounding box estimates. However, DFL relies on softmax operations that are often poorly supported by low-power edge accelerators. YOLO26 removes DFL without sacrificing accuracy. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+YOLO11 uses Distribution Focal Loss (DFL) to refine bounding box estimates. However, DFL relies on softmax operations that are often poorly supported by low-power edge accelerators. YOLO26 removes DFL without sacrificing accuracy. YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 
 ### The MuSGD Optimizer
 
@@ -77,7 +77,7 @@ YOLO26 gains 1.4 to 2.8 COCO mAP points over YOLO11 across the five sizes. The C
 | [YOLO11l](https://platform.ultralytics.com/ultralytics/yolo11/yolo11l) | 640                         | 53.4                              | 60.03                          | 1.269                          | 25.3                     | 87.2                    |
 | [YOLO11x](https://platform.ultralytics.com/ultralytics/yolo11/yolo11x) | 640                         | 54.7                              | 127.95                         | **1.854**                      | 56.9                     | 195.3                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLO26 uses its default detection head with external NMS.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS. YOLO26 uses its default head.
 
 On the RTX PRO 6000, the fastest variants are YOLO11n (0.399 ms) and YOLO26n (0.447 ms).
 

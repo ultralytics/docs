@@ -25,7 +25,7 @@ Developed to maximize throughput in server-side industrial applications, YOLOv6-
 
 The core of YOLOv6-3.0 lies in its hardware-friendly design. It incorporates a Bi-directional Concatenation (BiC) module within its neck architecture to enhance multi-scale feature fusion. Additionally, the network leverages an Anchor-Aided Training (AAT) strategy that combines the stability of [anchor-based detectors](https://www.ultralytics.com/glossary/anchor-based-detectors) during training with the inference speed of an anchor-free paradigm.
 
-Powered by an EfficientRep backbone, this model suits heavy-duty [manufacturing automation](https://www.ultralytics.com/blog/manufacturing-automation) tasks where batch processing on powerful NVIDIA hardware (such as RTX PRO 6000 or A100 GPUs) is the norm. While it performs well in server clusters, its reliance on specific hardware optimizations can make it less efficient on low-power edge CPUs.
+Powered by an EfficientRep backbone, this model suits heavy-duty [manufacturing automation](https://www.ultralytics.com/blog/manufacturing-automation) tasks where batch processing on powerful NVIDIA data center GPUs is the norm. While it performs well in server clusters, its reliance on specific hardware optimizations can make it less efficient on low-power edge CPUs.
 
 [Learn more about YOLOv6](https://docs.ultralytics.com/models/yolov6){ .md-button }
 
@@ -65,7 +65,7 @@ When benchmarking these models, performance is typically measured across accurac
 | YOLOv10l    | 640                         | 53.2                              | 83.23                          | 1.303                          | 24.4                     | 120.3                   |
 | YOLOv10x    | 640                         | **54.4**                          | 119.55                         | 1.705                          | 29.5                     | 160.4                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLOv10 uses its NMS-free head.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS. YOLOv10 uses its NMS-free head.
 
 ### Analysis
 
@@ -96,7 +96,6 @@ Choosing between YOLOv6 and YOLOv10 depends on your specific project requirement
 For most new projects, [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on tiny objects.
 
 ## The Ultralytics Advantage: Why Choose YOLO26
@@ -109,7 +108,7 @@ Released in January 2026, YOLO26 builds on innovations from earlier models withi
 
 - **End-to-End NMS-Free Design:** Building on the NMS-free training that YOLOv10 introduced to YOLO models, YOLO26's optional one-to-one head (`nms=False`) skips NMS post-processing, resulting in smoother, more predictable inference times that are [easier to ship to production](https://www.ultralytics.com/blog/exploring-why-ultralytics-yolo26-is-easier-to-ship-to-production).
 - **MuSGD Optimizer:** Inspired by large language model (LLM) optimizations like Moonshot AI's Kimi K2, this hybrid of SGD and Muon provides stable training and faster convergence.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **DFL Removal:** The removal of Distribution Focal Loss simplifies the head export, improving compatibility with low-power deployment engines like [OpenVINO](https://docs.ultralytics.com/integrations/openvino) or NCNN.
 - **ProgLoss + STAL:** The progressive loss and small-target-aware label assignment improve small-object recognition, which is critical for [drone UAV operations](https://www.ultralytics.com/blog/computer-vision-applications-ai-drone-uav-operations) and distant subject tracking.
 

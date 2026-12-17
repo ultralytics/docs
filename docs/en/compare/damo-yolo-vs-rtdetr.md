@@ -63,7 +63,7 @@ The table below compares their performance metrics.
 | RTDETRv2-l | 640                         | 53.4                              | 97.84                          | 1.416                          | 42                       | 136                     |
 | RTDETRv2-x | 640                         | **54.3**                          | 156.33                         | 1.999                          | 76                       | 259                     |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 ### Ideal Use Cases
 
@@ -82,7 +82,7 @@ This is where the Ultralytics ecosystem stands apart. By prioritizing ease of us
 The recently released **Ultralytics YOLO26** model builds on these advantages with several improvements over both DAMO-YOLO and RTDETRv2:
 
 - **End-to-End NMS-Free Design:** Building on [YOLOv10](https://docs.ultralytics.com/models/yolov10)'s NMS-free training, YOLO26 offers an optional [end-to-end head](https://docs.ultralytics.com/guides/end2end-detection) (`nms=False`). This eliminates NMS post-processing, making deployment faster and simpler than with traditional CNN detectors, while matching the direct-output benefits of RTDETRv2.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **MuSGD Optimizer:** Inspired by Moonshot AI's Kimi K2, this hybrid of SGD and Muon brings Large Language Model (LLM) training techniques into computer vision, resulting in stable training and faster convergence.
 - **ProgLoss + STAL:** Progressive Loss and small-target-aware label assignment improve small-object recognition, an area where models traditionally struggle. This is critical for [aerial imagery](https://www.ultralytics.com/blog/12-aerial-imagery-use-cases-powered-by-computer-vision) and drone applications.
 - **DFL Removal:** Distribution Focal Loss has been removed to ensure simplified export formats and better compatibility with low-power edge devices.

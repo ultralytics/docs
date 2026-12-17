@@ -45,7 +45,7 @@ Released in January 2026, **Ultralytics YOLO26** makes complex post-processing o
 YOLO26 introduces several advancements over previous generations:
 
 - **End-to-End NMS-Free Design:** Building on the NMS-free training that [YOLOv10](https://docs.ultralytics.com/models/yolov10) introduced to YOLO models, YOLO26 offers an optional end-to-end one-to-one head (`nms=False`) that skips [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing, reducing latency variability and simplifying deployment logic.
-- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
+- **CPU Inference:** YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores.
 - **DFL Removal:** The Distribution Focal Loss has been removed, simplifying the model export process and enhancing compatibility with low-power edge devices.
 - **MuSGD Optimizer:** Inspired by large language model (LLM) training innovations like Moonshot AI's Kimi K2, the new MuSGD optimizer (a hybrid of [Stochastic Gradient Descent](https://www.ultralytics.com/glossary/stochastic-gradient-descent-sgd) and Muon) brings LLM-style training stability to vision tasks and faster convergence.
 - **ProgLoss + STAL:** A progressive loss and a small-target-aware label assignment strategy improve small-object recognition, a critical enhancement for applications dealing with [aerial imagery](https://docs.ultralytics.com/datasets/detect/visdrone) and crowded scenes.
@@ -73,7 +73,7 @@ When evaluating models, a balance of speed, accuracy, and parameter efficiency i
 | [YOLO26l](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l) | 640                         | 55.0                              | 59.54                          | 1.251                          | 24.8                     | 86.8                    |
 | [YOLO26x](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x) | 640                         | **57.5**                          | 125.82                         | 1.859                          | 55.7                     | 194.4                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLO26 uses its default detection head with external NMS.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS. YOLO26 uses its default head.
 
 YOLOv6-3.0n reaches 37.5 mAP at 0.285 ms per image on the RTX PRO 6000. YOLO26n reaches 40.9 mAP at 0.447 ms per image.
 
@@ -121,7 +121,7 @@ prediction = model.predict("https://ultralytics.com/images/bus.jpg", nms=False)
 Choosing the right architecture requires mapping model strengths to real-world constraints:
 
 - **YOLOv6-3.0:** For server-side batch processing, measure throughput and latency as the number of camera streams increases.
-- **When to deploy YOLO26:** The recommended choice for modern, scalable applications. Use the CPU column to compare inference time at the listed input resolution.
+- **When to deploy YOLO26:** For drone analytics and remote sensors, YOLO26 offers optional NMS-free inference and improved small-object detection.
 
 ## Conclusion
 

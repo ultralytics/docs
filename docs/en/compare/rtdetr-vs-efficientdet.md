@@ -73,7 +73,7 @@ Understanding the exact trade-offs between these models requires analyzing their
 | EfficientDet-d6 | 1280                        | 52.6                              | 912.38                         | 11.694                         | 51.9                     | 226.0                   |
 | EfficientDet-d7 | 1536                        | 53.7                              | 1400.23                        | 15.770                         | 51.9                     | 325.0                   |
 
-Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+Average inference time at batch size 1 on 8 EPYC 9655 cores (ONNX Runtime 1.32 FP32) and RTX PRO 6000 (TensorRT 11.5 FP16). Timings exclude preprocessing and external NMS.
 
 RTDETRv2-l reaches 53.4 mAP at 1.416 ms per image on the RTX PRO 6000. EfficientDet-d6 reaches 52.6 mAP at 11.694 ms per image.
 
@@ -98,7 +98,6 @@ Choosing between RT-DETR and EfficientDet depends on your specific project requi
 For most new projects, [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL significantly boost accuracy on tiny objects.
 
 ## The Ultralytics Alternative
@@ -109,7 +108,7 @@ If you are exploring modern detection options, the newly released Ultralytics YO
 
 !!! tip "Why Choose YOLO26?"
 
-    YOLO26 implements an optional [End-to-End NMS-Free Design](https://docs.ultralytics.com/guides/end2end-detection) (`nms=False`), bringing the deployment simplicity of RTDETRv2 to the efficient YOLO architecture. It also introduces the **MuSGD Optimizer**, inspired by LLM training techniques, for better training stability. YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms). **ProgLoss + STAL** (Progressive Loss and small-target-aware label assignment) also delivers notable improvements in small-object recognition, critical for IoT, robotics, and aerial imagery.
+    YOLO26 implements an optional [End-to-End NMS-Free Design](https://docs.ultralytics.com/guides/end2end-detection) (`nms=False`), bringing the deployment simplicity of RTDETRv2 to the efficient YOLO architecture. It also introduces the **MuSGD Optimizer**, inspired by LLM training techniques, for better training stability. YOLO26n has 37% lower CPU latency than YOLO11n on 8 EPYC 9655 cores. **ProgLoss + STAL** (Progressive Loss and small-target-aware label assignment) also delivers notable improvements in small-object recognition, critical for IoT, robotics, and aerial imagery.
 
 The [Ultralytics Python package](https://docs.ultralytics.com/usage/python) is designed for ease of use. Developers can train, validate, and [export models](https://docs.ultralytics.com/modes/export) using an intuitive API that abstracts away the boilerplate code typically required by research repositories.
 
