@@ -56,15 +56,17 @@ DAMO-YOLO diverges by heavily leveraging **Neural Architecture Search (NAS)** un
 
 When comparing these models, it is crucial to look at [mAP (Mean Average Precision)](https://www.ultralytics.com/glossary/mean-average-precision-map), inference speed, and model complexity.
 
-| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| YOLOv7l    | 640                         | 51.4                              | -                                    | 6.84                                      | 36.9                     | 104.7                   |
-| YOLOv7x    | 640                         | **53.1**                          | -                                    | 11.57                                     | 71.3                     | 189.9                   |
-|            |                             |                                   |                                      |                                           |                          |                         |
-| DAMO-YOLOt | 640                         | 42.0                              | -                                    | **2.32**                                  | **8.5**                  | **18.1**                |
-| DAMO-YOLOs | 640                         | 46.0                              | -                                    | 3.45                                      | 16.3                     | 37.8                    |
-| DAMO-YOLOm | 640                         | 49.2                              | -                                    | 5.09                                      | 28.2                     | 61.8                    |
-| DAMO-YOLOl | 640                         | 50.8                              | -                                    | 7.18                                      | 42.1                     | 97.3                    |
+| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
+| YOLOv7l    | 640                         | 51.4                              | 69.16                                        | 1.074                                               | 36.9                     | 104.7                   |
+| YOLOv7x    | 640                         | **53.1**                          | 125.26                                       | 1.610                                               | 71.3                     | 189.9                   |
+|            |                             |                                   |                                              |                                                     |                          |                         |
+| DAMO-YOLOt | 640                         | 42.0                              | **15.84**                                    | **0.452**                                           | **8.5**                  | **18.1**                |
+| DAMO-YOLOs | 640                         | 46.0                              | 27.06                                        | 0.616                                               | 16.3                     | 37.8                    |
+| DAMO-YOLOm | 640                         | 49.2                              | 39.82                                        | 0.937                                               | 28.2                     | 61.8                    |
+| DAMO-YOLOl | 640                         | 50.8                              | 59.50                                        | 1.301                                               | 42.1                     | 97.3                    |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 The table above demonstrates that YOLOv7 scales well into high-accuracy domains (YOLOv7x), while DAMO-YOLO provides highly optimized tiny models for constrained environments.
 
@@ -112,7 +114,7 @@ While YOLOv7 remains a strong legacy architecture, the field has advanced rapidl
 
 - **End-to-End NMS-Free Design:** Building on the NMS-free training that [YOLOv10](https://docs.ultralytics.com/models/yolov10) introduced to YOLO models, YOLO26's optional one-to-one head (`nms=False`) skips [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing. This lowers latency variance and simplifies deployment for robotics and self-driving systems.
 - **MuSGD Optimizer:** Inspired by advanced LLM training techniques (like Moonshot AI's Kimi K2), this hybrid optimizer blends SGD and Muon for more stable training and faster convergence.
-- **Up to 43% Faster CPU Inference:** By removing Distribution Focal Loss (DFL), YOLO26 simplifies export and speeds up inference on edge devices and CPUs, with YOLO26n running up to 43% faster on CPU than YOLO11n.
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **ProgLoss + STAL:** A progressive loss and a small-target-aware label assignment strategy improve small-object detection, making YOLO26 well suited for [aerial imagery](https://www.ultralytics.com/blog/12-aerial-imagery-use-cases-powered-by-computer-vision) and detailed surveillance.
 
 [Learn more about YOLO26](https://platform.ultralytics.com/ultralytics/yolo26){ .md-button }

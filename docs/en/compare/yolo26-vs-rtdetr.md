@@ -1,7 +1,7 @@
 ---
 title: YOLO26 vs RTDETRv2 Comparison
 comments: true
-description: Compare Ultralytics YOLO26 and Baidu's RTDETRv2 — CNN vs transformer architecture, COCO mAP, T4 TensorRT speed, model size, and edge deployment guidance.
+description: Compare Ultralytics YOLO26 and Baidu's RTDETRv2 — CNN vs transformer architecture, COCO mAP, RTX PRO 6000 TensorRT speed, model size, and edge deployment guidance.
 keywords: YOLO26, RTDETRv2, YOLO26 vs RTDETRv2, Ultralytics, object detection, model comparison, real-time detection, COCO benchmark, mAP, inference speed, edge deployment, NMS-free, transformer detector, CNN detector, RT-DETR
 ---
 
@@ -28,7 +28,7 @@ Developed by Ultralytics and released in January 2026, YOLO26 is the latest YOLO
 YOLO26 introduces several features that differentiate it not only from transformer models but also from earlier iterations like [YOLO11](https://docs.ultralytics.com/models/yolo11):
 
 - **End-to-End NMS-Free Design:** YOLO26's optional one-to-one head (`nms=False`) skips traditional Non-Maximum Suppression (NMS) during post-processing. Introduced to YOLO models by [YOLOv10](https://docs.ultralytics.com/models/yolov10), this end-to-end approach reduces inference latency variance and simplifies deployment logic, particularly on edge hardware.
-- **Up to 43% Faster CPU Inference:** YOLO26n runs up to 43% faster on CPU than YOLO11n, which suits devices lacking dedicated GPUs, such as the [Raspberry Pi](https://docs.ultralytics.com/guides/raspberry-pi).
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **DFL Removal:** Removing Distribution Focal Loss (DFL) simplifies the export process and improves compatibility with low-power edge devices.
 - **MuSGD Optimizer:** Bringing large language model (LLM) training ideas to computer vision, YOLO26 uses the MuSGD optimizer. This hybrid of SGD and Muon, inspired by Moonshot AI's Kimi K2, provides more stable training and faster convergence.
 - **ProgLoss + STAL:** Progressive Loss and Small-Target-Aware Label Assignment (STAL) improve small-object recognition. This matters for industries relying on [aerial imagery analysis](https://www.ultralytics.com/blog/12-aerial-imagery-use-cases-powered-by-computer-vision) and Internet of Things (IoT) sensors.
@@ -69,20 +69,22 @@ Transformer-based detection models like RTDETRv2 often face challenges in practi
 
 The table below compares accuracy (mAP), speed, and model size on the COCO validation set.
 
-| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| [YOLO26n](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n) | 640                         | 40.9                              | **38.9**                             | **1.7**                                   | **2.4**                  | **5.5**                 |
-| [YOLO26s](https://platform.ultralytics.com/ultralytics/yolo26/yolo26s) | 640                         | 48.6                              | 87.2                                 | 2.5                                       | 9.5                      | 20.9                    |
-| [YOLO26m](https://platform.ultralytics.com/ultralytics/yolo26/yolo26m) | 640                         | 53.1                              | 220.0                                | 4.7                                       | 20.4                     | 68.4                    |
-| [YOLO26l](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l) | 640                         | 55.0                              | 286.2                                | 6.2                                       | 24.8                     | 86.8                    |
-| [YOLO26x](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x) | 640                         | **57.5**                          | 525.8                                | 11.8                                      | 55.7                     | 194.4                   |
-|                                                                        |                             |                                   |                                      |                                           |                          |                         |
-| RTDETRv2-s                                                             | 640                         | 48.1                              | -                                    | 5.03                                      | 20                       | 60                      |
-| RTDETRv2-m                                                             | 640                         | 51.9                              | -                                    | 7.51                                      | 36                       | 100                     |
-| RTDETRv2-l                                                             | 640                         | 53.4                              | -                                    | 9.76                                      | 42                       | 136                     |
-| RTDETRv2-x                                                             | 640                         | 54.3                              | -                                    | 15.03                                     | 76                       | 259                     |
+| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
+| [YOLO26n](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n) | 640                         | 40.9                              | **5.49**                                     | **0.447**                                           | **2.4**                  | **5.5**                 |
+| [YOLO26s](https://platform.ultralytics.com/ultralytics/yolo26/yolo26s) | 640                         | 48.6                              | 15.83                                        | 0.592                                               | 9.5                      | 20.9                    |
+| [YOLO26m](https://platform.ultralytics.com/ultralytics/yolo26/yolo26m) | 640                         | 53.1                              | 47.82                                        | 0.924                                               | 20.4                     | 68.4                    |
+| [YOLO26l](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l) | 640                         | 55.0                              | 59.54                                        | 1.251                                               | 24.8                     | 86.8                    |
+| [YOLO26x](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x) | 640                         | **57.5**                          | 125.82                                       | 1.859                                               | 55.7                     | 194.4                   |
+|                                                                        |                             |                                   |                                              |                                                     |                          |                         |
+| RTDETRv2-s                                                             | 640                         | 48.1                              | 45.25                                        | 0.770                                               | 20                       | 60                      |
+| RTDETRv2-m                                                             | 640                         | 51.9                              | 69.75                                        | 1.065                                               | 36                       | 100                     |
+| RTDETRv2-l                                                             | 640                         | 53.4                              | 97.84                                        | 1.416                                               | 42                       | 136                     |
+| RTDETRv2-x                                                             | 640                         | 54.3                              | 156.33                                       | 1.999                                               | 76                       | 259                     |
 
-At each comparable size, YOLO26 has higher mAP and lower TensorRT latency than RTDETRv2. **YOLO26x** reaches 57.5 mAP with lower latency (11.8 ms on TensorRT) and fewer parameters (55.7M) than RTDETRv2-x (54.3 mAP, 15.03 ms, 76M parameters).
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLO26 uses its default head.
+
+YOLO26x reaches 57.5 mAP at 1.859 ms per image on the RTX PRO 6000. RTDETRv2-x reaches 54.3 mAP at 1.999 ms per image.
 
 ## Use Cases and Recommendations
 
@@ -93,7 +95,7 @@ Choosing between YOLO26 and RT-DETR depends on your specific project requirement
 YOLO26 is a strong choice for:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26's up to 43% faster CPU inference (YOLO26n vs YOLO11n) provides a decisive advantage.
+- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on small objects.
 
 ### RT-DETR Use Cases

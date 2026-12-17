@@ -37,7 +37,7 @@ Released on January 14, 2026, by Glenn Jocher and Jing Qiu at [Ultralytics](http
 Ultralytics YOLO26 introduces several features aimed at modern computer vision applications:
 
 - **End-to-End NMS-Free Design:** YOLO26's native [one-to-one head](https://docs.ultralytics.com/guides/end2end-detection) (`nms=False`) eliminates Non-Maximum Suppression (NMS) post-processing. Building on YOLOv10's NMS-free training, this end-to-end approach simplifies deployment pipelines and provides predictable, low-latency inference.
-- **Up to 43% Faster CPU Inference:** Architecturally optimized for edge computing, YOLO26 delivers fast inference on edge devices and standard [CPUs](https://www.ultralytics.com/glossary/cpu), with YOLO26n up to 43% faster than YOLO11n, making it well suited to battery-powered IoT devices.
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **MuSGD Optimizer:** Inspired by LLM training (like Moonshot AI's Kimi K2), YOLO26 incorporates a hybrid of SGD and Muon. This brings large language model training stability to computer vision, resulting in faster and more reliable convergence.
 - **DFL Removal:** By removing Distribution Focal Loss, the model graph is simplified, simplifying export to formats like [ONNX](https://docs.ultralytics.com/integrations/onnx) and [TensorRT](https://docs.ultralytics.com/integrations/tensorrt).
 - **ProgLoss + STAL:** A progressive loss and a small-target-aware label assignment strategy provide notable improvements in small-object recognition, a critical feature for [drone operations](https://www.ultralytics.com/blog/computer-vision-applications-ai-drone-uav-operations) and [agriculture](https://www.ultralytics.com/solutions/computer-vision-in-agriculture).
@@ -52,18 +52,20 @@ Ultralytics YOLO26 introduces several features aimed at modern computer vision a
 
 When evaluating these models, the balance between accuracy (mAP) and computational efficiency (speed and FLOPs) is paramount. The table below highlights how these models compare using the industry-standard [COCO dataset](https://docs.ultralytics.com/datasets/detect/coco).
 
-| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| DAMO-YOLOt                                                             | 640                         | 42.0                              | -                                    | 2.32                                      | 8.5                      | 18.1                    |
-| DAMO-YOLOs                                                             | 640                         | 46.0                              | -                                    | 3.45                                      | 16.3                     | 37.8                    |
-| DAMO-YOLOm                                                             | 640                         | 49.2                              | -                                    | 5.09                                      | 28.2                     | 61.8                    |
-| DAMO-YOLOl                                                             | 640                         | 50.8                              | -                                    | 7.18                                      | 42.1                     | 97.3                    |
-|                                                                        |                             |                                   |                                      |                                           |                          |                         |
-| [YOLO26n](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n) | 640                         | 40.9                              | **38.9**                             | **1.7**                                   | **2.4**                  | **5.5**                 |
-| [YOLO26s](https://platform.ultralytics.com/ultralytics/yolo26/yolo26s) | 640                         | 48.6                              | 87.2                                 | 2.5                                       | 9.5                      | 20.9                    |
-| [YOLO26m](https://platform.ultralytics.com/ultralytics/yolo26/yolo26m) | 640                         | 53.1                              | 220.0                                | 4.7                                       | 20.4                     | 68.4                    |
-| [YOLO26l](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l) | 640                         | 55.0                              | 286.2                                | 6.2                                       | 24.8                     | 86.8                    |
-| [YOLO26x](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x) | 640                         | **57.5**                          | 525.8                                | 11.8                                      | 55.7                     | 194.4                   |
+| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
+| DAMO-YOLOt                                                             | 640                         | 42.0                              | 15.84                                        | 0.452                                               | 8.5                      | 18.1                    |
+| DAMO-YOLOs                                                             | 640                         | 46.0                              | 27.06                                        | 0.616                                               | 16.3                     | 37.8                    |
+| DAMO-YOLOm                                                             | 640                         | 49.2                              | 39.82                                        | 0.937                                               | 28.2                     | 61.8                    |
+| DAMO-YOLOl                                                             | 640                         | 50.8                              | 59.50                                        | 1.301                                               | 42.1                     | 97.3                    |
+|                                                                        |                             |                                   |                                              |                                                     |                          |                         |
+| [YOLO26n](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n) | 640                         | 40.9                              | **5.49**                                     | **0.447**                                           | **2.4**                  | **5.5**                 |
+| [YOLO26s](https://platform.ultralytics.com/ultralytics/yolo26/yolo26s) | 640                         | 48.6                              | 15.83                                        | 0.592                                               | 9.5                      | 20.9                    |
+| [YOLO26m](https://platform.ultralytics.com/ultralytics/yolo26/yolo26m) | 640                         | 53.1                              | 47.82                                        | 0.924                                               | 20.4                     | 68.4                    |
+| [YOLO26l](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l) | 640                         | 55.0                              | 59.54                                        | 1.251                                               | 24.8                     | 86.8                    |
+| [YOLO26x](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x) | 640                         | **57.5**                          | 125.82                                       | 1.859                                               | 55.7                     | 194.4                   |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLO26 uses its default head.
 
 As seen above, YOLO26 consistently delivers higher accuracy with significantly fewer parameters and FLOPs, resulting in a more efficient architecture for both training and inference.
 
@@ -111,7 +113,7 @@ For high-speed [manufacturing automation](https://www.ultralytics.com/blog/manuf
 
 ### Edge AI and Mobile Devices
 
-Deploying computer vision on battery-powered devices requires high efficiency. While DAMO-YOLO relies on specific RepGFPN necks, **YOLO26n** (Nano) is optimized for edge computing. Its DFL removal and **up to 43% faster CPU inference** than YOLO11n make it a strong fit for smart cameras, mobile applications, and [security alarm systems](https://docs.ultralytics.com/guides/security-alarm-system).
+Deploying computer vision on battery-powered devices requires high efficiency. While DAMO-YOLO relies on specific RepGFPN necks, **YOLO26n** (Nano) is optimized for edge computing. Use the CPU column to compare inference time at the listed input resolution.
 
 ### Multi-Task Project Requirements
 
@@ -132,13 +134,13 @@ Choosing between DAMO-YOLO and YOLO26 depends on your specific project requireme
 YOLO26 is recommended for:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26n's up to 43% faster CPU inference than YOLO11n provides a clear advantage.
+- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL significantly boost accuracy on tiny objects.
 
 ## Conclusion
 
 Both architectures represent significant achievements in deep learning. **DAMO-YOLO** shows what Neural Architecture Search and distillation techniques can achieve when tailored for specific hardware benchmarks.
 
-However, for developers, researchers, and enterprises looking for a production-ready solution, **Ultralytics YOLO26** is the stronger choice. Its combination of an end-to-end NMS-free design, up to 43% faster CPU inference (YOLO26n vs YOLO11n), multi-task versatility, and integration into the well-maintained Ultralytics ecosystem makes it the most robust and practical tool for solving real-world computer vision challenges today.
+However, for developers, researchers, and enterprises looking for a production-ready solution, **Ultralytics YOLO26** is the stronger choice. Use the CPU column to compare inference time at the listed input resolution.
 
 For users interested in exploring other models within the Ultralytics ecosystem, pretrained [YOLO11](https://platform.ultralytics.com/ultralytics/yolo11) and [YOLOv8](https://platform.ultralytics.com/ultralytics/yolov8) models are available on Ultralytics Platform, and the transformer-based [RT-DETR](https://docs.ultralytics.com/models/rtdetr) is documented in the Ultralytics docs.

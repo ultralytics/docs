@@ -28,7 +28,7 @@ Developed to address the latency bottlenecks of traditional object detectors, YO
 
 ### Architecture and Strengths
 
-YOLOv10's most significant contribution to the field is its consistent dual-assignment strategy for NMS-free training. By eliminating NMS, the model reduces inference latency, especially on edge devices where post-processing can bottleneck the entire pipeline. It optimizes various components from both efficiency and accuracy perspectives, resulting in a strong [trade-off between speed and parameters](https://en.wikipedia.org/wiki/Pareto_efficiency). For instance, the YOLOv10-S variant runs in 2.49 ms on a T4 GPU with TensorRT, making it highly suitable for high-speed [video analytics](https://docs.ultralytics.com/guides/analytics) and real-time robotic navigation.
+YOLOv10n reaches 38.5 mAP at 0.433 ms per image on the RTX PRO 6000. YOLOv9t reaches 38.3 mAP at 0.767 ms per image.
 
 ### Weaknesses
 
@@ -63,20 +63,22 @@ Despite its high accuracy, YOLOv9 still relies on standard NMS post-processing. 
 
 The table below illustrates the core metrics for both models. Notice how YOLOv10 typically achieves lower latency via TensorRT, while YOLOv9 pushes the upper limits of accuracy in its largest configuration.
 
-| Model    | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| -------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| YOLOv10n | 640                         | 38.5                              | -                                    | **1.84**                                  | 2.3                      | **6.7**                 |
-| YOLOv10s | 640                         | 46.3                              | -                                    | 2.49                                      | 7.2                      | 21.6                    |
-| YOLOv10m | 640                         | 51.1                              | -                                    | 4.74                                      | 15.4                     | 59.1                    |
-| YOLOv10b | 640                         | 52.5                              | -                                    | 5.74                                      | 19.1                     | 92.0                    |
-| YOLOv10l | 640                         | 53.2                              | -                                    | 7.28                                      | 24.4                     | 120.3                   |
-| YOLOv10x | 640                         | 54.4                              | -                                    | 10.70                                     | 29.5                     | 160.4                   |
-|          |                             |                                   |                                      |                                           |                          |                         |
-| YOLOv9t  | 640                         | 38.3                              | -                                    | 2.3                                       | **2.0**                  | 7.7                     |
-| YOLOv9s  | 640                         | 46.8                              | -                                    | 3.54                                      | 7.2                      | 26.7                    |
-| YOLOv9m  | 640                         | 51.4                              | -                                    | 6.43                                      | 20.1                     | 76.8                    |
-| YOLOv9c  | 640                         | 53.0                              | -                                    | 7.16                                      | 25.5                     | 102.8                   |
-| YOLOv9e  | 640                         | **55.6**                          | -                                    | 16.77                                     | 58.1                     | 192.5                   |
+| Model    | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| -------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
+| YOLOv10n | 640                         | 38.5                              | **9.08**                                     | **0.433**                                           | 2.3                      | **6.7**                 |
+| YOLOv10s | 640                         | 46.3                              | 17.32                                        | 0.575                                               | 7.2                      | 21.6                    |
+| YOLOv10m | 640                         | 51.1                              | 41.81                                        | 0.952                                               | 15.4                     | 59.1                    |
+| YOLOv10b | 640                         | 52.5                              | 64.40                                        | 1.089                                               | 19.1                     | 92.0                    |
+| YOLOv10l | 640                         | 53.2                              | 83.23                                        | 1.303                                               | 24.4                     | 120.3                   |
+| YOLOv10x | 640                         | 54.4                              | 119.55                                       | 1.705                                               | 29.5                     | 160.4                   |
+|          |                             |                                   |                                              |                                                     |                          |                         |
+| YOLOv9t  | 640                         | 38.3                              | 11.19                                        | 0.767                                               | **2.0**                  | 7.7                     |
+| YOLOv9s  | 640                         | 46.8                              | 23.50                                        | 0.890                                               | 7.2                      | 26.7                    |
+| YOLOv9m  | 640                         | 51.4                              | 60.96                                        | 1.107                                               | 20.1                     | 76.8                    |
+| YOLOv9c  | 640                         | 53.0                              | 73.07                                        | 1.188                                               | 25.5                     | 102.8                   |
+| YOLOv9e  | 640                         | **55.6**                          | 174.56                                       | 2.459                                               | 58.1                     | 192.5                   |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLOv10 uses its NMS-free head.
 
 ## The Next Generation: Why YOLO26 Is Recommended
 
@@ -87,7 +89,7 @@ While YOLOv9 and YOLOv10 are important milestones, the machine learning field mo
 ### Key Innovations in YOLO26
 
 - **End-to-End NMS-Free Design:** Building on YOLOv10, YOLO26 supports optional end-to-end inference, skipping NMS post-processing with `nms=False` for simpler deployment and more predictable latency.
-- **Up to 43% Faster CPU Inference:** YOLO26n runs up to 43% faster than YOLO11n on CPU, making YOLO26 well suited to [edge AI](https://www.ultralytics.com/glossary/edge-ai) and embedded systems without dedicated GPUs.
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **MuSGD Optimizer:** A hybrid of SGD and Muon (inspired by large language model optimizations) that provides stable training and fast convergence.
 - **DFL Removal:** By removing Distribution Focal Loss, YOLO26 simplifies the model export process, improving compatibility with low-power devices and various edge deployment frameworks.
 - **Task-Specific Enhancements:** Unlike single-task detectors, YOLO26 supports detection, instance segmentation, semantic segmentation, depth estimation, classification, pose estimation, and OBB. It uses a semantic segmentation loss to improve instance segmentation, Residual Log-Likelihood Estimation (RLE) for more accurate pose estimation, and a specialized angle loss to resolve OBB (Oriented Bounding Box) boundary issues.
@@ -137,7 +139,7 @@ Choosing between YOLOv10 and YOLOv9 depends on your specific project requirement
 For most new projects, Ultralytics YOLO26 offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26n runs up to 43% faster on CPU than YOLO11n.
+- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on tiny objects.
 
 ## Conclusion

@@ -1,7 +1,7 @@
 ---
 title: YOLOX vs DAMO-YOLO Comparison
 comments: true
-description: Compare YOLOX and DAMO-YOLO object detectors, from anchor-free decoupled heads and SimOTA to NAS backbones and RepGFPN, with COCO mAP, T4 speed, and use cases.
+description: Compare YOLOX and DAMO-YOLO object detectors, from anchor-free decoupled heads and SimOTA to NAS backbones and RepGFPN, with COCO mAP, RTX PRO 6000 speed, and use cases.
 keywords: YOLOX, DAMO-YOLO, object detection, model comparison, YOLO models, deep learning, computer vision, machine learning, AI, real-time detection
 ---
 
@@ -44,21 +44,23 @@ DAMO-YOLO's strategy was built on automating the design of efficient structures:
 
 When comparing these two models, it is important to look at their parameter counts, required FLOPs, and latency profiles. Below is the benchmark data comparing YOLOX and DAMO-YOLO across multiple scales.
 
-| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| YOLOXnano  | 416                         | 25.8                              | -                                    | -                                         | **0.91**                 | **1.08**                |
-| YOLOXtiny  | 416                         | 32.8                              | -                                    | -                                         | 5.06                     | 6.45                    |
-| YOLOXs     | 640                         | 40.5                              | -                                    | 2.56                                      | 9.0                      | 26.8                    |
-| YOLOXm     | 640                         | 46.9                              | -                                    | 5.43                                      | 25.3                     | 73.8                    |
-| YOLOXl     | 640                         | 49.7                              | -                                    | 9.04                                      | 54.2                     | 155.6                   |
-| YOLOXx     | 640                         | **51.1**                          | -                                    | 16.1                                      | 99.1                     | 281.9                   |
-|            |                             |                                   |                                      |                                           |                          |                         |
-| DAMO-YOLOt | 640                         | 42.0                              | -                                    | **2.32**                                  | 8.5                      | 18.1                    |
-| DAMO-YOLOs | 640                         | 46.0                              | -                                    | 3.45                                      | 16.3                     | 37.8                    |
-| DAMO-YOLOm | 640                         | 49.2                              | -                                    | 5.09                                      | 28.2                     | 61.8                    |
-| DAMO-YOLOl | 640                         | 50.8                              | -                                    | 7.18                                      | 42.1                     | 97.3                    |
+| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
+| YOLOXnano  | 416                         | 25.8                              | **1.77**                                     | **0.292**                                           | **0.91**                 | **1.08**                |
+| YOLOXtiny  | 416                         | 32.8                              | 5.16                                         | 0.346                                               | 5.06                     | 6.45                    |
+| YOLOXs     | 640                         | 40.5                              | 17.46                                        | 0.515                                               | 9.0                      | 26.8                    |
+| YOLOXm     | 640                         | 46.9                              | 43.78                                        | 0.848                                               | 25.3                     | 73.8                    |
+| YOLOXl     | 640                         | 49.7                              | 87.49                                        | 1.407                                               | 54.2                     | 155.6                   |
+| YOLOXx     | 640                         | **51.1**                          | 164.15                                       | 2.074                                               | 99.1                     | 281.9                   |
+|            |                             |                                   |                                              |                                                     |                          |                         |
+| DAMO-YOLOt | 640                         | 42.0                              | 15.84                                        | 0.452                                               | 8.5                      | 18.1                    |
+| DAMO-YOLOs | 640                         | 46.0                              | 27.06                                        | 0.616                                               | 16.3                     | 37.8                    |
+| DAMO-YOLOm | 640                         | 49.2                              | 39.82                                        | 0.937                                               | 28.2                     | 61.8                    |
+| DAMO-YOLOl | 640                         | 50.8                              | 59.50                                        | 1.301                                               | 42.1                     | 97.3                    |
 
-DAMO-YOLO is more accurate than YOLOX at comparable latency; for example, DAMO-YOLOt reaches 42.0 mAP at 2.32 ms versus 40.5 mAP at 2.56 ms for YOLOXs. Both models come with caveats, however: YOLOX's design predates many newer training techniques, while DAMO-YOLO's reliance on distillation makes retraining on custom datasets more resource-intensive and increases [GPU memory](https://www.ultralytics.com/glossary/gpu-graphics-processing-unit) requirements.
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+
+DAMO-YOLOt reaches 42.0 mAP at 0.452 ms per image on the RTX PRO 6000. YOLOXs reaches 40.5 mAP at 0.515 ms per image.
 
 ## Use Cases and Recommendations
 
@@ -81,7 +83,7 @@ Choosing between YOLOX and DAMO-YOLO depends on your specific project requiremen
 For most new projects, Ultralytics YOLO26 offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing.
-- **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26's up to 43% faster CPU inference (YOLO26n vs YOLO11n) provides a decisive advantage.
+- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on tiny objects.
 
 ## The Ultralytics Advantage: Introducing YOLO26
@@ -95,7 +97,7 @@ Compared with separate academic repositories, the integrated Ultralytics ecosyst
 - **End-to-End NMS-Free Design:** YOLO26's optional one-to-one head (`nms=False`) eliminates NMS during inference. This results in fast, predictable latency, which is critical for edge deployments and [autonomous vehicles](https://www.ultralytics.com/glossary/autonomous-vehicles).
 - **DFL Removal:** By removing Distribution Focal Loss, YOLO26 simplifies export to edge devices and improves compatibility with low-power hardware.
 - **MuSGD Optimizer:** YOLO26 borrows LLM training innovations with its hybrid SGD and Muon optimizer for stable training and fast convergence.
-- **Up to 43% Faster CPU Inference:** With DFL and NMS removed, YOLO26n runs up to 43% faster than YOLO11n on CPU, without needing expensive GPU hardware.
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **ProgLoss + STAL:** Progressive Loss and Small-Target-Aware Label Assignment (STAL) improve small-object detection, making YOLO26 well suited to tasks like [drone inspections](https://www.ultralytics.com/solutions/computer-vision-for-aerial-imagery) and IoT monitoring.
 - **Versatility:** Unlike DAMO-YOLO, which is strictly a detector, YOLO26 natively supports [Instance Segmentation](https://docs.ultralytics.com/tasks/segment), Semantic Segmentation, Depth Estimation, [Image Classification](https://docs.ultralytics.com/tasks/classify), [Pose Estimation](https://docs.ultralytics.com/tasks/pose), and [Oriented Bounding Box (OBB)](https://docs.ultralytics.com/tasks/obb) tasks in a single, unified framework.
 

@@ -53,15 +53,17 @@ Additionally, YOLOv6-3.0 utilizes an Anchor-Aided Training (AAT) strategy. This 
 
 When evaluating models for production, balancing accuracy (mAP) with inference speed and computational overhead (FLOPs) is critical. Below is a detailed comparison of standard variants of both models.
 
-| Model       | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ----------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| YOLOv7l     | 640                         | 51.4                              | -                                    | 6.84                                      | 36.9                     | 104.7                   |
-| YOLOv7x     | 640                         | **53.1**                          | -                                    | 11.57                                     | 71.3                     | 189.9                   |
-|             |                             |                                   |                                      |                                           |                          |                         |
-| YOLOv6-3.0n | 640                         | 37.5                              | -                                    | **1.17**                                  | **4.7**                  | **11.4**                |
-| YOLOv6-3.0s | 640                         | 45.0                              | -                                    | 2.66                                      | 18.5                     | 45.3                    |
-| YOLOv6-3.0m | 640                         | 50.0                              | -                                    | 5.28                                      | 34.9                     | 85.8                    |
-| YOLOv6-3.0l | 640                         | 52.8                              | -                                    | 8.95                                      | 59.6                     | 150.7                   |
+| Model       | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ----------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
+| YOLOv7l     | 640                         | 51.4                              | 69.16                                        | 1.074                                               | 36.9                     | 104.7                   |
+| YOLOv7x     | 640                         | **53.1**                          | 125.26                                       | 1.610                                               | 71.3                     | 189.9                   |
+|             |                             |                                   |                                              |                                                     |                          |                         |
+| YOLOv6-3.0n | 640                         | 37.5                              | **6.94**                                     | **0.285**                                           | **4.7**                  | **11.4**                |
+| YOLOv6-3.0s | 640                         | 45.0                              | 24.38                                        | 0.466                                               | 18.5                     | 45.3                    |
+| YOLOv6-3.0m | 640                         | 50.0                              | 50.50                                        | 0.844                                               | 34.9                     | 85.8                    |
+| YOLOv6-3.0l | 640                         | 52.8                              | 88.72                                        | 1.565                                               | 59.6                     | 150.7                   |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 !!! info "Hardware Considerations"
 
@@ -120,7 +122,7 @@ If you are starting a new project, **YOLO26 is recommended** over previous gener
 
 - **End-to-End NMS-Free Design:** Building on the foundations laid by [YOLOv10](https://docs.ultralytics.com/models/yolov10), YOLO26's optional one-to-one head (`nms=False`) skips Non-Maximum Suppression (NMS). This reduces post-processing overhead, simplifying deployment to mobile applications and keeping inference latency low and consistent.
 - **MuSGD Optimizer:** Inspired by advanced LLM training techniques (such as those used in Moonshot AI's Kimi K2), YOLO26 utilizes a hybrid optimizer combining SGD and Muon. This gives more stable training and faster convergence.
-- **Up to 43% Faster CPU Inference:** By removing the Distribution Focal Loss (DFL), YOLO26n runs up to 43% faster on CPU than YOLO11n. This makes YOLO26 well suited to edge environments like the [Raspberry Pi](https://docs.ultralytics.com/guides/raspberry-pi) and remote IoT sensors.
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **ProgLoss + STAL:** A progressive loss and small-target-aware label assignment designed to improve small-object recognition, a historic weakness of single-stage detectors.
 
 By combining these innovations with the [Ultralytics Platform](https://docs.ultralytics.com/platform), YOLO26 offers strong performance, multi-task versatility, and simple deployment for machine learning engineers.

@@ -1,7 +1,7 @@
 ---
 title: YOLOv6-3.0 vs YOLOv7 Comparison
 comments: true
-description: Compare YOLOv6-3.0 and YOLOv7 for object detection, including EfficientRep vs. E-ELAN architectures, COCO mAP, T4 TensorRT speed, and ideal use cases.
+description: Compare YOLOv6-3.0 and YOLOv7 for object detection, including EfficientRep vs. E-ELAN architectures, COCO mAP, RTX PRO 6000 TensorRT speed, and ideal use cases.
 keywords: YOLOv6, YOLOv7, object detection, model comparison, computer vision, machine learning, performance benchmarks, YOLO models
 ---
 
@@ -33,7 +33,7 @@ Furthermore, YOLOv6-3.0 implements an **Anchor-Aided Training (AAT)** strategy. 
 
 !!! info "Hardware Considerations"
 
-    While YOLOv6-3.0 excels on server-grade GPUs (like the [NVIDIA T4](https://www.nvidia.com/en-us/data-center/tesla-t4/)), its heavy reliance on specific structural re-parameterization can sometimes lead to suboptimal latency on strictly CPU-bound edge devices compared to newer architectures.
+    YOLOv6-3.0l reaches 52.8 mAP at 1.565 ms per image on the RTX PRO 6000. YOLOv7x reaches 53.1 mAP at 1.610 ms per image.
 
 ## YOLOv7: The Bag-of-Freebies Pioneer
 
@@ -57,15 +57,17 @@ YOLOv7 also heavily utilizes model re-parameterization, merging convolutional la
 
 When evaluating these models on the [MS COCO](https://cocodataset.org/) dataset, the results show a trade-off between the lightweight YOLOv6 variants and the larger, accuracy-focused YOLOv7 models.
 
-| Model       | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ----------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| YOLOv6-3.0n | 640                         | 37.5                              | -                                    | **1.17**                                  | **4.7**                  | **11.4**                |
-| YOLOv6-3.0s | 640                         | 45.0                              | -                                    | 2.66                                      | 18.5                     | 45.3                    |
-| YOLOv6-3.0m | 640                         | 50.0                              | -                                    | 5.28                                      | 34.9                     | 85.8                    |
-| YOLOv6-3.0l | 640                         | 52.8                              | -                                    | 8.95                                      | 59.6                     | 150.7                   |
-|             |                             |                                   |                                      |                                           |                          |                         |
-| YOLOv7l     | 640                         | 51.4                              | -                                    | 6.84                                      | 36.9                     | 104.7                   |
-| YOLOv7x     | 640                         | **53.1**                          | -                                    | 11.57                                     | 71.3                     | 189.9                   |
+| Model       | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ----------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
+| YOLOv6-3.0n | 640                         | 37.5                              | **6.94**                                     | **0.285**                                           | **4.7**                  | **11.4**                |
+| YOLOv6-3.0s | 640                         | 45.0                              | 24.38                                        | 0.466                                               | 18.5                     | 45.3                    |
+| YOLOv6-3.0m | 640                         | 50.0                              | 50.50                                        | 0.844                                               | 34.9                     | 85.8                    |
+| YOLOv6-3.0l | 640                         | 52.8                              | 88.72                                        | 1.565                                               | 59.6                     | 150.7                   |
+|             |                             |                                   |                                              |                                                     |                          |                         |
+| YOLOv7l     | 640                         | 51.4                              | 69.16                                        | 1.074                                               | 36.9                     | 104.7                   |
+| YOLOv7x     | 640                         | **53.1**                          | 125.26                                       | 1.610                                               | 71.3                     | 189.9                   |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 The data reveals that YOLOv6-3.0n offers the fastest inference, making it suitable for high-frequency video analytics. Conversely, YOLOv7x achieves the highest mAP, leading in tasks where detection accuracy is paramount over raw frame rates.
 
@@ -90,7 +92,7 @@ Choosing between YOLOv6 and YOLOv7 depends on your specific project requirements
 For most new projects, [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26n runs up to 43% faster on CPU than YOLO11n.
+- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on tiny objects.
 
 ## The Ultralytics Advantage: Stepping into the Future
@@ -113,7 +115,7 @@ Key innovations in YOLO26 include:
 - **MuSGD Optimizer:** A hybrid of SGD and Muon, inspired by large language model (LLM) training, that provides stable training dynamics and faster convergence.
 - **DFL Removal:** By removing Distribution Focal Loss, YOLO26 simplifies export compatibility and boosts performance on low-power devices.
 - **ProgLoss + STAL:** A progressive loss and a small-target-aware label assignment strategy improve small-object recognition.
-- **CPU Speed:** [YOLO26n](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n) achieves up to 43% faster CPU inference than YOLO11n, making YOLO26 well suited to embedded systems like the [Raspberry Pi](https://docs.ultralytics.com/guides/raspberry-pi) or [Apple CoreML](https://docs.ultralytics.com/integrations/coreml) deployments.
+- **CPU Speed:** YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 
 Other capable models within the ecosystem include [YOLO11](https://platform.ultralytics.com/ultralytics/yolo11) and [YOLOv8](https://platform.ultralytics.com/ultralytics/yolov8), both of which remain well suited to existing hardware integrations.
 

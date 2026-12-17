@@ -80,21 +80,23 @@ The architecture also uses an **Efficient RepGFPN** neck. This feature pyramid n
 
 When evaluating object detection architectures, finding the right trade-off between inference speed, parameter efficiency, and detection accuracy is essential. The table below compares the performance of YOLOv10 and DAMO-YOLO across their respective model sizes.
 
-| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| YOLOv10n   | 640                         | 38.5                              | -                                    | **1.84**                                  | **2.3**                  | **6.7**                 |
-| YOLOv10s   | 640                         | 46.3                              | -                                    | 2.49                                      | 7.2                      | 21.6                    |
-| YOLOv10m   | 640                         | 51.1                              | -                                    | 4.74                                      | 15.4                     | 59.1                    |
-| YOLOv10b   | 640                         | 52.5                              | -                                    | 5.74                                      | 19.1                     | 92.0                    |
-| YOLOv10l   | 640                         | 53.2                              | -                                    | 7.28                                      | 24.4                     | 120.3                   |
-| YOLOv10x   | 640                         | **54.4**                          | -                                    | 10.70                                     | 29.5                     | 160.4                   |
-|            |                             |                                   |                                      |                                           |                          |                         |
-| DAMO-YOLOt | 640                         | 42.0                              | -                                    | 2.32                                      | 8.5                      | 18.1                    |
-| DAMO-YOLOs | 640                         | 46.0                              | -                                    | 3.45                                      | 16.3                     | 37.8                    |
-| DAMO-YOLOm | 640                         | 49.2                              | -                                    | 5.09                                      | 28.2                     | 61.8                    |
-| DAMO-YOLOl | 640                         | 50.8                              | -                                    | 7.18                                      | 42.1                     | 97.3                    |
+| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
+| YOLOv10n   | 640                         | 38.5                              | **9.08**                                     | **0.433**                                           | **2.3**                  | **6.7**                 |
+| YOLOv10s   | 640                         | 46.3                              | 17.32                                        | 0.575                                               | 7.2                      | 21.6                    |
+| YOLOv10m   | 640                         | 51.1                              | 41.81                                        | 0.952                                               | 15.4                     | 59.1                    |
+| YOLOv10b   | 640                         | 52.5                              | 64.40                                        | 1.089                                               | 19.1                     | 92.0                    |
+| YOLOv10l   | 640                         | 53.2                              | 83.23                                        | 1.303                                               | 24.4                     | 120.3                   |
+| YOLOv10x   | 640                         | **54.4**                          | 119.55                                       | 1.705                                               | 29.5                     | 160.4                   |
+|            |                             |                                   |                                              |                                                     |                          |                         |
+| DAMO-YOLOt | 640                         | 42.0                              | 15.84                                        | 0.452                                               | 8.5                      | 18.1                    |
+| DAMO-YOLOs | 640                         | 46.0                              | 27.06                                        | 0.616                                               | 16.3                     | 37.8                    |
+| DAMO-YOLOm | 640                         | 49.2                              | 39.82                                        | 0.937                                               | 28.2                     | 61.8                    |
+| DAMO-YOLOl | 640                         | 50.8                              | 59.50                                        | 1.301                                               | 42.1                     | 97.3                    |
 
-YOLOv10 is more accurate than DAMO-YOLO at comparable scales while using fewer parameters: YOLOv10s reaches 46.3 mAP with 7.2M parameters at 2.49 ms, versus 46.0 mAP with 16.3M parameters at 3.45 ms for DAMO-YOLOs. DAMO-YOLOt offers strong accuracy for its size (42.0 mAP), and DAMO-YOLOl is marginally faster than YOLOv10l on T4 TensorRT (7.18 ms vs 7.28 ms), but the parameter efficiency of the YOLOv10 family gives it an advantage in constrained deployment environments.
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLOv10 uses its NMS-free head.
+
+YOLOv10s reaches 46.3 mAP at 0.575 ms per image on the RTX PRO 6000. DAMO-YOLOs reaches 46.0 mAP at 0.616 ms per image.
 
 ## Use Cases and Recommendations
 
@@ -117,7 +119,7 @@ Choosing between YOLOv10 and DAMO-YOLO depends on your specific project requirem
 For most new projects, [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26's up to 43% faster CPU inference (YOLO26n vs YOLO11n) provides a decisive advantage.
+- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on small objects.
 
 ## The Ultralytics Advantage
@@ -148,7 +150,7 @@ Released in January 2026 as the successor to [YOLO11](https://platform.ultralyti
 
 Key advancements in YOLO26 include:
 
-- **Up to 43% Faster CPU Inference:** YOLO26n runs up to 43% faster than YOLO11n on CPU, which suits edge computing and low-power devices.
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **DFL Removal:** Distribution Focal Loss has been removed, enabling simpler exports and better compatibility with diverse deployment targets.
 - **MuSGD Optimizer:** A hybrid of SGD and Muon that brings large language model (LLM) training stability and faster convergence to computer vision.
 - **ProgLoss + STAL:** Progressive Loss and Small-Target-Aware Label Assignment (STAL) improve small-object recognition, which is essential for use cases like [agriculture](https://www.ultralytics.com/solutions/computer-vision-in-agriculture) and remote sensing.

@@ -17,16 +17,18 @@ This technical comparison explores the architectural differences, [performance m
 
 When comparing these models, raw performance and efficiency are critical factors. The following table details the mean Average Precision (mAP) and computational requirements on the standard COCO dataset benchmark.
 
-| Model   | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| YOLOv9t | 640                         | 38.3                              | -                                    | **2.3**                                   | **2.0**                  | **7.7**                 |
-| YOLOv9s | 640                         | 46.8                              | -                                    | 3.54                                      | 7.2                      | 26.7                    |
-| YOLOv9m | 640                         | 51.4                              | -                                    | 6.43                                      | 20.1                     | 76.8                    |
-| YOLOv9c | 640                         | 53.0                              | -                                    | 7.16                                      | 25.5                     | 102.8                   |
-| YOLOv9e | 640                         | **55.6**                          | -                                    | 16.77                                     | 58.1                     | 192.5                   |
-|         |                             |                                   |                                      |                                           |                          |                         |
-| YOLOv7l | 640                         | 51.4                              | -                                    | 6.84                                      | 36.9                     | 104.7                   |
-| YOLOv7x | 640                         | 53.1                              | -                                    | 11.57                                     | 71.3                     | 189.9                   |
+| Model   | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
+| YOLOv9t | 640                         | 38.3                              | **11.19**                                    | **0.767**                                           | **2.0**                  | **7.7**                 |
+| YOLOv9s | 640                         | 46.8                              | 23.50                                        | 0.890                                               | 7.2                      | 26.7                    |
+| YOLOv9m | 640                         | 51.4                              | 60.96                                        | 1.107                                               | 20.1                     | 76.8                    |
+| YOLOv9c | 640                         | 53.0                              | 73.07                                        | 1.188                                               | 25.5                     | 102.8                   |
+| YOLOv9e | 640                         | **55.6**                          | 174.56                                       | 2.459                                               | 58.1                     | 192.5                   |
+|         |                             |                                   |                                              |                                                     |                          |                         |
+| YOLOv7l | 640                         | 51.4                              | 69.16                                        | 1.074                                               | 36.9                     | 104.7                   |
+| YOLOv7x | 640                         | 53.1                              | 125.26                                       | 1.610                                               | 71.3                     | 189.9                   |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 !!! tip "Performance Balance"
 
@@ -81,7 +83,7 @@ With [Ultralytics Platform](https://platform.ultralytics.com), developers benefi
 If you are starting a new computer vision project, Ultralytics recommends **[YOLO26](https://platform.ultralytics.com/ultralytics/yolo26)**, released in January 2026, over both YOLOv9 and YOLOv7. YOLO26 brings several advancements:
 
 - **End-to-End NMS-Free Design:** An optional one-to-one head (`nms=False`) skips [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing, reducing deployment complexity and latency.
-- **Up to 43% Faster CPU Inference:** YOLO26n runs up to 43% faster than YOLO11n on CPU, so applications run smoothly in [edge computing](https://www.ultralytics.com/glossary/edge-computing) environments even without dedicated GPUs.
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **MuSGD Optimizer:** A hybrid of SGD and Muon inspired by LLM training, delivering stable convergence and shorter training time.
 - **DFL Removal:** Simplified model export by removing Distribution Focal Loss, enhancing compatibility with low-power mobile devices.
 - **ProgLoss + STAL:** Progressive Loss and Small-Target-Aware Label Assignment (STAL) improve small-object detection, which benefits [aerial imagery](https://docs.ultralytics.com/datasets/detect/visdrone) and surveillance.

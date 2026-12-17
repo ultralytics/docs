@@ -1,7 +1,7 @@
 ---
 title: YOLOX vs EfficientDet Comparison
 comments: true
-description: Compare Megvii YOLOX and Google EfficientDet, from anchor-free decoupled heads and SimOTA to BiFPN compound scaling, with COCO mAP, T4 latency, and use cases.
+description: Compare Megvii YOLOX and Google EfficientDet, from anchor-free decoupled heads and SimOTA to BiFPN compound scaling, with COCO mAP, RTX PRO 6000 latency, and use cases.
 keywords: YOLOX, EfficientDet, object detection, model comparison, deep learning, computer vision, performance benchmark, Ultralytics
 ---
 
@@ -56,27 +56,29 @@ Its defining feature is the Bi-directional [Feature Pyramid Network](https://www
 
 When evaluating these models for real-world [computer vision applications](https://www.ultralytics.com/blog/60-impactful-computer-vision-applications), metrics such as mean Average Precision, inference speed, and parameter count are essential.
 
-| Model           | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| --------------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| YOLOXnano       | 416                         | 25.8                              | -                                    | -                                         | **0.91**                 | **1.08**                |
-| YOLOXtiny       | 416                         | 32.8                              | -                                    | -                                         | 5.06                     | 6.45                    |
-| YOLOXs          | 640                         | 40.5                              | -                                    | **2.56**                                  | 9.0                      | 26.8                    |
-| YOLOXm          | 640                         | 46.9                              | -                                    | 5.43                                      | 25.3                     | 73.8                    |
-| YOLOXl          | 640                         | 49.7                              | -                                    | 9.04                                      | 54.2                     | 155.6                   |
-| YOLOXx          | 640                         | 51.1                              | -                                    | 16.1                                      | 99.1                     | 281.9                   |
-|                 |                             |                                   |                                      |                                           |                          |                         |
-| EfficientDet-d0 | 512                         | 34.6                              | -                                    | 3.92                                      | 3.9                      | 2.54                    |
-| EfficientDet-d1 | 640                         | 40.5                              | -                                    | 7.31                                      | 6.6                      | 6.1                     |
-| EfficientDet-d2 | 768                         | 43.0                              | -                                    | 10.92                                     | 8.1                      | 11.0                    |
-| EfficientDet-d3 | 896                         | 47.5                              | -                                    | 19.59                                     | 12.0                     | 24.9                    |
-| EfficientDet-d4 | 1024                        | 49.7                              | -                                    | 33.55                                     | 20.7                     | 55.2                    |
-| EfficientDet-d5 | 1280                        | 51.5                              | -                                    | 67.86                                     | 33.7                     | 130.0                   |
-| EfficientDet-d6 | 1280                        | 52.6                              | -                                    | 89.29                                     | 51.9                     | 226.0                   |
-| EfficientDet-d7 | 1536                        | **53.7**                          | -                                    | 128.07                                    | 51.9                     | 325.0                   |
+| Model           | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| --------------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
+| YOLOXnano       | 416                         | 25.8                              | **1.77**                                     | **0.292**                                           | **0.91**                 | **1.08**                |
+| YOLOXtiny       | 416                         | 32.8                              | 5.16                                         | 0.346                                               | 5.06                     | 6.45                    |
+| YOLOXs          | 640                         | 40.5                              | 17.46                                        | 0.515                                               | 9.0                      | 26.8                    |
+| YOLOXm          | 640                         | 46.9                              | 43.78                                        | 0.848                                               | 25.3                     | 73.8                    |
+| YOLOXl          | 640                         | 49.7                              | 87.49                                        | 1.407                                               | 54.2                     | 155.6                   |
+| YOLOXx          | 640                         | 51.1                              | 164.15                                       | 2.074                                               | 99.1                     | 281.9                   |
+|                 |                             |                                   |                                              |                                                     |                          |                         |
+| EfficientDet-d0 | 512                         | 34.6                              | 10.12                                        | 0.798                                               | 3.9                      | 2.54                    |
+| EfficientDet-d1 | 640                         | 40.5                              | 21.12                                        | 1.199                                               | 6.6                      | 6.1                     |
+| EfficientDet-d2 | 768                         | 43.0                              | 37.26                                        | 1.572                                               | 8.1                      | 11.0                    |
+| EfficientDet-d3 | 896                         | 47.5                              | 100.29                                       | 2.527                                               | 12.0                     | 24.9                    |
+| EfficientDet-d4 | 1024                        | 49.7                              | 206.78                                       | 3.882                                               | 20.7                     | 55.2                    |
+| EfficientDet-d5 | 1280                        | 51.5                              | 575.62                                       | 7.503                                               | 33.7                     | 130.0                   |
+| EfficientDet-d6 | 1280                        | 52.6                              | 912.38                                       | 11.694                                              | 51.9                     | 226.0                   |
+| EfficientDet-d7 | 1536                        | **53.7**                          | 1400.23                                      | 15.770                                              | 51.9                     | 325.0                   |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 ### Analyzing the Trade-offs
 
-The data highlights a clear divergence in design philosophy. EfficientDet-d7 achieves the highest overall accuracy with an [mAP](https://www.ultralytics.com/glossary/mean-average-precision-map) of 53.7%, but at a large cost in inference speed (128.07 ms on a T4 GPU). Conversely, YOLOXx achieves a competitive 51.1% mAP at 16.1 ms, making it far better suited to real-time [video understanding](https://www.ultralytics.com/glossary/video-understanding) and robotics.
+YOLOXx reaches 51.1 mAP at 2.074 ms per image on the RTX PRO 6000. EfficientDet-d7 reaches 53.7 mAP at 15.770 ms per image.
 
 ## Use Cases and Recommendations
 
@@ -99,7 +101,7 @@ Choosing between YOLOX and EfficientDet depends on your specific project require
 For most new projects, Ultralytics YOLO26 offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing.
-- **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26n's up to 43% faster CPU inference than YOLO11n provides a decisive advantage.
+- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on tiny objects.
 
 ## The Modern Alternative: Ultralytics YOLO26
@@ -111,7 +113,7 @@ YOLO26 offers a well-maintained ecosystem and significant gains in speed and eas
 ### Key YOLO26 Innovations
 
 - **End-to-End NMS-Free Design:** YOLO26's optional one-to-one head (`nms=False`) [removes the need for NMS post-processing](https://www.ultralytics.com/blog/why-ultralytics-yolo26-removes-nms-and-how-that-changes-deployment). This natively end-to-end approach, introduced to YOLO models by YOLOv10, simplifies the export process and reduces deployment latency.
-- **Up to 43% Faster CPU Inference:** With NMS and Distribution Focal Loss (DFL) removed, YOLO26n runs up to 43% faster than YOLO11n on CPU, which suits edge devices without discrete GPUs.
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **MuSGD Optimizer:** Bringing [Large Language Model (LLM)](https://www.ultralytics.com/glossary/large-language-model-llm) innovations to vision, YOLO26 uses the MuSGD optimizer (a hybrid of SGD and Muon) for stable training and fast convergence, improving [training efficiency](https://docs.ultralytics.com/guides/model-training-tips).
 - **ProgLoss + STAL:** Progressive Loss and Small-Target-Aware Label Assignment (STAL) improve small-object detection, which is critical for use cases like [drone operations](https://www.ultralytics.com/blog/computer-vision-applications-ai-drone-uav-operations) and aerial imagery analysis.
 - **Versatility:** Unlike YOLOX, which is strictly an object detector, YOLO26 natively supports a wide array of tasks including [instance segmentation](https://docs.ultralytics.com/tasks/segment), image classification, [pose estimation](https://docs.ultralytics.com/tasks/pose), and [Oriented Bounding Box (OBB)](https://docs.ultralytics.com/tasks/obb) detection.

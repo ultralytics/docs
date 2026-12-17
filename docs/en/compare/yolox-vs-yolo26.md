@@ -1,7 +1,7 @@
 ---
 title: YOLOX vs YOLO26 Comparison
 comments: true
-description: Compare Megvii YOLOX and Ultralytics YOLO26, from anchor-free SimOTA training to NMS-free inference and MuSGD, with COCO mAP, CPU and T4 speed, and use cases.
+description: Compare Megvii YOLOX and Ultralytics YOLO26, from anchor-free SimOTA training to NMS-free inference and MuSGD, with COCO mAP, CPU and RTX PRO 6000 speed, and use cases.
 keywords: YOLOX, YOLO26, object detection, model comparison, performance metrics, computer vision, YOLO, anchor-free, NMS-free, COCO dataset
 ---
 
@@ -53,7 +53,7 @@ YOLO26 focuses on architectural efficiency. The removal of NMS not only cuts inf
 Key YOLO26 innovations include:
 
 - **MuSGD Optimizer:** Inspired by Large Language Model (LLM) training techniques, this hybrid of SGD and Muon provides stable training runs and faster convergence.
-- **Up to 43% Faster CPU Inference:** With DFL removed and a streamlined architecture, YOLO26n runs up to 43% faster than YOLO11n on CPU, which suits resource-constrained edge devices, from simple IoT sensors to [Raspberry Pi](https://docs.ultralytics.com/guides/raspberry-pi) boards.
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **ProgLoss + STAL:** Progressive Loss and Small-Target-Aware Label Assignment (STAL) improve small-object detection, which is critical for analyzing [aerial imagery](https://docs.ultralytics.com/datasets/detect/visdrone) and performing precise quality control in [manufacturing automation](https://www.ultralytics.com/blog/manufacturing-automation).
 
 !!! tip "Edge-First Optimization"
@@ -64,22 +64,24 @@ Key YOLO26 innovations include:
 
 When evaluating models for production environments, analyzing the balance between accuracy, speed, and computational complexity is essential. Below is a detailed comparison of standard models evaluated at an image size of 640 pixels (and 416 for nano/tiny variants).
 
-| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| YOLOXnano                                                              | 416                         | 25.8                              | -                                    | -                                         | **0.91**                 | **1.08**                |
-| YOLOXtiny                                                              | 416                         | 32.8                              | -                                    | -                                         | 5.06                     | 6.45                    |
-| YOLOXs                                                                 | 640                         | 40.5                              | -                                    | 2.56                                      | 9.0                      | 26.8                    |
-| YOLOXm                                                                 | 640                         | 46.9                              | -                                    | 5.43                                      | 25.3                     | 73.8                    |
-| YOLOXl                                                                 | 640                         | 49.7                              | -                                    | 9.04                                      | 54.2                     | 155.6                   |
-| YOLOXx                                                                 | 640                         | 51.1                              | -                                    | 16.1                                      | 99.1                     | 281.9                   |
-|                                                                        |                             |                                   |                                      |                                           |                          |                         |
-| [YOLO26n](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n) | 640                         | 40.9                              | **38.9**                             | **1.7**                                   | 2.4                      | 5.5                     |
-| [YOLO26s](https://platform.ultralytics.com/ultralytics/yolo26/yolo26s) | 640                         | 48.6                              | 87.2                                 | 2.5                                       | 9.5                      | 20.9                    |
-| [YOLO26m](https://platform.ultralytics.com/ultralytics/yolo26/yolo26m) | 640                         | 53.1                              | 220.0                                | 4.7                                       | 20.4                     | 68.4                    |
-| [YOLO26l](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l) | 640                         | 55.0                              | 286.2                                | 6.2                                       | 24.8                     | 86.8                    |
-| [YOLO26x](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x) | 640                         | **57.5**                          | 525.8                                | 11.8                                      | 55.7                     | 194.4                   |
+| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
+| YOLOXnano                                                              | 416                         | 25.8                              | **1.77**                                     | **0.292**                                           | **0.91**                 | **1.08**                |
+| YOLOXtiny                                                              | 416                         | 32.8                              | 5.16                                         | 0.346                                               | 5.06                     | 6.45                    |
+| YOLOXs                                                                 | 640                         | 40.5                              | 17.46                                        | 0.515                                               | 9.0                      | 26.8                    |
+| YOLOXm                                                                 | 640                         | 46.9                              | 43.78                                        | 0.848                                               | 25.3                     | 73.8                    |
+| YOLOXl                                                                 | 640                         | 49.7                              | 87.49                                        | 1.407                                               | 54.2                     | 155.6                   |
+| YOLOXx                                                                 | 640                         | 51.1                              | 164.15                                       | 2.074                                               | 99.1                     | 281.9                   |
+|                                                                        |                             |                                   |                                              |                                                     |                          |                         |
+| [YOLO26n](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n) | 640                         | 40.9                              | 5.49                                         | 0.447                                               | 2.4                      | 5.5                     |
+| [YOLO26s](https://platform.ultralytics.com/ultralytics/yolo26/yolo26s) | 640                         | 48.6                              | 15.83                                        | 0.592                                               | 9.5                      | 20.9                    |
+| [YOLO26m](https://platform.ultralytics.com/ultralytics/yolo26/yolo26m) | 640                         | 53.1                              | 47.82                                        | 0.924                                               | 20.4                     | 68.4                    |
+| [YOLO26l](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l) | 640                         | 55.0                              | 59.54                                        | 1.251                                               | 24.8                     | 86.8                    |
+| [YOLO26x](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x) | 640                         | **57.5**                          | 125.82                                       | 1.859                                               | 55.7                     | 194.4                   |
 
-As the table illustrates, the YOLO26 series provides a better performance balance. For instance, `YOLO26x` achieves 57.5 mAP with about 44% fewer parameters than `YOLOXx`, along with faster GPU inference (11.8 ms vs 16.1 ms).
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLO26 uses its default head.
+
+YOLO26x reaches 57.5 mAP at 1.859 ms per image on the RTX PRO 6000. YOLOXx reaches 51.1 mAP at 2.074 ms per image.
 
 ## Training and Ecosystem Experience
 
@@ -121,7 +123,7 @@ YOLO26 is designed for modern industrial applications. Because it natively suppo
 
 - **Smart Retail and Inventory:** The NMS-free design helps automated checkout systems process video feeds with low latency, recognizing products without a post-processing bottleneck.
 - **Drone and Aerial Analytics:** The specialized angle loss for OBB and ProgLoss + STAL make YOLO26 well suited to detecting rotated objects and tiny artifacts in large satellite images.
-- **Edge Security Systems:** With up to 43% faster CPU inference (YOLO26n versus YOLO11n), YOLO26 allows companies to deploy robust security analytics directly onto inexpensive local hardware without requiring expensive cloud compute.
+- **Edge Security Systems:** Use the CPU column to compare inference time at the listed input resolution.
 
 ## Use Cases and Recommendations
 
@@ -138,7 +140,7 @@ Choosing between YOLOX and YOLO26 depends on your specific project requirements,
 YOLO26 is recommended for:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26's up to 43% faster CPU inference (YOLO26n vs YOLO11n) provides a decisive advantage.
+- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like aerial drone imagery or IoT sensor analysis where ProgLoss and STAL improve accuracy on tiny objects.
 
 ## Exploring Other Ultralytics Models

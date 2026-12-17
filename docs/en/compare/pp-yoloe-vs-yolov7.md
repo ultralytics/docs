@@ -1,7 +1,7 @@
 ---
 title: PP-YOLOE+ vs YOLOv7 Comparison
 comments: true
-description: "PP-YOLOE+ vs YOLOv7: compare an anchor-free CSPRepResNet detector with E-ELAN and trainable bag-of-freebies on COCO mAP, T4 latency, size, and use cases."
+description: "PP-YOLOE+ vs YOLOv7: compare an anchor-free CSPRepResNet detector with E-ELAN and trainable bag-of-freebies on COCO mAP, RTX PRO 6000 latency, size, and use cases."
 keywords: PP-YOLOE+, YOLOv7, object detection, AI models, comparison, computer vision, model architecture, performance analysis, real-time detection
 ---
 
@@ -57,16 +57,18 @@ YOLOv7 took a different approach by introducing the Extended Efficient Layer Agg
 
 When balancing speed, parameters, and accuracy (mAP), each model leads in different areas depending on the specific variant and target hardware. The table below compares their metrics.
 
-| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| PP-YOLOE+t | 640                         | 39.9                              | -                                    | 2.84                                      | **4.85**                 | 19.15                   |
-| PP-YOLOE+s | 640                         | 43.7                              | -                                    | **2.62**                                  | 7.93                     | **17.36**               |
-| PP-YOLOE+m | 640                         | 49.8                              | -                                    | 5.56                                      | 23.43                    | 49.91                   |
-| PP-YOLOE+l | 640                         | 52.9                              | -                                    | 8.36                                      | 52.2                     | 110.07                  |
-| PP-YOLOE+x | 640                         | **54.7**                          | -                                    | 14.3                                      | 98.42                    | 206.59                  |
-|            |                             |                                   |                                      |                                           |                          |                         |
-| YOLOv7l    | 640                         | 51.4                              | -                                    | 6.84                                      | 36.9                     | 104.7                   |
-| YOLOv7x    | 640                         | 53.1                              | -                                    | 11.57                                     | 71.3                     | 189.9                   |
+| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
+| PP-YOLOE+t | 640                         | 39.9                              | 20.03                                        | 0.584                                               | **4.85**                 | 19.15                   |
+| PP-YOLOE+s | 640                         | 43.7                              | **17.00**                                    | **0.537**                                           | 7.93                     | **17.36**               |
+| PP-YOLOE+m | 640                         | 49.8                              | 40.97                                        | 1.021                                               | 23.43                    | 49.91                   |
+| PP-YOLOE+l | 640                         | 52.9                              | 68.45                                        | 1.470                                               | 52.2                     | 110.07                  |
+| PP-YOLOE+x | 640                         | **54.7**                          | 132.92                                       | 2.183                                               | 98.42                    | 206.59                  |
+|            |                             |                                   |                                              |                                                     |                          |                         |
+| YOLOv7l    | 640                         | 51.4                              | 69.16                                        | 1.074                                               | 36.9                     | 104.7                   |
+| YOLOv7x    | 640                         | 53.1                              | 125.26                                       | 1.610                                               | 71.3                     | 189.9                   |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 While the PP-YOLOE+x model achieves a slightly higher mAP, YOLOv7 variants offer a very strong parameter-to-accuracy ratio. The YOLOv7 architecture remains a favorite for raw [GPU](https://www.ultralytics.com/glossary/gpu-graphics-processing-unit) processing where TensorRT optimization provides very low latency.
 
@@ -103,7 +105,7 @@ While PP-YOLOE+ and YOLOv7 are milestones in object detection, the landscape of 
 
 - **End-to-End NMS-Free Design:** YOLO26 is [natively end-to-end](https://docs.ultralytics.com/guides/end2end-detection). By skipping Non-Maximum Suppression (NMS) post-processing with its optional one-to-one head (`nms=False`), it provides predictable inference latency, an approach first introduced in [YOLOv10](https://docs.ultralytics.com/models/yolov10).
 - **DFL Removal:** The removal of Distribution Focal Loss simplifies the export process and significantly improves compatibility for low-power edge devices.
-- **Up to 43% Faster CPU Inference:** For scenarios lacking dedicated GPUs—such as [smart city IoT sensors](https://www.ultralytics.com/blog/computer-vision-ai-in-smart-cities)—YOLO26 is optimized to run efficiently on CPUs, where YOLO26n is up to 43% faster than YOLO11n.
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **MuSGD Optimizer:** Inspired by advanced LLM training techniques (like Moonshot AI's Kimi K2), YOLO26 uses a hybrid of SGD and Muon for stable training and fast convergence.
 - **ProgLoss + STAL:** The progressive loss and small-target-aware label assignment bring notable gains in small-object detection, which is vital for use cases like [drone aerial imagery](https://www.ultralytics.com/blog/12-aerial-imagery-use-cases-powered-by-computer-vision) and manufacturing defect detection.
 

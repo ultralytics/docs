@@ -1,7 +1,7 @@
 ---
 title: YOLO11 vs RTDETRv2 Comparison
 comments: true
-description: Compare Ultralytics YOLO11 and RTDETRv2 for real-time object detection, covering COCO mAP, T4 TensorRT speed, parameters, FLOPs, memory use, and deployment.
+description: Compare Ultralytics YOLO11 and RTDETRv2 for real-time object detection, covering COCO mAP, RTX PRO 6000 TensorRT speed, parameters, FLOPs, memory use, and deployment.
 keywords: RTDETRv2, YOLO11, object detection, Ultralytics, Vision Transformer, YOLO, computer vision, real-time detection, model comparison
 ---
 
@@ -52,24 +52,26 @@ However, transformer models typically need more VRAM and CUDA memory. Training R
 
 Evaluated on the standard [COCO dataset](https://docs.ultralytics.com/datasets/detect/coco), the models show clear trade-offs between parameters, FLOPs, and accuracy ([mAP](https://www.ultralytics.com/glossary/mean-average-precision-map)).
 
-| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| [YOLO11n](https://platform.ultralytics.com/ultralytics/yolo11/yolo11n) | 640                         | 39.5                              | **56.1**                             | **1.5**                                   | **2.6**                  | **6.5**                 |
-| [YOLO11s](https://platform.ultralytics.com/ultralytics/yolo11/yolo11s) | 640                         | 47.0                              | 90.0                                 | 2.5                                       | 9.4                      | 21.6                    |
-| [YOLO11m](https://platform.ultralytics.com/ultralytics/yolo11/yolo11m) | 640                         | 51.5                              | 183.2                                | 4.7                                       | 20.1                     | 68.1                    |
-| [YOLO11l](https://platform.ultralytics.com/ultralytics/yolo11/yolo11l) | 640                         | 53.4                              | 238.6                                | 6.2                                       | 25.3                     | 87.2                    |
-| [YOLO11x](https://platform.ultralytics.com/ultralytics/yolo11/yolo11x) | 640                         | **54.7**                          | 462.8                                | 11.3                                      | 56.9                     | 195.3                   |
-|                                                                        |                             |                                   |                                      |                                           |                          |                         |
-| RTDETRv2-s                                                             | 640                         | 48.1                              | -                                    | 5.03                                      | 20                       | 60                      |
-| RTDETRv2-m                                                             | 640                         | 51.9                              | -                                    | 7.51                                      | 36                       | 100                     |
-| RTDETRv2-l                                                             | 640                         | 53.4                              | -                                    | 9.76                                      | 42                       | 136                     |
-| RTDETRv2-x                                                             | 640                         | 54.3                              | -                                    | 15.03                                     | 76                       | 259                     |
+| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
+| [YOLO11n](https://platform.ultralytics.com/ultralytics/yolo11/yolo11n) | 640                         | 39.5                              | **8.66**                                     | **0.399**                                           | **2.6**                  | **6.5**                 |
+| [YOLO11s](https://platform.ultralytics.com/ultralytics/yolo11/yolo11s) | 640                         | 47.0                              | 19.01                                        | 0.523                                               | 9.4                      | 21.6                    |
+| [YOLO11m](https://platform.ultralytics.com/ultralytics/yolo11/yolo11m) | 640                         | 51.5                              | 48.47                                        | 0.898                                               | 20.1                     | 68.1                    |
+| [YOLO11l](https://platform.ultralytics.com/ultralytics/yolo11/yolo11l) | 640                         | 53.4                              | 60.03                                        | 1.269                                               | 25.3                     | 87.2                    |
+| [YOLO11x](https://platform.ultralytics.com/ultralytics/yolo11/yolo11x) | 640                         | **54.7**                          | 127.95                                       | 1.854                                               | 56.9                     | 195.3                   |
+|                                                                        |                             |                                   |                                              |                                                     |                          |                         |
+| RTDETRv2-s                                                             | 640                         | 48.1                              | 45.25                                        | 0.770                                               | 20                       | 60                      |
+| RTDETRv2-m                                                             | 640                         | 51.9                              | 69.75                                        | 1.065                                               | 36                       | 100                     |
+| RTDETRv2-l                                                             | 640                         | 53.4                              | 97.84                                        | 1.416                                               | 42                       | 136                     |
+| RTDETRv2-x                                                             | 640                         | 54.3                              | 156.33                                       | 1.999                                               | 76                       | 259                     |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 ### Unpacking the Results
 
 YOLO11 delivers more accuracy per parameter. YOLO11x reaches a higher mAP<sup>val</sup><sub>50-95</sub> (54.7) than RTDETRv2-x (54.3) while using fewer parameters (56.9M vs 76M) and fewer FLOPs (195.3B vs 259B).
 
-YOLO11 is also faster on T4 [TensorRT](https://docs.ultralytics.com/integrations/tensorrt). YOLO11s runs in 2.5 ms versus 5.03 ms for RTDETRv2-s (47.0 vs 48.1 mAP), and YOLO11m is both more accurate (51.5 mAP) and faster (4.7 ms) than RTDETRv2-s. This makes YOLO11 a strong fit for real-time video analytics where frame processing time is the main bottleneck.
+YOLO11s reaches 47.0 mAP at 0.523 ms per image on the RTX PRO 6000. RTDETRv2-s reaches 48.1 mAP at 0.770 ms per image.
 
 !!! note "The Cost of Transformers"
 
@@ -130,7 +132,7 @@ YOLO11 is a strong choice for:
 For most new projects, [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26's up to 43% faster CPU inference (YOLO26n vs YOLO11n) provides a decisive advantage.
+- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on small objects.
 
 ## Looking Ahead: The Power of YOLO26
@@ -142,7 +144,7 @@ YOLO26 also introduces several other changes:
 - **MuSGD Optimizer:** Inspired by the [large language model (LLM)](https://www.ultralytics.com/glossary/large-language-model-llm) training techniques of Moonshot AI's Kimi K2, this hybrid of SGD and Muon provides more stable training and faster convergence.
 - **DFL Removal:** Removing Distribution Focal Loss simplifies export and improves compatibility with low-power edge devices.
 - **ProgLoss + STAL:** Progressive Loss and Small-Target-Aware Label Assignment (STAL) improve small-object recognition, a key requirement for drone surveillance, [agricultural monitoring](https://www.ultralytics.com/solutions/computer-vision-in-agriculture), and IoT edge sensors.
-- **Up to 43% Faster CPU Inference:** For deployments without dedicated GPUs, YOLO26n runs up to 43% faster than YOLO11n on CPU.
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 
 [Learn more about YOLO26](https://platform.ultralytics.com/ultralytics/yolo26){ .md-button }
 

@@ -1,7 +1,7 @@
 ---
 title: YOLO11 vs PP-YOLOE+ Comparison
 comments: true
-description: Compare Ultralytics YOLO11 and Baidu PP-YOLOE+ for real-time object detection, covering architecture, COCO mAP, T4 TensorRT speed, and ecosystem.
+description: Compare Ultralytics YOLO11 and Baidu PP-YOLOE+ for real-time object detection, covering architecture, COCO mAP, RTX PRO 6000 TensorRT speed, and ecosystem.
 keywords: YOLO11, PP-YOLOE+, object detection, YOLO comparison, real-time detection, AI models, computer vision, Ultralytics models, PaddlePaddle models, model performance
 ---
 
@@ -56,23 +56,25 @@ The architectures of YOLO11 and PP-YOLOE+ reflect different design priorities.
 
 The table below compares accuracy (mAP), inference speed across hardware, and model efficiency (parameters and FLOPs), with the best value in each column in **bold**.
 
-| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| [YOLO11n](https://platform.ultralytics.com/ultralytics/yolo11/yolo11n) | 640                         | 39.5                              | **56.1**                             | **1.5**                                   | **2.6**                  | **6.5**                 |
-| [YOLO11s](https://platform.ultralytics.com/ultralytics/yolo11/yolo11s) | 640                         | 47.0                              | 90.0                                 | 2.5                                       | 9.4                      | 21.6                    |
-| [YOLO11m](https://platform.ultralytics.com/ultralytics/yolo11/yolo11m) | 640                         | 51.5                              | 183.2                                | 4.7                                       | 20.1                     | 68.1                    |
-| [YOLO11l](https://platform.ultralytics.com/ultralytics/yolo11/yolo11l) | 640                         | 53.4                              | 238.6                                | 6.2                                       | 25.3                     | 87.2                    |
-| [YOLO11x](https://platform.ultralytics.com/ultralytics/yolo11/yolo11x) | 640                         | **54.7**                          | 462.8                                | 11.3                                      | 56.9                     | 195.3                   |
-|                                                                        |                             |                                   |                                      |                                           |                          |                         |
-| PP-YOLOE+t                                                             | 640                         | 39.9                              | -                                    | 2.84                                      | 4.85                     | 19.15                   |
-| PP-YOLOE+s                                                             | 640                         | 43.7                              | -                                    | 2.62                                      | 7.93                     | 17.36                   |
-| PP-YOLOE+m                                                             | 640                         | 49.8                              | -                                    | 5.56                                      | 23.43                    | 49.91                   |
-| PP-YOLOE+l                                                             | 640                         | 52.9                              | -                                    | 8.36                                      | 52.2                     | 110.07                  |
-| PP-YOLOE+x                                                             | 640                         | **54.7**                          | -                                    | 14.3                                      | 98.42                    | 206.59                  |
+| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
+| [YOLO11n](https://platform.ultralytics.com/ultralytics/yolo11/yolo11n) | 640                         | 39.5                              | 8.66                                         | 0.399                                               | **2.6**                  | **6.5**                 |
+| [YOLO11s](https://platform.ultralytics.com/ultralytics/yolo11/yolo11s) | 640                         | 47.0                              | 19.01                                        | **0.523**                                           | 9.4                      | 21.6                    |
+| [YOLO11m](https://platform.ultralytics.com/ultralytics/yolo11/yolo11m) | 640                         | 51.5                              | 48.47                                        | **0.898**                                           | 20.1                     | 68.1                    |
+| [YOLO11l](https://platform.ultralytics.com/ultralytics/yolo11/yolo11l) | 640                         | 53.4                              | **60.03**                                    | **1.269**                                           | 25.3                     | 87.2                    |
+| [YOLO11x](https://platform.ultralytics.com/ultralytics/yolo11/yolo11x) | 640                         | **54.7**                          | **127.95**                                   | **1.854**                                           | 56.9                     | 195.3                   |
+|                                                                        |                             |                                   |                                              |                                                     |                          |                         |
+| PP-YOLOE+t                                                             | 640                         | 39.9                              | 20.03                                        | 0.584                                               | 4.85                     | 19.15                   |
+| PP-YOLOE+s                                                             | 640                         | 43.7                              | **17.00**                                    | 0.537                                               | 7.93                     | 17.36                   |
+| PP-YOLOE+m                                                             | 640                         | 49.8                              | **40.97**                                    | 1.021                                               | 23.43                    | 49.91                   |
+| PP-YOLOE+l                                                             | 640                         | 52.9                              | 68.45                                        | 1.470                                               | 52.2                     | 110.07                  |
+| PP-YOLOE+x                                                             | 640                         | **54.7**                          | 132.92                                       | 2.183                                               | 98.42                    | 206.59                  |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 ### Analysis
 
-YOLO11 offers a better **performance balance** at most sizes. `YOLO11m` reaches a higher mAP than `PP-YOLOE+m` (51.5 vs 49.8) with fewer parameters (20.1M vs 23.43M) and faster TensorRT inference (4.7 ms vs 5.56 ms). At the largest scale both reach 54.7 mAP, but YOLO11x is faster (11.3 ms vs 14.3 ms) with far fewer parameters (56.9M vs 98.42M). PP-YOLOE+ is competitive at the small end: PP-YOLOE+t edges out YOLO11n in mAP (39.9 vs 39.5) at higher latency, and PP-YOLOE+s uses fewer parameters and FLOPs than YOLO11s at lower accuracy. Smaller YOLO11 models also need less memory during [model training](https://docs.ultralytics.com/modes/train) and deployment.
+YOLO11n reaches 39.5 mAP at 0.399 ms per image on the RTX PRO 6000. PP-YOLOE+t reaches 39.9 mAP at 0.584 ms per image.
 
 ## Training Ecosystem and Ease of Use
 
@@ -116,7 +118,7 @@ YOLO11 remains a strong choice, but for new projects Ultralytics recommends **[Y
 **Key YOLO26 Innovations:**
 
 - **End-to-End NMS-Free Design:** YOLO26's optional one-to-one head (`nms=False`) skips [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing. This reduces latency and simplifies deployment logic, building on an approach first introduced in [YOLOv10](https://docs.ultralytics.com/models/yolov10).
-- **Up to 43% Faster CPU Inference:** YOLO26n runs up to 43% faster on CPU than YOLO11n, which helps real-time performance on edge devices without GPUs.
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **MuSGD Optimizer:** Inspired by large language model (LLM) training, this hybrid of SGD and Muon provides faster convergence and more stable training.
 - **ProgLoss + STAL:** Progressive Loss and Small-Target-Aware Label Assignment (STAL) improve small-object recognition, which is critical for [drone applications](https://docs.ultralytics.com/datasets/detect/visdrone) and security surveillance.
 - **DFL Removal:** The removal of Distribution Focal Loss simplifies model export and improves compatibility across a wide range of edge devices.

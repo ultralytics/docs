@@ -57,19 +57,21 @@ YOLOv10 addressed the NMS bottleneck directly. By introducing consistent dual as
 
 When comparing raw metrics on the [MS COCO dataset](https://docs.ultralytics.com/datasets/detect/coco), the generational gap becomes evident. YOLOv10 achieves a much more favorable trade-off between parameters, computational requirements, and accuracy.
 
-| Model    | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| -------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| YOLOv10n | 640                         | 38.5                              | -                                    | **1.84**                                  | **2.3**                  | **6.7**                 |
-| YOLOv10s | 640                         | 46.3                              | -                                    | 2.49                                      | 7.2                      | 21.6                    |
-| YOLOv10m | 640                         | 51.1                              | -                                    | 4.74                                      | 15.4                     | 59.1                    |
-| YOLOv10b | 640                         | 52.5                              | -                                    | 5.74                                      | 19.1                     | 92.0                    |
-| YOLOv10l | 640                         | 53.2                              | -                                    | 7.28                                      | 24.4                     | 120.3                   |
-| YOLOv10x | 640                         | **54.4**                          | -                                    | 10.70                                     | 29.5                     | 160.4                   |
-|          |                             |                                   |                                      |                                           |                          |                         |
-| YOLOv7l  | 640                         | 51.4                              | -                                    | 6.84                                      | 36.9                     | 104.7                   |
-| YOLOv7x  | 640                         | 53.1                              | -                                    | 11.57                                     | 71.3                     | 189.9                   |
+| Model    | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| -------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
+| YOLOv10n | 640                         | 38.5                              | **9.08**                                     | **0.433**                                           | **2.3**                  | **6.7**                 |
+| YOLOv10s | 640                         | 46.3                              | 17.32                                        | 0.575                                               | 7.2                      | 21.6                    |
+| YOLOv10m | 640                         | 51.1                              | 41.81                                        | 0.952                                               | 15.4                     | 59.1                    |
+| YOLOv10b | 640                         | 52.5                              | 64.40                                        | 1.089                                               | 19.1                     | 92.0                    |
+| YOLOv10l | 640                         | 53.2                              | 83.23                                        | 1.303                                               | 24.4                     | 120.3                   |
+| YOLOv10x | 640                         | **54.4**                          | 119.55                                       | 1.705                                               | 29.5                     | 160.4                   |
+|          |                             |                                   |                                              |                                                     |                          |                         |
+| YOLOv7l  | 640                         | 51.4                              | 69.16                                        | 1.074                                               | 36.9                     | 104.7                   |
+| YOLOv7x  | 640                         | 53.1                              | 125.26                                       | 1.610                                               | 71.3                     | 189.9                   |
 
-As seen above, YOLOv10x delivers higher mAP than YOLOv7x (54.4% vs 53.1%) while using less than half the parameters (29.5M vs 71.3M). The lightweight YOLOv10 Nano and Small models also offer fast [TensorRT deployment](https://docs.ultralytics.com/integrations/tensorrt) speeds (1.84 ms and 2.49 ms on a T4), making them attractive for edge deployment.
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLOv10 uses its NMS-free head.
+
+YOLOv7x reaches 53.1 mAP at 1.610 ms per image on the RTX PRO 6000. YOLOv10x reaches 54.4 mAP at 1.705 ms per image.
 
 ## The Ultralytics Ecosystem Advantage
 
@@ -121,7 +123,7 @@ Choosing between YOLOv10 and YOLOv7 depends on your specific project requirement
 For most new projects, [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26n runs up to 43% faster on CPU than YOLO11n.
+- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL improve accuracy on tiny objects.
 
 ## The New Standard: Introducing YOLO26
@@ -133,7 +135,7 @@ While YOLOv10 was a major step forward in 2024, the field moves quickly. For new
 YOLO26 brings several improvements designed for modern deployment environments:
 
 - **End-to-End NMS-Free Design:** Building on the foundation laid by YOLOv10, YOLO26's optional one-to-one head (`nms=False`) skips NMS post-processing for simpler deployment pipelines and consistent inference speed.
-- **Up to 43% Faster CPU Inference:** YOLO26n runs up to 43% faster than YOLO11n on CPU, which suits edge computing and devices without dedicated GPUs and can lower hardware costs.
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **DFL Removal:** Removing Distribution Focal Loss (DFL) simplifies export logic and improves compatibility with low-power edge devices.
 - **MuSGD Optimizer:** Inspired by Moonshot AI's Kimi K2, this hybrid of SGD and Muon brings [Large Language Model (LLM)](https://www.ultralytics.com/glossary/large-language-model-llm) training techniques into computer vision for more stable training and faster convergence.
 - **ProgLoss + STAL:** A progressive loss and a small-target-aware label assignment strategy improve small-object recognition, a historically challenging area that is critical for drones, robotics, and [smart city monitoring](https://www.ultralytics.com/blog/computer-vision-ai-in-smart-cities).

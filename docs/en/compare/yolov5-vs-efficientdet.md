@@ -61,26 +61,28 @@ EfficientDet's core proposition lies in its systematic approach to scaling and f
 
 When comparing these models, evaluating their performance on standard benchmarks like the [COCO dataset](https://docs.ultralytics.com/datasets/detect/coco) is crucial. The table below highlights the trade-offs between size, computational demand (FLOPs), and inference speed.
 
-| Model           | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| --------------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| YOLOv5n         | 640                         | 28.0                              | -                                    | **1.12**                                  | **1.9**                  | 4.5                     |
-| YOLOv5s         | 640                         | 37.4                              | -                                    | 1.92                                      | 7.2                      | 16.5                    |
-| YOLOv5m         | 640                         | 45.4                              | -                                    | 4.03                                      | 21.2                     | 49.0                    |
-| YOLOv5l         | 640                         | 49.0                              | -                                    | 6.61                                      | 46.5                     | 109.1                   |
-| YOLOv5x         | 640                         | 50.7                              | -                                    | 11.89                                     | 86.7                     | 205.7                   |
-|                 |                             |                                   |                                      |                                           |                          |                         |
-| EfficientDet-d0 | 512                         | 34.6                              | -                                    | 3.92                                      | 3.9                      | **2.54**                |
-| EfficientDet-d1 | 640                         | 40.5                              | -                                    | 7.31                                      | 6.6                      | 6.1                     |
-| EfficientDet-d2 | 768                         | 43.0                              | -                                    | 10.92                                     | 8.1                      | 11.0                    |
-| EfficientDet-d3 | 896                         | 47.5                              | -                                    | 19.59                                     | 12.0                     | 24.9                    |
-| EfficientDet-d4 | 1024                        | 49.7                              | -                                    | 33.55                                     | 20.7                     | 55.2                    |
-| EfficientDet-d5 | 1280                        | 51.5                              | -                                    | 67.86                                     | 33.7                     | 130.0                   |
-| EfficientDet-d6 | 1280                        | 52.6                              | -                                    | 89.29                                     | 51.9                     | 226.0                   |
-| EfficientDet-d7 | 1536                        | **53.7**                          | -                                    | 128.07                                    | 51.9                     | 325.0                   |
+| Model           | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| --------------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
+| YOLOv5n         | 640                         | 28.0                              | **4.53**                                     | **0.266**                                           | **1.9**                  | 4.5                     |
+| YOLOv5s         | 640                         | 37.4                              | 11.02                                        | 0.367                                               | 7.2                      | 16.5                    |
+| YOLOv5m         | 640                         | 45.4                              | 30.16                                        | 0.674                                               | 21.2                     | 49.0                    |
+| YOLOv5l         | 640                         | 49.0                              | 63.42                                        | 1.104                                               | 46.5                     | 109.1                   |
+| YOLOv5x         | 640                         | 50.7                              | 123.80                                       | 1.688                                               | 86.7                     | 205.7                   |
+|                 |                             |                                   |                                              |                                                     |                          |                         |
+| EfficientDet-d0 | 512                         | 34.6                              | 10.12                                        | 0.798                                               | 3.9                      | **2.54**                |
+| EfficientDet-d1 | 640                         | 40.5                              | 21.12                                        | 1.199                                               | 6.6                      | 6.1                     |
+| EfficientDet-d2 | 768                         | 43.0                              | 37.26                                        | 1.572                                               | 8.1                      | 11.0                    |
+| EfficientDet-d3 | 896                         | 47.5                              | 100.29                                       | 2.527                                               | 12.0                     | 24.9                    |
+| EfficientDet-d4 | 1024                        | 49.7                              | 206.78                                       | 3.882                                               | 20.7                     | 55.2                    |
+| EfficientDet-d5 | 1280                        | 51.5                              | 575.62                                       | 7.503                                               | 33.7                     | 130.0                   |
+| EfficientDet-d6 | 1280                        | 52.6                              | 912.38                                       | 11.694                                              | 51.9                     | 226.0                   |
+| EfficientDet-d7 | 1536                        | **53.7**                          | 1400.23                                      | 15.770                                              | 51.9                     | 325.0                   |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 ### Balanced Analysis
 
-**YOLOv5** stands out for deployment flexibility and hardware acceleration compatibility. Its T4 TensorRT speeds are much faster than EfficientDet's at similar accuracy; for example, YOLOv5m reaches 45.4 mAP in 4.03 ms, versus 43.0 mAP in 10.92 ms for EfficientDet-d2. This makes YOLOv5 well suited for high-throughput video analytics and [real-time inference](https://www.ultralytics.com/glossary/real-time-inference) pipelines. Furthermore, the Ultralytics ecosystem makes exporting to formats like [ONNX](https://docs.ultralytics.com/integrations/onnx), [CoreML](https://docs.ultralytics.com/integrations/coreml), and [TensorRT](https://docs.ultralytics.com/integrations/tensorrt) a one-line command.
+YOLOv5m reaches 45.4 mAP at 0.674 ms per image on the RTX PRO 6000. EfficientDet-d2 reaches 43.0 mAP at 1.572 ms per image.
 
 **EfficientDet** offers excellent parameter efficiency. For a given parameter count, it often extracts a high [mean Average Precision (mAP)](https://docs.ultralytics.com/guides/yolo-performance-metrics). However, its parameter efficiency does not always translate to faster wall-clock inference times on GPUs due to the complex routing of the BiFPN layer, which can be memory-bandwidth bound rather than compute-bound.
 
@@ -104,7 +106,7 @@ While YOLOv5 remains a reliable workhorse, the computer vision landscape has adv
 Building upon the legacy of its predecessors (like [YOLOv8](https://platform.ultralytics.com/ultralytics/yolov8) and [YOLO11](https://platform.ultralytics.com/ultralytics/yolo11)), YOLO26 introduces several innovations:
 
 - **End-to-End NMS-Free Design:** YOLO26's optional one-to-one head (`nms=False`) removes the need for Non-Maximum Suppression post-processing. This reduces latency variance and simplifies deployment architecture.
-- **Up to 43% Faster CPU Inference:** YOLO26n runs up to 43% faster than YOLO11n on CPU, which benefits low-power [edge AI](https://www.ultralytics.com/glossary/edge-ai) devices and standard CPUs without dedicated GPUs.
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **MuSGD Optimizer:** Inspired by Large Language Model (LLM) training techniques, this hybrid of SGD and Muon provides stable training and fast convergence.
 - **Advanced Training Strategies:** The integration of ProgLoss and STAL improves the recognition of small targets, which is vital for high-altitude drone imagery and [robotics](https://www.ultralytics.com/solutions/computer-vision-in-robotics).
 - **DFL Removal:** By removing Distribution Focal Loss, the model export process is streamlined, improving compatibility across diverse hardware accelerators.

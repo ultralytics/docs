@@ -1,7 +1,7 @@
 ---
 title: RTDETRv2 vs YOLOX Comparison
 comments: true
-description: Compare RTDETRv2 and YOLOX for real-time object detection, covering transformer vs anchor-free CNN design, COCO mAP, T4 TensorRT speed, and model size.
+description: Compare RTDETRv2 and YOLOX for real-time object detection, covering transformer vs anchor-free CNN design, COCO mAP, RTX PRO 6000 TensorRT speed, and model size.
 keywords: RTDETRv2, YOLOX, object detection, model comparison, Vision Transformers, real-time detection, YOLO models, Ultralytics computer vision
 ---
 
@@ -55,21 +55,23 @@ Its anchor-free design makes YOLOX adaptable to various computer vision tasks an
 
 The table below compares speed, accuracy (mAP), and parameter efficiency across model sizes on the [COCO dataset](https://docs.ultralytics.com/datasets/detect/coco).
 
-| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| RTDETRv2-s | 640                         | 48.1                              | -                                    | 5.03                                      | 20                       | 60                      |
-| RTDETRv2-m | 640                         | 51.9                              | -                                    | 7.51                                      | 36                       | 100                     |
-| RTDETRv2-l | 640                         | 53.4                              | -                                    | 9.76                                      | 42                       | 136                     |
-| RTDETRv2-x | 640                         | **54.3**                          | -                                    | 15.03                                     | 76                       | 259                     |
-|            |                             |                                   |                                      |                                           |                          |                         |
-| YOLOXnano  | 416                         | 25.8                              | -                                    | -                                         | **0.91**                 | **1.08**                |
-| YOLOXtiny  | 416                         | 32.8                              | -                                    | -                                         | 5.06                     | 6.45                    |
-| YOLOXs     | 640                         | 40.5                              | -                                    | **2.56**                                  | 9.0                      | 26.8                    |
-| YOLOXm     | 640                         | 46.9                              | -                                    | 5.43                                      | 25.3                     | 73.8                    |
-| YOLOXl     | 640                         | 49.7                              | -                                    | 9.04                                      | 54.2                     | 155.6                   |
-| YOLOXx     | 640                         | 51.1                              | -                                    | 16.1                                      | 99.1                     | 281.9                   |
+| Model      | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
+| RTDETRv2-s | 640                         | 48.1                              | 45.25                                        | 0.770                                               | 20                       | 60                      |
+| RTDETRv2-m | 640                         | 51.9                              | 69.75                                        | 1.065                                               | 36                       | 100                     |
+| RTDETRv2-l | 640                         | 53.4                              | 97.84                                        | 1.416                                               | 42                       | 136                     |
+| RTDETRv2-x | 640                         | **54.3**                          | 156.33                                       | 1.999                                               | 76                       | 259                     |
+|            |                             |                                   |                                              |                                                     |                          |                         |
+| YOLOXnano  | 416                         | 25.8                              | **1.77**                                     | **0.292**                                           | **0.91**                 | **1.08**                |
+| YOLOXtiny  | 416                         | 32.8                              | 5.16                                         | 0.346                                               | 5.06                     | 6.45                    |
+| YOLOXs     | 640                         | 40.5                              | 17.46                                        | 0.515                                               | 9.0                      | 26.8                    |
+| YOLOXm     | 640                         | 46.9                              | 43.78                                        | 0.848                                               | 25.3                     | 73.8                    |
+| YOLOXl     | 640                         | 49.7                              | 87.49                                        | 1.407                                               | 54.2                     | 155.6                   |
+| YOLOXx     | 640                         | 51.1                              | 164.15                                       | 2.074                                               | 99.1                     | 281.9                   |
 
-RTDETRv2 is more accurate at every comparable size. RTDETRv2-x reaches 54.3 mAP versus 51.1 for YOLOXx, and it is also faster on a T4 GPU (15.03 ms vs 16.1 ms) with fewer parameters (76M vs 99.1M). YOLOX's advantage is at the small end: YOLOXs runs in 2.56 ms with 9.0M parameters (40.5 mAP), and YOLOX-Nano and YOLOX-Tiny offer sub-6M-parameter options that RTDETRv2 lacks.
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
+
+RTDETRv2-x reaches 54.3 mAP at 1.999 ms per image on the RTX PRO 6000. YOLOXx reaches 51.1 mAP at 2.074 ms per image.
 
 ## The Ultralytics Advantage: Enter YOLO26
 
@@ -79,7 +81,7 @@ Many projects need a single model that combines high accuracy, fast inference, a
 
 - **End-to-End NMS-Free Design:** Building on the NMS-free training that [YOLOv10](https://docs.ultralytics.com/models/yolov10) introduced to YOLO models, YOLO26 offers an optional NMS-free head (`nms=False`). It provides the end-to-end inference of RTDETRv2 without the high memory requirements of transformers.
 - **MuSGD Optimizer:** Inspired by large language model (LLM) training, the hybrid MuSGD optimizer (combining SGD and Muon) stabilizes training and speeds up convergence.
-- **Up to 43% Faster CPU Inference:** Removing the Distribution Focal Loss (DFL) module simplifies the head for edge computing and low-power devices, making YOLO26n up to 43% faster on CPU (ONNX) than [YOLO11n](https://platform.ultralytics.com/ultralytics/yolo11/yolo11n).
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **ProgLoss + STAL:** Progressive Loss and Small-Target-Aware Label Assignment (STAL) improve small-object recognition, a common pain point in aerial imagery and [robotics applications](https://www.ultralytics.com/solutions/computer-vision-in-robotics).
 
 ### Versatility and Ecosystem
@@ -123,7 +125,7 @@ For older mobile phones or heavily constrained embedded hardware where minimal F
 
 ### The Modern Standard: AIoT and Robotics
 
-For most modern use cases, including [smart city infrastructure](https://www.ultralytics.com/blog/computer-vision-ai-in-smart-cities), [retail analytics](https://www.ultralytics.com/solutions/computer-vision-in-retail), and autonomous navigation, **Ultralytics YOLO26** is the recommended choice. YOLO26n's up to 43% faster CPU inference versus YOLO11n suits edge computing, and its optional NMS-free head delivers low, consistent latency. Together with the Ultralytics documentation and active community, it helps teams move from dataset annotation to deployment quickly.
+For most modern use cases, including [smart city infrastructure](https://www.ultralytics.com/blog/computer-vision-ai-in-smart-cities), [retail analytics](https://www.ultralytics.com/solutions/computer-vision-in-retail), and autonomous navigation, **Ultralytics YOLO26** is the recommended choice. Use the CPU column to compare inference time at the listed input resolution. Together with the Ultralytics documentation and active community, it helps teams move from dataset annotation to deployment quickly.
 
 !!! tip "Streamline Your Workflow"
 

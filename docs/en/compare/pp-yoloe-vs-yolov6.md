@@ -1,7 +1,7 @@
 ---
 title: PP-YOLOE+ vs YOLOv6-3.0 Comparison
 comments: true
-description: "PP-YOLOE+ vs YOLOv6-3.0: compare CSPRepResNet and the ET-head with EfficientRep, BiC, and anchor-aided training on COCO mAP, T4 latency, and model size."
+description: "PP-YOLOE+ vs YOLOv6-3.0: compare CSPRepResNet and the ET-head with EfficientRep, BiC, and anchor-aided training on COCO mAP, RTX PRO 6000 latency, and model size."
 keywords: PP-YOLOE+, YOLOv6-3.0, object detection, model comparison, machine learning, computer vision, YOLO, PaddlePaddle, Meituan, anchor-free models
 ---
 
@@ -55,18 +55,20 @@ However, because YOLOv6-3.0 is highly optimized for server-grade GPUs, its laten
 
 The following table highlights key performance metrics, directly comparing the different scale variants of both architectures.
 
-| Model       | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ----------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| PP-YOLOE+t  | 640                         | 39.9                              | -                                    | 2.84                                      | 4.85                     | 19.15                   |
-| PP-YOLOE+s  | 640                         | 43.7                              | -                                    | 2.62                                      | 7.93                     | 17.36                   |
-| PP-YOLOE+m  | 640                         | 49.8                              | -                                    | 5.56                                      | 23.43                    | 49.91                   |
-| PP-YOLOE+l  | 640                         | 52.9                              | -                                    | 8.36                                      | 52.2                     | 110.07                  |
-| PP-YOLOE+x  | 640                         | **54.7**                          | -                                    | 14.3                                      | 98.42                    | 206.59                  |
-|             |                             |                                   |                                      |                                           |                          |                         |
-| YOLOv6-3.0n | 640                         | 37.5                              | -                                    | **1.17**                                  | **4.7**                  | **11.4**                |
-| YOLOv6-3.0s | 640                         | 45.0                              | -                                    | 2.66                                      | 18.5                     | 45.3                    |
-| YOLOv6-3.0m | 640                         | 50.0                              | -                                    | 5.28                                      | 34.9                     | 85.8                    |
-| YOLOv6-3.0l | 640                         | 52.8                              | -                                    | 8.95                                      | 59.6                     | 150.7                   |
+| Model       | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ----------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
+| PP-YOLOE+t  | 640                         | 39.9                              | 20.03                                        | 0.584                                               | 4.85                     | 19.15                   |
+| PP-YOLOE+s  | 640                         | 43.7                              | 17.00                                        | 0.537                                               | 7.93                     | 17.36                   |
+| PP-YOLOE+m  | 640                         | 49.8                              | 40.97                                        | 1.021                                               | 23.43                    | 49.91                   |
+| PP-YOLOE+l  | 640                         | 52.9                              | 68.45                                        | 1.470                                               | 52.2                     | 110.07                  |
+| PP-YOLOE+x  | 640                         | **54.7**                          | 132.92                                       | 2.183                                               | 98.42                    | 206.59                  |
+|             |                             |                                   |                                              |                                                     |                          |                         |
+| YOLOv6-3.0n | 640                         | 37.5                              | **6.94**                                     | **0.285**                                           | **4.7**                  | **11.4**                |
+| YOLOv6-3.0s | 640                         | 45.0                              | 24.38                                        | 0.466                                               | 18.5                     | 45.3                    |
+| YOLOv6-3.0m | 640                         | 50.0                              | 50.50                                        | 0.844                                               | 34.9                     | 85.8                    |
+| YOLOv6-3.0l | 640                         | 52.8                              | 88.72                                        | 1.565                                               | 59.6                     | 150.7                   |
+
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded.
 
 ## Use Cases and Recommendations
 
@@ -89,7 +91,7 @@ Choosing between PP-YOLOE+ and YOLOv6 depends on your specific project requireme
 For most new projects, [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offers the best combination of performance and developer experience:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26n's up to 43% faster CPU inference than YOLO11n provides a clear advantage.
+- **CPU-only deployment** — Benchmark the exported ONNX model on your target processor with the thread count you plan to use.
 - **Small Object Detection:** Challenging scenarios like [aerial drone imagery](https://docs.ultralytics.com/datasets/detect/visdrone) or IoT sensor analysis where ProgLoss and STAL significantly boost accuracy on tiny objects.
 
 ## The Ultralytics Advantage: Advancing Beyond Legacy Models
@@ -103,7 +105,7 @@ Ultralytics models natively support a wide array of vision tasks beyond standard
 For organizations looking to deploy the latest vision models, Ultralytics YOLO26 (released in January 2026) significantly outperforms older generations with several important innovations:
 
 - **End-to-End NMS-Free Design:** Building on concepts from [YOLOv10](https://docs.ultralytics.com/models/yolov10), YOLO26's optional one-to-one head (`nms=False`) completely eliminates [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms) post-processing. This [native end-to-end approach](https://docs.ultralytics.com/guides/end2end-detection) provides predictable, low-latency inference, crucial for real-time safety systems.
-- **Up to 43% Faster CPU Inference:** With Distribution Focal Loss (DFL) removed from the architecture, YOLO26 is optimized for edge computing and environments lacking dedicated GPU acceleration; YOLO26n runs up to 43% faster on CPU than YOLO11n.
+- **CPU inference** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **MuSGD Optimizer:** Integrating LLM training stability into vision models, this hybrid optimizer (inspired by Moonshot AI) enables rapid convergence and highly stable [custom training](https://docs.ultralytics.com/guides/custom-trainer) sessions.
 - **ProgLoss + STAL:** These [training techniques](https://www.ultralytics.com/blog/how-ultralytics-yolo26-trains-smarter-with-progloss-stal-and-musgd) deliver notable improvements in small-object recognition, vital for applications like aerial drone imagery and crowded scene analysis.
 

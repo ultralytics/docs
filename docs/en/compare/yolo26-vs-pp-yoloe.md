@@ -1,7 +1,7 @@
 ---
 title: YOLO26 vs PP-YOLOE+ Comparison
 comments: true
-description: Compare Ultralytics YOLO26 and Baidu PP-YOLOE+ for object detection — COCO mAP, T4 TensorRT latency, model size, NMS-free inference, and deployment options.
+description: Compare Ultralytics YOLO26 and Baidu PP-YOLOE+ for object detection — COCO mAP, RTX PRO 6000 TensorRT latency, model size, NMS-free inference, and deployment options.
 keywords: YOLO26, PP-YOLOE+, Ultralytics, object detection, model comparison, benchmark, mAP, inference speed, CPU inference, GPU inference, edge AI, NMS-free, anchor-free, PaddlePaddle, TensorRT, deployment, pose estimation, segmentation, real-time detection
 ---
 
@@ -57,23 +57,25 @@ PP-YOLOE+ uses an anchor-free design focused on high accuracy on standard server
 
 ## Performance and Metrics Comparison
 
-PP-YOLOE+ offers competitive accuracy, but YOLO26 reaches higher [mAP](https://www.ultralytics.com/glossary/mean-average-precision-map) with lower T4 TensorRT latency at every size in the table below, for example 57.5 vs 54.7 mAP and 11.8 vs 14.3 ms for the x models.
+YOLO26m reaches 53.1 mAP at 0.924 ms per image on the RTX PRO 6000. PP-YOLOE+l reaches 52.9 mAP at 1.470 ms per image.
 
-| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Speed<br><sup>CPU ONNX<br>(ms)</sup> | Speed<br><sup>T4 TensorRT10<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
-| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | ------------------------------------ | ----------------------------------------- | ------------------------ | ----------------------- |
-| [YOLO26n](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n) | 640                         | **40.9**                          | 38.9                                 | **1.7**                                   | **2.4**                  | **5.5**                 |
-| [YOLO26s](https://platform.ultralytics.com/ultralytics/yolo26/yolo26s) | 640                         | **48.6**                          | 87.2                                 | **2.5**                                   | 9.5                      | 20.9                    |
-| [YOLO26m](https://platform.ultralytics.com/ultralytics/yolo26/yolo26m) | 640                         | **53.1**                          | 220.0                                | **4.7**                                   | **20.4**                 | 68.4                    |
-| [YOLO26l](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l) | 640                         | **55.0**                          | 286.2                                | **6.2**                                   | **24.8**                 | **86.8**                |
-| [YOLO26x](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x) | 640                         | **57.5**                          | 525.8                                | **11.8**                                  | **55.7**                 | **194.4**               |
-|                                                                        |                             |                                   |                                      |                                           |                          |                         |
-| PP-YOLOE+t                                                             | 640                         | 39.9                              | -                                    | 2.84                                      | 4.85                     | 19.15                   |
-| PP-YOLOE+s                                                             | 640                         | 43.7                              | -                                    | 2.62                                      | **7.93**                 | **17.36**               |
-| PP-YOLOE+m                                                             | 640                         | 49.8                              | -                                    | 5.56                                      | 23.43                    | **49.91**               |
-| PP-YOLOE+l                                                             | 640                         | 52.9                              | -                                    | 8.36                                      | 52.2                     | 110.07                  |
-| PP-YOLOE+x                                                             | 640                         | 54.7                              | -                                    | 14.3                                      | 98.42                    | 206.59                  |
+| Model                                                                  | size<br><sup>(pixels)</sup> | mAP<sup>val</sup><sub>50-95</sub> | Latency<br><sup>EPYC 9655 ONNX<br>(ms)</sup> | Latency<br><sup>RTX PRO 6000 TensorRT<br>(ms)</sup> | params<br><sup>(M)</sup> | FLOPs<br><sup>(B)</sup> |
+| ---------------------------------------------------------------------- | --------------------------- | --------------------------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------ | ----------------------- |
+| [YOLO26n](https://platform.ultralytics.com/ultralytics/yolo26/yolo26n) | 640                         | **40.9**                          | 5.49                                         | 0.447                                               | **2.4**                  | **5.5**                 |
+| [YOLO26s](https://platform.ultralytics.com/ultralytics/yolo26/yolo26s) | 640                         | **48.6**                          | **15.83**                                    | 0.592                                               | 9.5                      | 20.9                    |
+| [YOLO26m](https://platform.ultralytics.com/ultralytics/yolo26/yolo26m) | 640                         | **53.1**                          | 47.82                                        | **0.924**                                           | **20.4**                 | 68.4                    |
+| [YOLO26l](https://platform.ultralytics.com/ultralytics/yolo26/yolo26l) | 640                         | **55.0**                          | **59.54**                                    | **1.251**                                           | **24.8**                 | **86.8**                |
+| [YOLO26x](https://platform.ultralytics.com/ultralytics/yolo26/yolo26x) | 640                         | **57.5**                          | **125.82**                                   | **1.859**                                           | **55.7**                 | **194.4**               |
+|                                                                        |                             |                                   |                                              |                                                     |                          |                         |
+| PP-YOLOE+t                                                             | 640                         | 39.9                              | 20.03                                        | 0.584                                               | 4.85                     | 19.15                   |
+| PP-YOLOE+s                                                             | 640                         | 43.7                              | 17.00                                        | **0.537**                                           | **7.93**                 | **17.36**               |
+| PP-YOLOE+m                                                             | 640                         | 49.8                              | **40.97**                                    | 1.021                                               | 23.43                    | **49.91**               |
+| PP-YOLOE+l                                                             | 640                         | 52.9                              | 68.45                                        | 1.470                                               | 52.2                     | 110.07                  |
+| PP-YOLOE+x                                                             | 640                         | 54.7                              | 132.92                                       | 2.183                                               | 98.42                    | 206.59                  |
 
-Edge optimizations and DFL removal make YOLO26n up to **43% faster on CPU** than YOLO11n. PP-YOLOE+ CPU ONNX speeds are not reported here, so benchmark both models on your target device, such as a Raspberry Pi or other edge compute unit.
+Latency measures batch-one inference at the listed input size. CPU tests use ONNX Runtime 1.32 FP32 on eight AMD EPYC 9655 cores. GPU tests use TensorRT 11.5 FP16 on an NVIDIA RTX PRO 6000. Preprocessing and external NMS are excluded. YOLO26 uses its default head.
+
+On the RTX PRO 6000, the fastest variants are YOLO26n (0.447 ms) and PP-YOLOE+s (0.537 ms).
 
 !!! tip "Memory Efficiency"
 
@@ -131,7 +133,7 @@ Choosing between YOLO26 and PP-YOLOE+ depends on your specific project requireme
 YOLO26 is a strong choice for:
 
 - **NMS-Free Edge Deployment:** Applications requiring consistent, low-latency inference without the complexity of Non-Maximum Suppression post-processing.
-- **CPU-Only Environments:** Devices without dedicated GPU acceleration, where YOLO26n's up to 43% faster CPU inference than YOLO11n provides a decisive advantage.
+- **CPU-only deployment** — YOLO26n takes 5.49 ms per image on eight AMD EPYC 9655 cores with ONNX Runtime, 37% less time than YOLO11n (8.66 ms).
 - **Small Object Detection:** Challenging scenarios like aerial drone imagery or IoT sensor analysis where ProgLoss and STAL improve accuracy on small objects.
 
 ### PP-YOLOE+ Use Cases
