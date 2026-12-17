@@ -9,7 +9,7 @@ keywords: YOLOv8, PP-YOLOE+, object detection, computer vision, model comparison
 
 In the rapidly evolving field of [computer vision](https://www.ultralytics.com/glossary/computer-vision-cv), selecting the right model for [object detection](https://www.ultralytics.com/glossary/object-detection) is critical for achieving a balance between inference speed and accuracy. Two prominent models that have significantly impacted the industry are [Ultralytics YOLOv8](https://platform.ultralytics.com/ultralytics/yolov8) and [PP-YOLOE+](https://github.com/PaddlePaddle/PaddleDetection/blob/release/2.8.1/configs/ppyoloe/README.md). This guide provides a technical comparison to help developers and machine learning engineers understand the nuances of their architectures, performance metrics, and ideal deployment scenarios.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv8", "PP-YOLOE+"]'></canvas>
+<benchmark-chart models="YOLOv8,PP-YOLOE+"></benchmark-chart>
 
 ## Ultralytics YOLOv8: The Versatile Ecosystem Standard
 

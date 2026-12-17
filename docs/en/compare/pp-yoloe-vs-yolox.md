@@ -9,7 +9,7 @@ keywords: PP-YOLOE+, YOLOX, object detection, anchor-free models, model comparis
 
 [Computer vision](https://www.ultralytics.com/glossary/computer-vision-cv) has been shaped by the rapid evolution of object detection models. Notable milestones include PP-YOLOE+ and YOLOX, two architectures that advanced real-time performance and accuracy. Understanding their architectural details, performance trade-offs, and best-fit deployment scenarios helps researchers and developers build better visual recognition systems.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["PP-YOLOE+", "YOLOX"]'></canvas>
+<benchmark-chart models="PP-YOLOE+,YOLOX"></benchmark-chart>
 
 ## Model Lineage and Details
 

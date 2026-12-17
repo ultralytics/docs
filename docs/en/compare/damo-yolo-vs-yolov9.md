@@ -11,7 +11,7 @@ Real-time object detection continues to evolve quickly. As engineering teams and
 
 This technical guide analyzes both models, comparing their architectural approaches, training methods, and real-world deployment capabilities. It also explains the role the broader software ecosystem plays in modern AI development, highlighting the advantages of integrated platforms like the [Ultralytics Platform](https://platform.ultralytics.com) and the newer generation of models like [YOLO26](https://platform.ultralytics.com/ultralytics/yolo26).
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["DAMO-YOLO", "YOLOv9"]'></canvas>
+<benchmark-chart models="DAMO-YOLO,YOLOv9"></benchmark-chart>
 
 ## Executive Summary: Choosing the Right Architecture
 

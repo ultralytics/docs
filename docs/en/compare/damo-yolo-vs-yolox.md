@@ -9,7 +9,7 @@ keywords: DAMO-YOLO, YOLOX, object detection, model comparison, YOLO, computer v
 
 Real-time [computer vision](https://www.ultralytics.com/glossary/computer-vision-cv) keeps evolving. Two notable milestones are **DAMO-YOLO** and **YOLOX**, each bringing its own innovations to high-speed, high-accuracy object detection. Both models have contributed significantly to the open-source community, and machine learning engineers benefit from understanding their architectural differences, training methods, and best-fit deployment scenarios.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["DAMO-YOLO", "YOLOX"]'></canvas>
+<benchmark-chart models="DAMO-YOLO,YOLOX"></benchmark-chart>
 
 This guide explores the technical details of both models and explains why modern alternatives like [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) offer better performance and ease of use for today's production environments.
 

@@ -9,7 +9,7 @@ keywords: YOLOv10, YOLO26, object detection, model comparison, YOLOv10 vs YOLO26
 
 Real-time object detection has shifted from complex, post-processing-heavy architectures to streamlined, end-to-end models. This technical comparison examines two milestones in that shift: YOLOv10, the academic model that brought NMS-free training to the YOLO family, and Ultralytics YOLO26, a production-focused multi-task model family. By examining their architectures, training methodologies, and real-world deployment capabilities, developers can make informed decisions when building their next vision AI application.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv10", "YOLO26"]'></canvas>
+<benchmark-chart models="YOLOv10,YOLO26"></benchmark-chart>
 
 ## YOLOv10: NMS-Free Real-Time Detection
 

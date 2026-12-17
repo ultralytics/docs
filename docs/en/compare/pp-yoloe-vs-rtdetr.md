@@ -9,7 +9,7 @@ keywords: PP-YOLOE+, RTDETRv2, object detection, model comparison, real-time det
 
 Computer vision has evolved quickly in recent years, particularly in real-time object detection. Choosing the right architecture for your deployment can mean the difference between a slow, memory-heavy application and an optimized, responsive system. This technical comparison covers two prominent models from Baidu: the CNN-based PP-YOLOE+ and the transformer-based RTDETRv2. It analyzes their architectures, performance metrics, and best use cases, and examines how they compare with [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26).
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["PP-YOLOE+", "RTDETRv2"]'></canvas>
+<benchmark-chart models="PP-YOLOE+,RTDETRv2"></benchmark-chart>
 
 ## PP-YOLOE+: Advancing the CNN Paradigm
 

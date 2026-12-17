@@ -11,7 +11,7 @@ Real-time object detection continues to evolve, driven by demands for higher acc
 
 While both models offer unique architectural innovations, developers looking for the best balance of performance and deployment simplicity often transition to modern ecosystems. For those starting new projects, [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26), with its optional end-to-end NMS-free head, is the recommended model, offering state-of-the-art accuracy with a more streamlined developer experience.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv6-3.0", "YOLOv9"]'></canvas>
+<benchmark-chart models="YOLOv6-3.0,YOLOv9"></benchmark-chart>
 
 ## YOLOv6-3.0: Industrial Throughput Optimization
 

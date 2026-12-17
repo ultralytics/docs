@@ -11,7 +11,7 @@ Computer vision continues to evolve rapidly, shaped by the competition between C
 
 By analyzing their architectural differences, performance metrics, and ideal deployment scenarios, developers can make informed decisions when integrating these vision AI models into their production pipelines.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv7", "RTDETRv2"]'></canvas>
+<benchmark-chart models="YOLOv7,RTDETRv2"></benchmark-chart>
 
 ## YOLOv7: The Bag-of-Freebies CNN Architecture
 

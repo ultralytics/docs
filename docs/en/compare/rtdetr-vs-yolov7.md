@@ -9,7 +9,7 @@ keywords: RTDETRv2, YOLOv7, object detection, model comparison, computer vision,
 
 [Computer vision](https://www.ultralytics.com/glossary/computer-vision-cv) has advanced quickly in recent years, driven by progress in both Convolutional Neural Networks (CNNs) and [Vision Transformers (ViTs)](https://www.ultralytics.com/glossary/vision-transformer-vit). Choosing an architecture for deployment requires understanding the trade-offs between speed, accuracy, and computational overhead. This guide compares the technical differences between two well-known architectures, RTDETRv2 and YOLOv7, and introduces the newer Ultralytics [YOLO26](https://platform.ultralytics.com/ultralytics/yolo26).
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["RTDETRv2", "YOLOv7"]'></canvas>
+<benchmark-chart models="RTDETRv2,YOLOv7"></benchmark-chart>
 
 ## RTDETRv2: The Transformer Approach to Real-Time Detection
 

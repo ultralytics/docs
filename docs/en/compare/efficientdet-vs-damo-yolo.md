@@ -11,7 +11,7 @@ When building scalable [computer vision](https://www.ultralytics.com/glossary/co
 
 While both models brought significant innovations to [object detection](https://www.ultralytics.com/glossary/object-detection), vision AI has since moved toward more integrated ecosystems. This analysis covers the core mechanics of these earlier networks and explains why modern solutions like the [Ultralytics Platform](https://docs.ultralytics.com/platform) and [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) are widely used in production environments.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["EfficientDet", "DAMO-YOLO"]'></canvas>
+<benchmark-chart models="EfficientDet,DAMO-YOLO"></benchmark-chart>
 
 ## EfficientDet: Scalable and Efficient Object Detection
 

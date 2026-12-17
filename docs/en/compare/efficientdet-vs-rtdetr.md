@@ -11,7 +11,7 @@ Choosing the optimal architecture for [computer vision](https://www.ultralytics.
 
 Understanding the trade-offs between earlier CNN efficiency and modern transformer capabilities helps developers make informed decisions. The guide also explains how [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) bridges the gap with fast, accurate, and easy-to-use models.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["EfficientDet", "RTDETRv2"]'></canvas>
+<benchmark-chart models="EfficientDet,RTDETRv2"></benchmark-chart>
 
 ## Understanding EfficientDet
 

@@ -9,7 +9,7 @@ keywords: YOLOX, YOLOv5, object detection, anchor-free model, real-time detectio
 
 Selecting the right object detection model is a critical decision for any computer vision project. This guide provides a technical comparison of two influential models: Megvii's YOLOX and [Ultralytics YOLOv5](https://platform.ultralytics.com/ultralytics/yolov5). By analyzing their architectures, performance metrics, and training ecosystems, it helps developers and researchers make an informed choice for their specific deployment environments.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOX", "YOLOv5"]'></canvas>
+<benchmark-chart models="YOLOX,YOLOv5"></benchmark-chart>
 
 ## Introduction to the Models
 

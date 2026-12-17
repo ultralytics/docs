@@ -9,7 +9,7 @@ keywords: YOLO26, PP-YOLOE+, Ultralytics, object detection, model comparison, be
 
 Real-time object detection models have evolved quickly, and engineers choosing one for deployment need to compare speed, accuracy, and tooling. This page compares [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) and PP-YOLOE+ across their architectures, training methodologies, performance metrics, and ideal real-world deployment scenarios.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLO26", "PP-YOLOE+"]'></canvas>
+<benchmark-chart models="YOLO26,PP-YOLOE+"></benchmark-chart>
 
 ## Model Origins and Metadata
 

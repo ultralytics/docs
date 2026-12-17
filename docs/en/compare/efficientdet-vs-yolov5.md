@@ -11,7 +11,7 @@ Selecting the right neural network architecture is a defining step in any [compu
 
 By comparing their architectural innovations, training methodologies, and deployment capabilities, developers can make informed decisions for their specific deployment environments, whether scaling across cloud servers or running on constrained edge devices.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["EfficientDet", "YOLOv5"]'></canvas>
+<benchmark-chart models="EfficientDet,YOLOv5"></benchmark-chart>
 
 ## EfficientDet: Scalable Architecture with BiFPN
 

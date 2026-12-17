@@ -9,7 +9,7 @@ keywords: YOLOv5, YOLOv6-3.0, object detection, model comparison, computer visio
 
 The landscape of computer vision is constantly evolving, with new architectures pushing the boundaries of speed and accuracy. When selecting a model for your next vision AI project, developers often find themselves comparing established, versatile frameworks with highly specialized industrial detectors. This comparison explores the technical differences between **Ultralytics YOLOv5** and **Meituan's YOLOv6-3.0**, helping you choose the best tool for your deployment needs.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv5", "YOLOv6-3.0"]'></canvas>
+<benchmark-chart models="YOLOv5,YOLOv6-3.0"></benchmark-chart>
 
 ## Introduction to the Models
 

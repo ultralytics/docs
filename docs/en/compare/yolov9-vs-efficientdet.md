@@ -11,7 +11,7 @@ The field of computer vision has seen rapid evolution in real-time [object detec
 
 This guide provides a technical analysis comparing these two architectures, examining their underlying mechanics, performance metrics, and ideal deployment scenarios to help you make an informed decision for your next AI project.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv9", "EfficientDet"]'></canvas>
+<benchmark-chart models="YOLOv9,EfficientDet"></benchmark-chart>
 
 ## Model Origins and Technical Specifications
 

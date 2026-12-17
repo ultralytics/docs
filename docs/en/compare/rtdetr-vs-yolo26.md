@@ -9,7 +9,7 @@ keywords: RTDETRv2, YOLO26, object detection, model comparison, deep learning, c
 
 Real-time object detection models are judged on speed, accuracy, and deployment efficiency. This page compares two current approaches: the transformer-based RTDETRv2 and [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26), a convolutional neural network (CNN) designed for edge deployment. It covers their architectures, performance metrics, and ideal use cases to help you choose the right model for your next [computer vision](https://www.ultralytics.com/glossary/computer-vision-cv) project.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["RTDETRv2", "YOLO26"]'></canvas>
+<benchmark-chart models="RTDETRv2,YOLO26"></benchmark-chart>
 
 ## RTDETRv2: Real-Time Detection Transformers
 

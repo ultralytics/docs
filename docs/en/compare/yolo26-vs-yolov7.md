@@ -9,7 +9,7 @@ keywords: YOLO26, YOLOv7, Ultralytics, object detection, NMS-free, end-to-end de
 
 Real-time object detection has seen many milestones, and [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) and [YOLOv7](https://github.com/WongKinYiu/yolov7) are two notable ones. YOLOv7 introduced the "bag-of-freebies" methodology that set new accuracy benchmarks in 2022, while YOLO26 adds edge-first optimizations, optional end-to-end inference, and stable training dynamics inspired by large language model (LLM) training.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLO26", "YOLOv7"]'></canvas>
+<benchmark-chart models="YOLO26,YOLOv7"></benchmark-chart>
 
 This page compares these two architectures, analyzing their performance metrics, structural differences, and ideal deployment scenarios to help [machine learning engineers](https://www.ultralytics.com/blog/becoming-a-computer-vision-engineer) make informed decisions for their next vision AI project.
 

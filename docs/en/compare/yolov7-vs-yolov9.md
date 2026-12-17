@@ -11,7 +11,7 @@ The landscape of real-time [object detection](https://www.ultralytics.com/glossa
 
 It covers their architectures, performance metrics, and ideal deployment scenarios to help you choose the right model for your application, and shows how [Ultralytics Platform](https://platform.ultralytics.com/explore) and the Python API make supported models like YOLOv9 easier to train, validate, and deploy.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv7", "YOLOv9"]'></canvas>
+<benchmark-chart models="YOLOv7,YOLOv9"></benchmark-chart>
 
 ## Model Lineage and Technical Specifications
 

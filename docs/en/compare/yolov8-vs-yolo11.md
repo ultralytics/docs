@@ -11,7 +11,7 @@ The rapid evolution of [computer vision](https://www.ultralytics.com/glossary/co
 
 Both models share the hallmark features of Ultralytics architectures: **ease of use**, a **well-maintained ecosystem**, and efficient training with low memory requirements. The sections below cover their architectural designs, performance benchmarks, and ideal deployment scenarios.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv8", "YOLO11"]'></canvas>
+<benchmark-chart models="YOLOv8,YOLO11"></benchmark-chart>
 
 ## Model Overviews
 

@@ -11,7 +11,7 @@ Developers choosing a computer vision model for object detection can pick from v
 
 It covers their architectures, performance metrics, and ideal deployment scenarios, explains what the [Ultralytics ecosystem](https://docs.ultralytics.com) offers developers, and introduces [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26), the recommended model for new projects.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["RTDETRv2", "YOLOv6-3.0"]'></canvas>
+<benchmark-chart models="RTDETRv2,YOLOv6-3.0"></benchmark-chart>
 
 ## RTDETRv2: The Vision Transformer Approach
 

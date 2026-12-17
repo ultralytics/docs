@@ -9,7 +9,7 @@ keywords: YOLOv7, YOLOv8, object detection, model comparison, computer vision, r
 
 The rapid evolution of computer vision has produced many capable tools for developers and researchers. When choosing an architecture for an [object detection](https://docs.ultralytics.com/tasks/detect) pipeline, comparing established models is essential. This guide examines the architectures, performance metrics, and ideal use cases of two influential models: YOLOv7 and Ultralytics YOLOv8.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv7", "YOLOv8"]'></canvas>
+<benchmark-chart models="YOLOv7,YOLOv8"></benchmark-chart>
 
 ## Introduction to the Architectures
 

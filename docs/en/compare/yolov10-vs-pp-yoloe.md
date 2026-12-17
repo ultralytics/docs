@@ -11,7 +11,7 @@ In [computer vision](https://www.ultralytics.com/glossary/computer-vision-cv), c
 
 This technical guide analyzes these two architectures, covering their [performance metrics](https://docs.ultralytics.com/guides/yolo-performance-metrics), structural differences, and ideal real-world applications. By understanding the differences, machine learning engineers and researchers can make informed decisions for their deployment pipelines.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv10", "PP-YOLOE+"]'></canvas>
+<benchmark-chart models="YOLOv10,PP-YOLOE+"></benchmark-chart>
 
 ## YOLOv10: NMS-Free Real-Time Detection
 

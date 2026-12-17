@@ -11,7 +11,7 @@ keywords: DAMO-YOLO, YOLOv7, object detection, model comparison, computer vision
 
 This technical comparison explores the distinct approaches of both models, examining their architectures, deployment potential, and performance metrics to help machine learning engineers choose the right tool for their specific [computer vision applications](https://www.ultralytics.com/blog/60-impactful-computer-vision-applications).
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["DAMO-YOLO", "YOLOv7"]'></canvas>
+<benchmark-chart models="DAMO-YOLO,YOLOv7"></benchmark-chart>
 
 ## Model Origins and Metadata
 

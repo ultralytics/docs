@@ -11,7 +11,7 @@ In [computer vision](https://www.ultralytics.com/glossary/computer-vision-cv), c
 
 This guide covers their core architectures, reviews performance benchmarks on [standard datasets like COCO](https://docs.ultralytics.com/datasets/detect/coco), and discusses how they integrate into modern machine learning pipelines, including the [Ultralytics ecosystem](https://www.ultralytics.com).
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["EfficientDet", "YOLOv10"]'></canvas>
+<benchmark-chart models="EfficientDet,YOLOv10"></benchmark-chart>
 
 ## EfficientDet: The Compound Scaling Pioneer
 

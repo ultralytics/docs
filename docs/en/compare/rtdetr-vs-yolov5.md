@@ -11,7 +11,7 @@ The evolution of [computer vision](https://www.ultralytics.com/glossary/computer
 
 This guide compares the two architectures, covering their performance metrics, training methodologies, memory requirements, and ideal deployment scenarios to help you choose the best [object detection](https://docs.ultralytics.com/tasks/detect) model for your specific use case.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["RTDETRv2", "YOLOv5"]'></canvas>
+<benchmark-chart models="RTDETRv2,YOLOv5"></benchmark-chart>
 
 ## RTDETRv2: The Transformer Approach to Real-Time Detection
 

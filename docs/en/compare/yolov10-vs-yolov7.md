@@ -9,7 +9,7 @@ keywords: YOLOv10, YOLOv7, object detection, model comparison, AI, deep learning
 
 The rapid progression of computer vision over the last few years has yielded increasingly efficient architectures for real-time applications. Comparing [YOLOv10](https://docs.ultralytics.com/models/yolov10) and [YOLOv7](https://docs.ultralytics.com/models/yolov7) highlights a crucial transition period in this evolution. While YOLOv7 introduced highly effective training strategies and architectural scaling, YOLOv10 simplified deployment by removing the longstanding reliance on [Non-Maximum Suppression (NMS)](https://www.ultralytics.com/glossary/non-maximum-suppression-nms).
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv10", "YOLOv7"]'></canvas>
+<benchmark-chart models="YOLOv10,YOLOv7"></benchmark-chart>
 
 Both models pushed the boundaries of [object detection](https://docs.ultralytics.com/tasks/detect) upon their respective releases, while the Ultralytics ecosystem and newer models like YOLO26 now offer simpler training and deployment workflows.
 

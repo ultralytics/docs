@@ -9,7 +9,7 @@ keywords: YOLO11, DAMO-YOLO, object detection, model comparison, Ultralytics, pe
 
 Choosing the right architecture is a critical step in any [computer vision](https://www.ultralytics.com/glossary/computer-vision-cv) project. This guide compares two object detection models, [Ultralytics YOLO11](https://platform.ultralytics.com/ultralytics/yolo11) and [DAMO-YOLO](https://github.com/tinyvision/DAMO-YOLO), covering their architectures, training workflows, and real-world applicability to help you select the best tool for your deployment needs.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLO11", "DAMO-YOLO"]'></canvas>
+<benchmark-chart models="YOLO11,DAMO-YOLO"></benchmark-chart>
 
 ## Model Overviews
 

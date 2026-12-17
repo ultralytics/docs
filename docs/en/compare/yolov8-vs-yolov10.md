@@ -9,7 +9,7 @@ keywords: YOLOv8 vs YOLOv10, YOLOv8 comparison, YOLOv10 performance, YOLO models
 
 Real-time [object detection](https://docs.ultralytics.com/tasks/detect) has evolved quickly. As developers and researchers look to integrate the most efficient and accurate computer vision models into their pipelines, comparing leading architectures becomes essential. This guide compares Ultralytics YOLOv8 and YOLOv10, examining their architectural differences, performance metrics, and ideal deployment scenarios to help you make an informed decision for your next AI project.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv8", "YOLOv10"]'></canvas>
+<benchmark-chart models="YOLOv8,YOLOv10"></benchmark-chart>
 
 ## Model Overview: YOLOv8
 

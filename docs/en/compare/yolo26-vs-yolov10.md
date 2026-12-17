@@ -9,7 +9,7 @@ keywords: YOLO26, YOLOv10, Ultralytics, object detection, NMS-free, end-to-end d
 
 Computer vision applications keep demanding faster, more accurate, and more efficient models. This guide compares two influential real-time [object detection](https://www.ultralytics.com/glossary/object-detection) architectures, **YOLO26** and **YOLOv10**, across their architectures, performance metrics, and deployment capabilities to help developers and researchers choose the right model for their vision applications.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLO26", "YOLOv10"]'></canvas>
+<benchmark-chart models="YOLO26,YOLOv10"></benchmark-chart>
 
 ## The Evolution of NMS-Free Architectures
 

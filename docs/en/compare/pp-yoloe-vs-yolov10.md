@@ -9,7 +9,7 @@ keywords: YOLOv10, PP-YOLOE+, object detection, model comparison, Ultralytics, Y
 
 Computer vision keeps evolving, with new models improving real-time object detection. This technical comparison examines **PP-YOLOE+** and **YOLOv10**, two capable architectures designed for different ecosystems. It also explains how the field is shifting toward unified, easy-to-use tools like the [Ultralytics Platform](https://platform.ultralytics.com) and the [YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) model.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["PP-YOLOE+", "YOLOv10"]'></canvas>
+<benchmark-chart models="PP-YOLOE+,YOLOv10"></benchmark-chart>
 
 ## Introduction to the Models
 

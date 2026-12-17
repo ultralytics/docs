@@ -44,7 +44,7 @@ YOLO11 is designed for production. While it excels at standard bounding box dete
 
 When comparing these models side-by-side, it is essential to look at how they perform across different scale variants on standard benchmarks like the [COCO dataset](https://docs.ultralytics.com/datasets/detect/coco).
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv10", "YOLO11"]'></canvas>
+<benchmark-chart models="YOLOv10,YOLO11"></benchmark-chart>
 
 YOLO11 edges out YOLOv10 in [mAP](https://www.ultralytics.com/glossary/mean-average-precision-map) at every matched size, by 0.2 to 1.0 points, with similar [TensorRT](https://docs.ultralytics.com/integrations/tensorrt) speeds: YOLO11 is clearly faster at the n and l scales, the s and m models are nearly tied, and YOLOv10x is faster than YOLO11x and uses about half the parameters.
 

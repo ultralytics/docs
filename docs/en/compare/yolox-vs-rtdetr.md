@@ -11,7 +11,7 @@ Choosing the optimal architecture for [computer vision applications](https://www
 
 While both models have made significant contributions to the field of [object detection](https://docs.ultralytics.com/tasks/detect), developers building production-ready applications often find that newer alternatives like [Ultralytics YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) provide better training efficiency, lower memory requirements, and a more mature deployment ecosystem.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOX", "RTDETRv2"]'></canvas>
+<benchmark-chart models="YOLOX,RTDETRv2"></benchmark-chart>
 
 ## YOLOX: Bridging the Gap Between Research and Industry
 

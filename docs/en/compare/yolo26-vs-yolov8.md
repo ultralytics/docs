@@ -11,7 +11,7 @@ Computer vision models aim for real-time performance without sacrificing accurac
 
 By comparing their architectures, performance metrics, and training methodologies, it shows where upgrading brings advantages for [object detection](https://docs.ultralytics.com/tasks/detect), segmentation, and beyond.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLO26", "YOLOv8"]'></canvas>
+<benchmark-chart models="YOLO26,YOLOv8"></benchmark-chart>
 
 ## Model Background and Metadata
 

@@ -11,7 +11,7 @@ Choosing the optimal architecture for [computer vision](https://www.ultralytics.
 
 While both models present significant milestones in artificial intelligence research, developers looking for the most versatile and efficient pipeline often turn to the [Ultralytics Platform](https://platform.ultralytics.com).
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv6-3.0", "RTDETRv2"]'></canvas>
+<benchmark-chart models="YOLOv6-3.0,RTDETRv2"></benchmark-chart>
 
 ## YOLOv6-3.0: Industrial Throughput
 

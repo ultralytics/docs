@@ -9,7 +9,7 @@ keywords: YOLOv8, YOLOv7, object detection, computer vision, model comparison, Y
 
 The field of computer vision is constantly evolving, with new architectures expanding what is possible in real-time object detection. This guide compares two influential models: **Ultralytics YOLOv8** and **YOLOv7**. Both models have significantly impacted the developer community and academic research, offering unique approaches to solving complex visual tasks.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv8", "YOLOv7"]'></canvas>
+<benchmark-chart models="YOLOv8,YOLOv7"></benchmark-chart>
 
 Understanding the structural and methodological differences between these two models is crucial for machine learning engineers looking to optimize their deployment pipelines. While YOLOv7 introduced a "bag-of-freebies" approach tailored for raw throughput, Ultralytics YOLOv8 focused on creating a holistic, easy-to-use ecosystem that balances high accuracy with low memory consumption and multi-task versatility.
 

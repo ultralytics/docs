@@ -11,7 +11,7 @@ New computer vision architectures keep improving what is possible on edge device
 
 This comparison covers the architectures, performance metrics, training methodologies, and ideal use cases of both models to help you choose the right one for your next application.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["RTDETRv2", "YOLO11"]'></canvas>
+<benchmark-chart models="RTDETRv2,YOLO11"></benchmark-chart>
 
 ## RTDETRv2: The Transformer-Based Challenger
 

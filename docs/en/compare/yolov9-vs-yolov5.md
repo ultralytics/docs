@@ -9,7 +9,7 @@ keywords: YOLOv9 vs YOLOv5, YOLO comparison, Ultralytics models, YOLO object det
 
 The field of computer vision has grown rapidly, with [object detection](https://www.ultralytics.com/glossary/object-detection) underpinning many industrial and research applications. Choosing the right architecture often requires a careful evaluation of [mean Average Precision (mAP)](https://www.ultralytics.com/glossary/mean-average-precision-map), inference speed, and memory overhead. This comparison explores two influential models: **YOLOv9**, known for its architectural advances in gradient information retention, and **[Ultralytics YOLOv5](https://platform.ultralytics.com/ultralytics/yolov5)**, a battle-tested, widely used model known for its ease of use and deployment versatility.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv9", "YOLOv5"]'></canvas>
+<benchmark-chart models="YOLOv9,YOLOv5"></benchmark-chart>
 
 ## Architectural Innovations and Technical Origins
 

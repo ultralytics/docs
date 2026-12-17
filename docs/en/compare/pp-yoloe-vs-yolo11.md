@@ -11,7 +11,7 @@ Computer vision keeps evolving, driven by the need for faster, more accurate, an
 
 By comparing their architectures, performance metrics, and best use cases, this guide helps you make an informed decision for your next machine learning deployment.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["PP-YOLOE+", "YOLO11"]'></canvas>
+<benchmark-chart models="PP-YOLOE+,YOLO11"></benchmark-chart>
 
 ## Model Origins and Technical Overviews
 

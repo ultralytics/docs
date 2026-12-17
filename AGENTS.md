@@ -42,7 +42,7 @@ uvx --from ultralytics-actions --with codespell ultralytics-actions-format # the
 
 ## Conventions
 
-- Compare pages share one shape: YAML frontmatter (`title`, `comments: true`, `description`, `keywords`; the `index.md` hub omits `title`), a `<canvas id="modelComparisonChart" ... active-models='[...]'>` whose chart the publisher renders, and benchmark tables where **bold** marks the better value. `{ .md-button }` model links go to platform.ultralytics.com only for YOLO26, YOLO11, YOLOv8 and YOLOv5 (the models with Platform pages) and to docs.ultralytics.com or GitHub otherwise.
+- Compare pages share one shape: YAML frontmatter (`title`, `comments: true`, `description`, `keywords`; the `index.md` hub omits `title`), a `<benchmark-chart models="YOLO27,YOLO26"></benchmark-chart>` whose chart the publisher renders (omit `models` on the hub), and benchmark tables where **bold** marks the better value. `{ .md-button }` model links go to platform.ultralytics.com only for YOLO26, YOLO11, YOLOv8 and YOLOv5 (the models with Platform pages) and to docs.ultralytics.com or GitHub otherwise.
 - Prettier formats Markdown under `docs/` with `--tab-width 4` (nested list items indent 4 spaces); Ultralytics Actions auto-commits formatting and license headers to PRs.
 - The bot-protected-domain `--exclude` regex and `--accept` codes are duplicated verbatim in the three lychee calls (one in `links.yml`, two in `links_local.yml`) and must stay in sync; the second `--exclude` in each workflow is workflow-specific.
 

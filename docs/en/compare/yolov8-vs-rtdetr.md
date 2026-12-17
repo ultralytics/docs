@@ -9,7 +9,7 @@ keywords: YOLOv8, RTDETRv2, object detection, model comparison, performance metr
 
 The landscape of computer vision is constantly evolving, with new architectures expanding what is possible in real-time object detection. Two prominent models that have garnered significant attention are Ultralytics YOLOv8 and Baidu's RTDETRv2. This guide provides a technical comparison of the two models, exploring their architectures, performance metrics, and ideal deployment scenarios.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv8", "RTDETRv2"]'></canvas>
+<benchmark-chart models="YOLOv8,RTDETRv2"></benchmark-chart>
 
 ## YOLOv8 Overview
 

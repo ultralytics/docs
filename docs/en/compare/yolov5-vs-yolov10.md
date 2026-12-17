@@ -9,7 +9,7 @@ keywords: YOLOv5, YOLOv10, object detection, Ultralytics, machine learning model
 
 The field of real-time computer vision has grown rapidly over the past few years, with various architectures pushing the boundaries of what is possible on modern hardware. When evaluating state-of-the-art architectures, the comparison between [YOLOv5](https://docs.ultralytics.com/models/yolov5) and [YOLOv10](https://docs.ultralytics.com/models/yolov10) highlights a significant evolutionary step in object detection. This technical comparison explores their architectural paradigms, performance trade-offs, and how developers can leverage these tools in production environments.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv5", "YOLOv10"]'></canvas>
+<benchmark-chart models="YOLOv5,YOLOv10"></benchmark-chart>
 
 ## Architectural Deep Dive
 

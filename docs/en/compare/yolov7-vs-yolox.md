@@ -9,7 +9,7 @@ keywords: YOLOv7, YOLOX, object detection, YOLO comparison, YOLO models, compute
 
 The evolution of computer vision has been marked by rapid advances in real-time [object detection](https://www.ultralytics.com/glossary/object-detection). Two important milestones are YOLOv7 and YOLOX. While both models improved speed and accuracy, they took different architectural approaches. This guide provides a technical comparison of the two models to help you choose the right architecture for your computer vision projects.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv7", "YOLOX"]'></canvas>
+<benchmark-chart models="YOLOv7,YOLOX"></benchmark-chart>
 
 ## Introduction to the Models
 

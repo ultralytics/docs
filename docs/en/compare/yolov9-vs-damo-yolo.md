@@ -11,7 +11,7 @@ The rapid evolution of computer vision has produced many architectures tailored 
 
 This guide provides a technical comparison of YOLOv9 and DAMO-YOLO, highlighting their architectural differences, training methodologies, and ideal deployment scenarios. It also covers how the [Ultralytics ecosystem](https://docs.ultralytics.com) simplifies the path from development to production, and why newer models like [YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) are now recommended for new projects.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv9", "DAMO-YOLO"]'></canvas>
+<benchmark-chart models="YOLOv9,DAMO-YOLO"></benchmark-chart>
 
 ## Architectural Deep Dive
 

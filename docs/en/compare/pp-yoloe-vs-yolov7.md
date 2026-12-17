@@ -9,7 +9,7 @@ keywords: PP-YOLOE+, YOLOv7, object detection, AI models, comparison, computer v
 
 When building computer vision pipelines, selecting the right object detection model is critical. Two significant architectures from 2022, PP-YOLOE+ and YOLOv7, introduced important advances in real-time object detection. This technical comparison examines their architectures, training methods, and real-world performance to help you make informed decisions for your applications.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["PP-YOLOE+", "YOLOv7"]'></canvas>
+<benchmark-chart models="PP-YOLOE+,YOLOv7"></benchmark-chart>
 
 ## Overview of the Models
 

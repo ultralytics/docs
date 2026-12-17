@@ -11,7 +11,7 @@ Selecting the optimal neural network for [object detection](https://docs.ultraly
 
 This guide covers their designs, training methodologies, and deployment characteristics, helping developers and ML engineers make data-driven decisions for [vision AI applications](https://www.ultralytics.com/blog/60-impactful-computer-vision-applications). It also examines how they perform on hardware ranging from embedded [edge AI devices](https://www.ultralytics.com/glossary/edge-ai) to powerful cloud GPUs.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv10", "EfficientDet"]'></canvas>
+<benchmark-chart models="YOLOv10,EfficientDet"></benchmark-chart>
 
 ## YOLOv10: NMS-Free Real-Time Detection
 

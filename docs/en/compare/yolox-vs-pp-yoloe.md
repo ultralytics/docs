@@ -9,7 +9,7 @@ keywords: YOLOX, PP-YOLOE, object detection, anchor-free models, AI comparison, 
 
 When designing a robust [computer vision](https://www.ultralytics.com/glossary/computer-vision-cv) pipeline, selecting the appropriate [object detection](https://www.ultralytics.com/glossary/object-detection) model is a critical decision. The landscape of real-time object detectors is highly competitive, with numerous architectures aiming for the best balance between inference speed and detection accuracy. This technical comparison evaluates two prominent models, YOLOX and PP-YOLOE+, examining their architectural designs, training methodologies, and performance metrics to help developers and researchers choose the right tool for their deployment environments.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOX", "PP-YOLOE+"]'></canvas>
+<benchmark-chart models="YOLOX,PP-YOLOE+"></benchmark-chart>
 
 ## Architectural Innovations and Design
 

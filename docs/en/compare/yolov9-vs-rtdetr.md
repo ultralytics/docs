@@ -11,7 +11,7 @@ The landscape of real-time [object detection](https://docs.ultralytics.com/tasks
 
 This guide compares the two models, analyzing their architectural innovations, [performance metrics](https://docs.ultralytics.com/guides/yolo-performance-metrics), and ideal deployment scenarios to help you choose the right model for your [computer vision](https://www.ultralytics.com/glossary/computer-vision-cv) pipeline.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv9", "RTDETRv2"]'></canvas>
+<benchmark-chart models="YOLOv9,RTDETRv2"></benchmark-chart>
 
 ## Executive Summary
 

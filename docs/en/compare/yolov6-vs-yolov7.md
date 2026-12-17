@@ -11,7 +11,7 @@ The evolution of real-time object detection has been marked by rapid advancement
 
 This technical comparison explores their architectures, performance metrics, and ideal use cases, while also highlighting how the [Ultralytics Platform](https://platform.ultralytics.com) and the latest [YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) model build on these concepts to provide a simpler developer experience.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv6-3.0", "YOLOv7"]'></canvas>
+<benchmark-chart models="YOLOv6-3.0,YOLOv7"></benchmark-chart>
 
 ## YOLOv6-3.0: Industrial Throughput Optimization
 

@@ -9,7 +9,7 @@ keywords: YOLOv8, YOLOX, object detection, model comparison, Ultralytics, comput
 
 The landscape of computer vision has been shaped by the continuous evolution of real-time object detection architectures. Two prominent milestones are [Ultralytics YOLOv8](https://docs.ultralytics.com/models/yolov8) and YOLOX. While both models use an anchor-free design to streamline bounding box predictions, they represent different eras and philosophies in deep learning research and deployment ecosystem development.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv8", "YOLOX"]'></canvas>
+<benchmark-chart models="YOLOv8,YOLOX"></benchmark-chart>
 
 This technical comparison explores their architectures, training methodologies, and real-world performance metrics to help developers and researchers choose the right model for their vision AI applications.
 

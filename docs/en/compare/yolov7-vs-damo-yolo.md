@@ -9,7 +9,7 @@ keywords: YOLOv7, DAMO-YOLO, object detection, YOLO comparison, AI models, deep 
 
 Real-time object detection keeps evolving as researchers and engineers look for the best balance between speed and accuracy. This technical comparison examines two notable architectures from 2022: **YOLOv7** and **DAMO-YOLO**. Both models introduced new concepts to the computer vision community, addressing different challenges in model training, architectural design, and deployment.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv7", "DAMO-YOLO"]'></canvas>
+<benchmark-chart models="YOLOv7,DAMO-YOLO"></benchmark-chart>
 
 ## Model Backgrounds and Technical Details
 

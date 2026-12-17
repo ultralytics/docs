@@ -9,7 +9,7 @@ keywords: YOLO26, YOLO11, Ultralytics, object detection, NMS-free, end-to-end de
 
 When building computer vision systems, selecting the right model means balancing accuracy, latency, and resource efficiency. This technical comparison covers the transition from [Ultralytics](https://www.ultralytics.com) **YOLO11** to the newer **YOLO26**, giving AI engineers and researchers the details needed to make informed architectural decisions.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLO26", "YOLO11"]'></canvas>
+<benchmark-chart models="YOLO26,YOLO11"></benchmark-chart>
 
 ## Model Lineage and Metadata
 

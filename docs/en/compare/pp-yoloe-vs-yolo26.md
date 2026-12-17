@@ -11,7 +11,7 @@ Real-time computer vision has grown rapidly, driven by the need for scalable, ef
 
 This guide compares these two models, highlighting their architectures, [performance metrics](https://docs.ultralytics.com/guides/yolo-performance-metrics), training methodologies, and ideal use cases to help you make an informed decision for your next AI project.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["PP-YOLOE+", "YOLO26"]'></canvas>
+<benchmark-chart models="PP-YOLOE+,YOLO26"></benchmark-chart>
 
 ## Technical Specifications and Authorship
 

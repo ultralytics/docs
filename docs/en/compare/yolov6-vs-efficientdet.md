@@ -11,7 +11,7 @@ Choosing the optimal architecture for [computer vision](https://www.ultralytics.
 
 Below is an interactive chart visualizing the performance differences between these models to help you understand their respective latency and accuracy profiles.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv6-3.0", "EfficientDet"]'></canvas>
+<benchmark-chart models="YOLOv6-3.0,EfficientDet"></benchmark-chart>
 
 ## YOLOv6-3.0: Industrial-Grade Throughput
 

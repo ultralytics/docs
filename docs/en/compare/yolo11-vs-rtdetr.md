@@ -9,7 +9,7 @@ keywords: RTDETRv2, YOLO11, object detection, Ultralytics, Vision Transformer, Y
 
 Real-time detection increasingly involves a choice between [convolutional neural networks (CNNs)](https://www.ultralytics.com/glossary/convolutional-neural-network-cnn) and [vision transformers (ViTs)](https://www.ultralytics.com/glossary/vision-transformer-vit). This technical comparison covers two leading [object detection](https://www.ultralytics.com/glossary/object-detection) architectures: **YOLO11**, a highly optimized CNN from Ultralytics, and **RTDETRv2**, an iteration of the Detection Transformer family from Baidu.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLO11", "RTDETRv2"]'></canvas>
+<benchmark-chart models="YOLO11,RTDETRv2"></benchmark-chart>
 
 This guide compares their architectures, performance metrics, and deployment scenarios to help machine learning engineers choose between them. Both models reach high accuracy, but [Ultralytics YOLO](https://www.ultralytics.com/yolo) models typically offer a better balance of speed, ecosystem support, and ease of use in production.
 

@@ -9,7 +9,7 @@ keywords: YOLOv10, DAMO-YOLO, object detection, YOLO comparison, computer vision
 
 When building modern [computer vision](https://www.ultralytics.com/glossary/computer-vision-cv) pipelines, selecting the right real-time object detection architecture is critical. This technical analysis covers the architectures, performance metrics, and ideal use cases for **YOLOv10** and **DAMO-YOLO**. Both models advanced real-time detection, but they take different architectural paths to get there.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv10", "DAMO-YOLO"]'></canvas>
+<benchmark-chart models="YOLOv10,DAMO-YOLO"></benchmark-chart>
 
 Whether your project requires deployment on constrained [edge AI](https://www.ultralytics.com/glossary/edge-ai) hardware or demands maximum accuracy on cloud GPUs, understanding the differences between these architectures will help you make an informed decision.
 

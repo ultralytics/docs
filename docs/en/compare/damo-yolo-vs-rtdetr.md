@@ -9,7 +9,7 @@ keywords: DAMO-YOLO, RTDETRv2, object detection, YOLO models, real-time detectio
 
 Computer vision research has produced many architectures designed to balance speed, accuracy, and computational efficiency. DAMO-YOLO and RTDETRv2 take distinct approaches to these challenges. While both target real-time inference, they differ fundamentally in their architectural philosophies.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["DAMO-YOLO", "RTDETRv2"]'></canvas>
+<benchmark-chart models="DAMO-YOLO,RTDETRv2"></benchmark-chart>
 
 This guide covers the technical specifications, architectural innovations, and practical use cases of both models, and explains how the [Ultralytics Platform](https://platform.ultralytics.com) and [YOLO26](https://platform.ultralytics.com/ultralytics/yolo26) simplify deployment.
 

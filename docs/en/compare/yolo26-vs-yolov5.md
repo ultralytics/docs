@@ -9,7 +9,7 @@ keywords: YOLO26, YOLOv5, object detection, real-time detection, Ultralytics, NM
 
 Choosing the right architecture is critical to the success of any computer vision project. This guide compares two major Ultralytics releases: the widely adopted [YOLOv5](https://platform.ultralytics.com/ultralytics/yolov5) and the current [YOLO26](https://platform.ultralytics.com/ultralytics/yolo26). Both have shaped real-time [object detection](https://www.ultralytics.com/glossary/object-detection), but their underlying designs reflect more than five years of progress in how neural networks process visual data.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLO26", "YOLOv5"]'></canvas>
+<benchmark-chart models="YOLO26,YOLOv5"></benchmark-chart>
 
 ## Model Overview
 

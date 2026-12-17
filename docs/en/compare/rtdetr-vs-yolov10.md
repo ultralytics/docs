@@ -11,7 +11,7 @@ The evolution of [computer vision](https://www.ultralytics.com/glossary/computer
 
 This guide compares the two models' architectures, performance metrics, and ideal use cases, and shows where the latest models in the [Ultralytics ecosystem](https://docs.ultralytics.com) fit for modern deployment.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["RTDETRv2", "YOLOv10"]'></canvas>
+<benchmark-chart models="RTDETRv2,YOLOv10"></benchmark-chart>
 
 ## RTDETRv2: Real-Time Detection Transformers
 

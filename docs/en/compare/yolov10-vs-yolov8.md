@@ -11,7 +11,7 @@ The evolution of real-time object detection has seen a rapid succession of new a
 
 Understanding the distinct advantages, architectures, and performance metrics of these models is crucial for developers and researchers aiming to deploy state-of-the-art vision AI solutions in real-world scenarios.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv10", "YOLOv8"]'></canvas>
+<benchmark-chart models="YOLOv10,YOLOv8"></benchmark-chart>
 
 ## Technical Specifications and Authorship
 

@@ -9,7 +9,7 @@ keywords: PP-YOLOE+, YOLOv5, object detection, model comparison, Ultralytics, AI
 
 When choosing a deep learning framework for computer vision, developers often compare different architectures to find the right balance of speed, accuracy, and ease of deployment. This comparison examines the technical differences between PP-YOLOE+ and YOLOv5 for object detection. By analyzing their architectures, performance metrics, and best-fit deployment scenarios, you can make an informed decision for your next project, whether it involves real-time robotics, edge deployment, or cloud-based video analytics.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["PP-YOLOE+", "YOLOv5"]'></canvas>
+<benchmark-chart models="PP-YOLOE+,YOLOv5"></benchmark-chart>
 
 ## Model Origins and Metadata
 

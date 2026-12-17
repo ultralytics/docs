@@ -11,7 +11,7 @@ The evolution of real-time computer vision models has been marked by significant
 
 This technical comparison explores the architectures, performance metrics, and ideal use cases for both models to help you choose the right tool for your next object detection project.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOX", "YOLOv10"]'></canvas>
+<benchmark-chart models="YOLOX,YOLOv10"></benchmark-chart>
 
 ## Model Origins and Metadata
 

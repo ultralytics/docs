@@ -11,7 +11,7 @@ In the rapidly evolving field of [object detection](https://www.ultralytics.com/
 
 Whether your deployment targets high-performance cloud servers or resource-constrained edge devices, understanding the architectural differences between these models will help you choose the right one.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLOv8", "EfficientDet"]'></canvas>
+<benchmark-chart models="YOLOv8,EfficientDet"></benchmark-chart>
 
 ## Architectural Overview
 

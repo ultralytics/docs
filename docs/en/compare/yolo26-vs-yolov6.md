@@ -9,7 +9,7 @@ keywords: YOLO26, YOLOv6-3.0, Ultralytics, YOLO comparison, NMS-free, CPU infere
 
 Choosing the right architecture for deployment often determines the success of a [machine learning](https://www.ultralytics.com/glossary/machine-learning-ml) project. This technical comparison covers the key differences between Ultralytics YOLO26 and the industry-focused YOLOv6-3.0, evaluating their architectures, training methodologies, and ideal deployment scenarios.
 
-<canvas id="modelComparisonChart" width="1024" height="400" active-models='["YOLO26", "YOLOv6-3.0"]'></canvas>
+<benchmark-chart models="YOLO26,YOLOv6-3.0"></benchmark-chart>
 
 ## Model Origins and Details
 
