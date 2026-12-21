@@ -140,6 +140,11 @@ jobs:
             --ignore-words-list "Ain't,grey,writeable,MENAT,Hart,wither,Bund,DED,AKS,VAs,RepResNet,iDenfy,Idenfy,WIT,Smoot,EHR,ROUGE,ALS,iTerm,Carmel,FPR,Hach,Calle,ore,COO,MOT,crate,nd,ned,strack,dota,ane,segway,fo,gool,winn,commend,bloc,nam,afterall,skelton,goin,tread,braket,corse,SoM,couldn't,couldn,wasn't,wasn,nin,cancelled,MapPin,cann,CANN,Vektor,MITRE,Confidencial,bale,HSI,VART,GES,Linz,fpr,dialogue,dialogues,SME,redner,sEH,Mata,IST,DifferNet,Sclar,Centre,Kimera,TOOD,Modelling,analysin" \
             --skip "*.pt,*.pth,*.torchscript,*.onnx,*.tflite,*.pb,*.bin,*.param,*.mlmodel,*.engine,*.npy,*.data*,*.csv,*pnnx*,*venv*,*translat*,*lock*,__pycache__*,*.ico,*.jpg,*.png,*.mp4,*.mov,/runs,/.git,./docs/mkdocs_??.yml" \
             2>&1 || true)
+          # A script that wrote a JavaScript value as text (a Promise, an object) left content no reader can use
+          JS_TEXT=$(grep -rlE '\[object (Promise|Object)\]' "$SPELLCHECK_ROOT/${{ matrix.website }}" --include='*.html' || true)
+          if [[ -n "$JS_TEXT" ]]; then
+            CODESPELL_OUTPUT+=$'\n'$(sed 's#$#:0: [object ...] ==> the value it stands for#' <<< "$JS_TEXT")
+          fi
 
           # Process CODESPELL_OUTPUT
           MODIFIED_OUTPUT=$(echo "$CODESPELL_OUTPUT" | sed 's#\.codespell-html/##; s#\(.*\):[0-9]*: \(.*\)#\1  \2#; s/\.html//; s#\(.*\)/index  #\1/  #; s#\./##')
