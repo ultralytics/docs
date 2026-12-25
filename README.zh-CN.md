@@ -7,7 +7,6 @@
 欢迎来到 Ultralytics 文档，这里是全面了解和使用我们最先进的[机器学习](https://www.ultralytics.com/glossary/machine-learning-ml)工具和模型（包括 [Ultralytics YOLO](https://docs.ultralytics.com/models)）的资源中心。这些文档持续维护，并部署到 [https://docs.ultralytics.com](https://docs.ultralytics.com)，方便随时查阅。
 
 [![Ultralytics Actions](https://github.com/ultralytics/docs/actions/workflows/format.yml/badge.svg)](https://github.com/ultralytics/docs/actions/workflows/format.yml)
-[![jsDelivr hits](https://data.jsdelivr.com/v1/package/gh/ultralytics/llm/badge?style=rounded)](https://www.jsdelivr.com/package/gh/ultralytics/llm)
 
 [![Check Broken links](https://github.com/ultralytics/docs/actions/workflows/links.yml/badge.svg)](https://github.com/ultralytics/docs/actions/workflows/links.yml)
 
@@ -46,7 +45,6 @@
 ## 🧰 技术栈
 
 - **[Next.js](https://nextjs.org/)** - 渲染已发布文档站点的框架
-- **[Ultralytics Chat](https://github.com/ultralytics/llm)** - 实时对话式 AI，开源实现为 [chat.js](https://github.com/ultralytics/llm)
 - **[Vercel](https://vercel.com/)** - 托管与部署
 - **[GitHub Actions](https://github.com/features/actions)** - CI/CD 自动化
 
