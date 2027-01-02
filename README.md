@@ -6,8 +6,6 @@
 
 Welcome to Ultralytics Docs, your comprehensive resource for understanding and utilizing our state-of-the-art [machine learning](https://www.ultralytics.com/glossary/machine-learning-ml) tools and models, including [Ultralytics YOLO](https://docs.ultralytics.com/models). These documents are actively maintained and deployed to [https://docs.ultralytics.com](https://docs.ultralytics.com) for easy access.
 
-[![Ultralytics Actions](https://github.com/ultralytics/docs/actions/workflows/format.yml/badge.svg)](https://github.com/ultralytics/docs/actions/workflows/format.yml)
-
 [![Check Broken links](https://github.com/ultralytics/docs/actions/workflows/links.yml/badge.svg)](https://github.com/ultralytics/docs/actions/workflows/links.yml)
 
 [![Ultralytics Discord](https://img.shields.io/discord/1089800235347353640?logo=discord&logoColor=white&label=Discord&color=blue)](https://discord.com/invite/ultralytics)
@@ -50,7 +48,7 @@ The badges above track the core `ultralytics` Python package documented by this 
 
 ## 🔧 Repository Tooling
 
-This repository contains the [model comparison pages](https://docs.ultralytics.com/compare) in `docs/en/compare/` (the `index.md` hub plus one page per model pair) and maintenance workflows for published-site checks. Install the lightweight Python dependencies before running repository utilities locally:
+This repository contains the [model comparison pages](https://docs.ultralytics.com/compare) in `docs/en/compare/` (the `index.md` hub plus one page per model pair) and maintenance workflows for published-site checks. All other documentation pages and the site navigation live in [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics/tree/main/docs) under `docs/`. Install the lightweight Python dependencies before running repository utilities locally:
 
 ```bash
 uv pip install -r requirements.txt
@@ -67,7 +65,7 @@ The live documentation at [docs.ultralytics.com](https://docs.ultralytics.com) i
 - `links_local.yml` checks repository Markdown and HTML links on pushes and pull requests to `main` and daily, with an optional broader link scan on manual runs.
 - `download_websites.yml` can download public website pages for inspection.
 
-Production combines this repository's content with the other documentation sources, validates the complete tree with `zensical build --strict`, and renders it through Ultralytics' centralized publishing service. This repository therefore has no standalone site build; use the workflows above to check published pages.
+Ultralytics' centralized publishing service combines this repository's pages with those from `ultralytics/ultralytics` and renders the site, so there is no standalone site build here. The docs workflow in `ultralytics/ultralytics` validates the complete tree with `zensical build --strict`.
 
 ## 💡 Contribute
 

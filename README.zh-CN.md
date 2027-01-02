@@ -6,8 +6,6 @@
 
 欢迎来到 Ultralytics 文档，这里是全面了解和使用我们最先进的[机器学习](https://www.ultralytics.com/glossary/machine-learning-ml)工具和模型（包括 [Ultralytics YOLO](https://docs.ultralytics.com/models)）的资源中心。这些文档持续维护，并部署到 [https://docs.ultralytics.com](https://docs.ultralytics.com)，方便随时查阅。
 
-[![Ultralytics Actions](https://github.com/ultralytics/docs/actions/workflows/format.yml/badge.svg)](https://github.com/ultralytics/docs/actions/workflows/format.yml)
-
 [![Check Broken links](https://github.com/ultralytics/docs/actions/workflows/links.yml/badge.svg)](https://github.com/ultralytics/docs/actions/workflows/links.yml)
 
 [![Ultralytics Discord](https://img.shields.io/discord/1089800235347353640?logo=discord&logoColor=white&label=Discord&color=blue)](https://discord.com/invite/ultralytics)
@@ -50,7 +48,7 @@
 
 ## 🔧 仓库工具
 
-本仓库包含 `docs/en/compare/` 中的[模型对比页面](https://docs.ultralytics.com/compare)（`index.md` 总览页以及每对模型的对比页），以及用于检查已发布站点的维护工作流。在本地运行仓库工具前，请先安装轻量的 Python 依赖：
+本仓库包含 `docs/en/compare/` 中的[模型对比页面](https://docs.ultralytics.com/compare)（`index.md` 总览页以及每对模型的对比页），以及用于检查已发布站点的维护工作流。其他所有文档页面和站点导航位于 [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics/tree/main/docs) 的 `docs/` 目录中。在本地运行仓库工具前，请先安装轻量的 Python 依赖：
 
 ```bash
 uv pip install -r requirements.txt
@@ -67,7 +65,7 @@ uv pip install -r requirements.txt
 - `links_local.yml` 在推送到 `main` 及向 `main` 发起拉取请求时以及每天检查仓库中 Markdown 和 HTML 的链接，手动运行时可选择进行更广泛的链接扫描。
 - `download_websites.yml` 可下载公开网站页面以供检查。
 
-生产环境会将本仓库的内容与其他文档来源合并，使用 `zensical build --strict` 验证完整的文档树，并通过 Ultralytics 的集中发布服务进行渲染。因此本仓库没有独立的站点构建流程；请使用上述工作流检查已发布的页面。
+Ultralytics 的集中发布服务会将本仓库的页面与 `ultralytics/ultralytics` 中的页面合并并渲染站点，因此本仓库没有独立的站点构建流程。`ultralytics/ultralytics` 中的文档工作流使用 `zensical build --strict` 验证完整的文档树。
 
 ## 💡 贡献
 

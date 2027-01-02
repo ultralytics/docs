@@ -40,7 +40,7 @@ jobs:
 
       - name: Validate Markdown frontmatter YAML
         run: |
-          # Zensical fails the centralized docs build on frontmatter it cannot parse, e.g. an unquoted ": "
+          # Zensical fails the docs build in ultralytics/ultralytics on frontmatter it cannot parse, e.g. an unquoted ": "
           uv run --no-project --with pyyaml python - <<'EOF'
           import pathlib, sys, yaml
           errors = []
