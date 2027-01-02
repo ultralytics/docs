@@ -48,7 +48,7 @@
 
 ## 🔧 仓库工具
 
-本仓库包含 `docs/en/compare/` 中的[模型对比页面](https://docs.ultralytics.com/compare)（`index.md` 总览页以及每对模型的对比页），以及用于检查已发布站点的维护工作流。其他所有文档页面和站点导航位于 [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics/tree/main/docs) 的 `docs/` 目录中。在本地运行仓库工具前，请先安装轻量的 Python 依赖：
+本仓库包含 `docs/en/compare/` 中的[模型对比页面](https://docs.ultralytics.com/compare)（`index.md` 总览页以及每对模型的对比页），以及用于检查已发布站点的维护工作流。其他所有文档页面位于 [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics/tree/main/docs) 的 `docs/` 目录中。在本地运行仓库工具前，请先安装轻量的 Python 依赖：
 
 ```bash
 uv pip install -r requirements.txt

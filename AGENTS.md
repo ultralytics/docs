@@ -34,7 +34,7 @@ Work on a feature branch in a new git worktree (`git fetch origin main && git wo
 
 ## What lives here
 
-- This repository owns the model comparison pages in `docs/en/compare/` and the checks that run daily against the published websites. Every other page of docs.ultralytics.com, and the navigation in `mkdocs.yml`, is in [`ultralytics/ultralytics`](https://github.com/ultralytics/ultralytics) under `docs/`.
+- This repository owns the model comparison pages in `docs/en/compare/` and the checks that run daily against the published websites. Every other page of docs.ultralytics.com is in [`ultralytics/ultralytics`](https://github.com/ultralytics/ultralytics) under `docs/`, and the navigation is in its root `mkdocs.yml`.
 - Every merge to `main` goes live: `publish.yml` triggers the central publisher, which clones `main` of both repositories and renders the site. There is no site build here.
 - `zensical build --strict` does not run in production. It is the docs check of `ultralytics/ultralytics`, which clones `main` of this repository on every PR there, so a page that fails it blocks the PRs of another repository. To test a branch from here first, run `python docs/build_docs.py` in a checkout of that repository, with the repository and branch in its `prepare_docs_markdown` pointed at your worktree.
 - PR checks here cover only frontmatter syntax and external `https` links. Relative links and anchors are not checked until the build above.

@@ -48,7 +48,7 @@ The badges above track the core `ultralytics` Python package documented by this 
 
 ## 🔧 Repository Tooling
 
-This repository contains the [model comparison pages](https://docs.ultralytics.com/compare) in `docs/en/compare/` (the `index.md` hub plus one page per model pair) and maintenance workflows for published-site checks. All other documentation pages and the site navigation live in [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics/tree/main/docs) under `docs/`. Install the lightweight Python dependencies before running repository utilities locally:
+This repository contains the [model comparison pages](https://docs.ultralytics.com/compare) in `docs/en/compare/` (the `index.md` hub plus one page per model pair) and maintenance workflows for published-site checks. All other documentation pages live in `docs/` of [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics/tree/main/docs). Install the lightweight Python dependencies before running repository utilities locally:
 
 ```bash
 uv pip install -r requirements.txt
